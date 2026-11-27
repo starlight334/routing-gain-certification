@@ -1,0 +1,203 @@
+{
+ "n_cells": 36,
+ "n_cell_threshold_decisions": 72,
+ "reported_in_json": {
+  "raw_vs_percentile": 6,
+  "raw_vs_disagree": 19
+ },
+ "comparisons": {
+  "raw_vs_percentile": {
+   "per_tau": {
+    "tau0": {
+     "n_changed": 6,
+     "share_of_cells": 0.16666666666666666,
+     "cells": [
+      {
+       "domain": "crcval",
+       "pair": "ctranspath->resnet18",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "crcval",
+       "pair": "ctranspath->phikon",
+       "from": "audit",
+       "to": "deploy"
+      },
+      {
+       "domain": "nct9000",
+       "pair": "ctranspath->resnet18",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "nct9000",
+       "pair": "phikon->resnet18",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "pm7180",
+       "pair": "ctranspath->resnet18",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "pm7180",
+       "pair": "phikon->resnet18",
+       "from": "reject",
+       "to": "audit"
+      }
+     ]
+    },
+    "tau002": {
+     "n_changed": 0,
+     "share_of_cells": 0.0,
+     "cells": []
+    }
+   },
+   "total_changed": 6,
+   "transitions": {
+    "reject->audit": 5,
+    "audit->deploy": 1
+   },
+   "share_of_pooled_decisions": 0.08333333333333333
+  },
+  "raw_vs_disagree": {
+   "per_tau": {
+    "tau0": {
+     "n_changed": 14,
+     "share_of_cells": 0.3888888888888889,
+     "cells": [
+      {
+       "domain": "crcval",
+       "pair": "physics->resnet18",
+       "from": "deploy",
+       "to": "audit"
+      },
+      {
+       "domain": "crcval",
+       "pair": "resnet18->physics",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "crcval",
+       "pair": "ctranspath->resnet18",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "crcval",
+       "pair": "phikon->ctranspath",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "nct9000",
+       "pair": "physics->resnet18",
+       "from": "deploy",
+       "to": "audit"
+      },
+      {
+       "domain": "nct9000",
+       "pair": "resnet18->physics",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "nct9000",
+       "pair": "ctranspath->resnet18",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "nct9000",
+       "pair": "ctranspath->phikon",
+       "from": "deploy",
+       "to": "audit"
+      },
+      {
+       "domain": "nct9000",
+       "pair": "phikon->resnet18",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "nct9000",
+       "pair": "phikon->ctranspath",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "pm7180",
+       "pair": "physics->resnet18",
+       "from": "deploy",
+       "to": "audit"
+      },
+      {
+       "domain": "pm7180",
+       "pair": "resnet18->physics",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "pm7180",
+       "pair": "ctranspath->resnet18",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "pm7180",
+       "pair": "phikon->resnet18",
+       "from": "reject",
+       "to": "audit"
+      }
+     ]
+    },
+    "tau002": {
+     "n_changed": 5,
+     "share_of_cells": 0.1388888888888889,
+     "cells": [
+      {
+       "domain": "crcval",
+       "pair": "physics->resnet18",
+       "from": "deploy",
+       "to": "audit"
+      },
+      {
+       "domain": "crcval",
+       "pair": "resnet18->physics",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "nct9000",
+       "pair": "physics->resnet18",
+       "from": "deploy",
+       "to": "audit"
+      },
+      {
+       "domain": "nct9000",
+       "pair": "resnet18->physics",
+       "from": "reject",
+       "to": "audit"
+      },
+      {
+       "domain": "pm7180",
+       "pair": "resnet18->physics",
+       "from": "reject",
+       "to": "audit"
+      }
+     ]
+    }
+   },
+   "total_changed": 19,
+   "transitions": {
+    "deploy->audit": 6,
+    "reject->audit": 13
+   },
+   "share_of_pooled_decisions": 0.2638888888888889
+  }
+ }
+}

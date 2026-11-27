@@ -1,0 +1,161 @@
+{
+ "floor": {
+  "n_feasible": 29,
+  "median_floor_measured": 39.0,
+  "median_floor_quarter": 39.4,
+  "median_floor_uniform_variance": 157.7,
+  "p10_floor_measured": 6.4,
+  "p90_floor_measured": 87.3,
+  "max_floor_measured": 120.2,
+  "counts_above_measured": {
+   "25": 19,
+   "50": 10,
+   "100": 2
+  },
+  "counts_above_quarter": {
+   "25": 17,
+   "50": 13,
+   "100": 8
+  },
+  "median_var_z": 0.3615,
+  "max_var_z": 0.9536,
+  "n_var_above_quarter": 17,
+  "cp_first_budget": 50,
+  "price_ratio": 1.284,
+  "price_ratio_quarter": 1.268
+ },
+ "structure": {
+  "narrowest": [
+   {
+    "cell": "crcval|phikon->ctranspath",
+    "width": 0.003899721448,
+    "D": 0.00278551532,
+    "m": 20,
+    "qA": 0.003621169916,
+    "qB": 0.008913649025,
+    "qAB": 0.002506963788,
+    "qA_minus_qB": -0.0053,
+    "p_plus": 0.25,
+    "p_minus": 0.75,
+    "var_z": 0.75,
+    "two_sided": true
+   },
+   {
+    "cell": "crcval|resnet18->phikon",
+    "width": 0.004317548747,
+    "D": 0.057242339833,
+    "m": 411,
+    "qA": 0.064066852368,
+    "qB": 0.003621169916,
+    "qAB": 0.002924791086,
+    "qA_minus_qB": 0.0604,
+    "p_plus": 0.993,
+    "p_minus": 0.005,
+    "var_z": 0.0217,
+    "two_sided": true
+   },
+   {
+    "cell": "crcval|phikon->resnet18",
+    "width": 0.004317548747,
+    "D": 0.004874651811,
+    "m": 35,
+    "qA": 0.003621169916,
+    "qB": 0.064066852368,
+    "qAB": 0.002924791086,
+    "qA_minus_qB": -0.0604,
+    "p_plus": 0.086,
+    "p_minus": 0.8,
+    "var_z": 0.3755,
+    "two_sided": true
+   }
+  ],
+  "widest": [
+   {
+    "cell": "pm7180|resnet18->physics",
+    "width": 0.170194986072,
+    "D": 0.119080779944,
+    "m": 855,
+    "qA": 0.133286908078,
+    "qB": 0.167548746518,
+    "qAB": 0.065320334262,
+    "qA_minus_qB": -0.0343,
+    "p_plus": 0.44,
+    "p_minus": 0.359,
+    "var_z": 0.7923,
+    "two_sided": true
+   },
+   {
+    "cell": "nct9000|physics->resnet18",
+    "width": 0.173,
+    "D": 0.121777777778,
+    "m": 1096,
+    "qA": 0.213222222222,
+    "qB": 0.115,
+    "qAB": 0.057,
+    "qA_minus_qB": 0.0982,
+    "p_plus": 0.817,
+    "p_minus": 0.083,
+    "var_z": 0.3615,
+    "two_sided": true
+   },
+   {
+    "cell": "nct9000|resnet18->physics",
+    "width": 0.173,
+    "D": 0.123,
+    "m": 1107,
+    "qA": 0.115,
+    "qB": 0.213222222222,
+    "qAB": 0.057,
+    "qA_minus_qB": -0.0982,
+    "p_plus": 0.388,
+    "p_minus": 0.455,
+    "var_z": 0.8393,
+    "two_sided": true
+   }
+  ],
+  "narrowest_all_small_switch": false,
+  "narrowest_all_asymmetric": true,
+  "widest_all_large_switch": true,
+  "widest_all_two_sided": true,
+  "median_m": 373.5
+ },
+ "normal_coverage": {
+  "k": [
+   25,
+   50,
+   100,
+   200
+  ],
+  "pooled": [
+   0.779,
+   0.857,
+   0.909,
+   0.946
+  ],
+  "positive_width": [
+   0.939,
+   0.947,
+   0.939,
+   0.93
+  ],
+  "zero_share": [
+   0.2,
+   0.183,
+   0.239,
+   0.401
+  ]
+ },
+ "printed": {
+  "var_z_median": "0.36",
+  "var_z_max": "0.95",
+  "price_ratio": "1.28",
+  "diff_within_noise_1": "0.006",
+  "diff_within_noise_2": "0.003",
+  "min_detectable_difference": "0.025",
+  "floor_measured": "39.0",
+  "floor_uniform_variance": "157.7",
+  "counts_above_25": "19",
+  "counts_above_50": "10",
+  "counts_above_100": "2"
+ }
+}

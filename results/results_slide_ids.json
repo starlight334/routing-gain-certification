@@ -1,0 +1,84 @@
+{
+  "caches": {
+    "crcval": {
+      "path": "<PROJECT_ROOT>\\histotutor\\checkpoints\\crcval_110d_cache.npz",
+      "keys": [
+        "X",
+        "faithful",
+        "feature_layout",
+        "names",
+        "protocol",
+        "size",
+        "y"
+      ],
+      "names_dtype": "<U18",
+      "n_names": 7180,
+      "examples": [
+        "ADI-TCGA-AAICEQFN",
+        "ADI-TCGA-AAKTCYHC",
+        "ADI-TCGA-AAWDNKDK"
+      ],
+      "n_groups_by_tcga_or_fallback": 9,
+      "group_sizes_top10": [
+        1338,
+        1233,
+        1035,
+        847,
+        741,
+        634,
+        592,
+        421,
+        339
+      ],
+      "frac_tcga_matched": 0.0,
+      "n_tcga_ids": 0,
+      "n_rows": 7180
+    },
+    "nct9000": {
+      "path": "<PROJECT_ROOT>\\histotutor\\checkpoints\\nct_110d_9000_cache.npz",
+      "keys": [
+        "P1",
+        "P1P4",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "TR",
+        "X",
+        "names",
+        "y"
+      ],
+      "names_dtype": "<U13",
+      "n_names": 8400,
+      "examples": [
+        "ADI-AYAAPLLL",
+        "ADI-AYAGIQWI",
+        "ADI-AYAIGLVY"
+      ],
+      "n_groups_by_tcga_or_fallback": 9,
+      "group_sizes_top10": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        400
+      ],
+      "frac_tcga_matched": 0.0,
+      "n_tcga_ids": 0,
+      "n_rows": 9000
+    },
+    "pm7180": {
+      "path": "<PROJECT_ROOT>\\histotutor\\checkpoints\\pathmnist_110d_cache.npz",
+      "keys": [
+        "X",
+        "y"
+      ],
+      "names_present": false,
+      "n_rows": 7180
+    }
+  }
+}

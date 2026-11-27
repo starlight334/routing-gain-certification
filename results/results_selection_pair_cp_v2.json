@@ -1,0 +1,202 @@
+{
+ "config": {
+  "draws": 400,
+  "seed": 20261028,
+  "k_grid": [
+   25,
+   50,
+   100
+  ],
+  "min_m": 40,
+  "domains": [
+   "crcval",
+   "nct9000",
+   "pm7180"
+  ],
+  "alpha": 0.05,
+  "tail_budget": 0.0125,
+  "rule": "cp4"
+ },
+ "n_pairs_per_domain": {
+  "crcval": 9,
+  "nct9000": 12,
+  "pm7180": 12
+ },
+ "preregistered_pair": {
+  "crcval": {
+   "pair": "physics->phikon",
+   "delta": 0.08565459610027855,
+   "sharp_lo": 0.08175487465181058
+  },
+  "nct9000": {
+   "pair": "physics->phikon",
+   "delta": 0.18033333333333335,
+   "sharp_lo": 0.1661111111111111
+  },
+  "pm7180": {
+   "pair": "physics->phikon",
+   "delta": 0.1338440111420613,
+   "sharp_lo": 0.11782729805013929
+  }
+ },
+ "true_best_pair": {
+  "crcval": {
+   "pair": "physics->phikon",
+   "delta": 0.08565459610027855
+  },
+  "nct9000": {
+   "pair": "physics->phikon",
+   "delta": 0.18033333333333335
+  },
+  "pm7180": {
+   "pair": "physics->phikon",
+   "delta": 0.1338440111420613
+  }
+ },
+ "rows": [
+  {
+   "k": 25,
+   "arm": "same_labels",
+   "rule": "cp4",
+   "coverage": 1.0,
+   "n_eval": 1200,
+   "median_width": 0.04487477609065249,
+   "mean_width": 0.047700367668308936,
+   "labels_per_decision": 275.0
+  },
+  {
+   "k": 25,
+   "arm": "split_labels",
+   "rule": "cp4",
+   "coverage": 0.9991666666666666,
+   "n_eval": 1200,
+   "median_width": 0.05438414965048555,
+   "mean_width": 0.049215089438028686,
+   "labels_per_decision": 300.0
+  },
+  {
+   "k": 25,
+   "arm": "preregistered",
+   "rule": "cp4",
+   "coverage": 1.0,
+   "n_eval": 1200,
+   "median_width": 0.05438414965048555,
+   "mean_width": 0.04875297807908109,
+   "labels_per_decision": 25.0
+  },
+  {
+   "k": 25,
+   "arm": "active",
+   "rule": "cp4",
+   "coverage": 1.0,
+   "n_eval": 1200,
+   "median_width": 0.04487477609065249,
+   "mean_width": 0.04390353426348754,
+   "labels_per_decision": 25.0
+  },
+  {
+   "k": 25,
+   "arm": "selection_diagnostics",
+   "mean_est_minus_delta": 0.0009226489631692972,
+   "frac_picked_truly_best": 0.9366666666666666,
+   "n_draws": 1200,
+   "distinct_pairs_picked": 7
+  },
+  {
+   "k": 50,
+   "arm": "same_labels",
+   "rule": "cp4",
+   "coverage": 0.9983333333333333,
+   "n_eval": 1200,
+   "median_width": 0.03071101535092452,
+   "mean_width": 0.02813011475946633,
+   "labels_per_decision": 550.0
+  },
+  {
+   "k": 50,
+   "arm": "split_labels",
+   "rule": "cp4",
+   "coverage": 0.9983333333333333,
+   "n_eval": 1200,
+   "median_width": 0.03071101535092452,
+   "mean_width": 0.028483315148344145,
+   "labels_per_decision": 600.0
+  },
+  {
+   "k": 50,
+   "arm": "preregistered",
+   "rule": "cp4",
+   "coverage": 0.9983333333333333,
+   "n_eval": 1200,
+   "median_width": 0.03071101535092452,
+   "mean_width": 0.02840912621464322,
+   "labels_per_decision": 50.0
+  },
+  {
+   "k": 50,
+   "arm": "active",
+   "rule": "cp4",
+   "coverage": 1.0,
+   "n_eval": 1200,
+   "median_width": 0.02341997152200738,
+   "mean_width": 0.022913084180948895,
+   "labels_per_decision": 50.0
+  },
+  {
+   "k": 50,
+   "arm": "selection_diagnostics",
+   "mean_est_minus_delta": 0.00020160425564840352,
+   "frac_picked_truly_best": 0.9766666666666667,
+   "n_draws": 1200,
+   "distinct_pairs_picked": 5
+  },
+  {
+   "k": 100,
+   "arm": "same_labels",
+   "rule": "cp4",
+   "coverage": 1.0,
+   "n_eval": 1200,
+   "median_width": 0.01569189506726848,
+   "mean_width": 0.016702123562446075,
+   "labels_per_decision": 1053.6666666666667
+  },
+  {
+   "k": 100,
+   "arm": "split_labels",
+   "rule": "cp4",
+   "coverage": 0.9991666666666666,
+   "n_eval": 1200,
+   "median_width": 0.016742531914098926,
+   "mean_width": 0.01707886439905419,
+   "labels_per_decision": 1153.6666666666667
+  },
+  {
+   "k": 100,
+   "arm": "preregistered",
+   "rule": "cp4",
+   "coverage": 0.9966666666666667,
+   "n_eval": 1200,
+   "median_width": 0.016742531914098926,
+   "mean_width": 0.016992827710652136,
+   "labels_per_decision": 100.0
+  },
+  {
+   "k": 100,
+   "arm": "active",
+   "rule": "cp4",
+   "coverage": 1.0,
+   "n_eval": 1200,
+   "median_width": 0.011966512060979206,
+   "mean_width": 0.011707516294283496,
+   "labels_per_decision": 100.0
+  },
+  {
+   "k": 100,
+   "arm": "selection_diagnostics",
+   "mean_est_minus_delta": 0.0002539689750335261,
+   "frac_picked_truly_best": 0.9941666666666666,
+   "n_draws": 1200,
+   "distinct_pairs_picked": 5
+  }
+ ]
+}

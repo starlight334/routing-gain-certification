@@ -1,0 +1,1004 @@
+{
+ "n_checks": 39,
+ "counts": {
+  "PASS": 39,
+  "FAIL": 0,
+  "QUALIFY": 0
+ },
+ "checks": [
+  {
+   "id": "C01",
+   "claim": "Table 4 counts 13/7/16, 12/16/8, 12/18/6, 11/19/6, 4/29/3",
+   "verdict": "PASS",
+   "evidence": {
+    "recomputed": {
+     "0": [
+      13,
+      7,
+      16
+     ],
+     "0.01": [
+      12,
+      16,
+      8
+     ],
+     "0.02": [
+      12,
+      18,
+      6
+     ],
+     "0.05": [
+      11,
+      19,
+      6
+     ],
+     "0.1": [
+      4,
+      29,
+      3
+     ]
+    },
+    "paper": {
+     "0": [
+      13,
+      7,
+      16
+     ],
+     "0.01": [
+      12,
+      16,
+      8
+     ],
+     "0.02": [
+      12,
+      18,
+      6
+     ],
+     "0.05": [
+      11,
+      19,
+      6
+     ],
+     "0.1": [
+      4,
+      29,
+      3
+     ]
+    }
+   },
+   "note": ""
+  },
+  {
+   "id": "C02",
+   "claim": "Table 4 mean realised gain of deployed cells 0.0969/0.1046/0.1046/0.1097/0.1500",
+   "verdict": "PASS",
+   "evidence": {
+    "0": 0.0969,
+    "0.01": 0.1046,
+    "0.02": 0.1046,
+    "0.05": 0.1097,
+    "0.1": 0.15
+   },
+   "note": ""
+  },
+  {
+   "id": "C03",
+   "claim": "Fewer cells deploy and the mean gain rises as tau rises",
+   "verdict": "PASS",
+   "evidence": {
+    "deploy": [
+     13,
+     12,
+     12,
+     11,
+     4
+    ],
+    "mean_delta": [
+     0.0969,
+     0.1046,
+     0.1046,
+     0.1097,
+     0.15
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C04",
+   "claim": "The 12 deployments at tau=0.02 are physics->ctranspath/phikon and resnet18->ctranspath/phikon in all three settings",
+   "verdict": "PASS",
+   "evidence": {
+    "n": 12,
+    "pairs": [
+     "physics->ctranspath",
+     "physics->phikon",
+     "resnet18->ctranspath",
+     "resnet18->phikon"
+    ],
+    "domains": [
+     "crcval",
+     "nct9000",
+     "pm7180"
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C05",
+   "claim": "Two renderings: tau=0 native 5/3/4 vs PathMNIST 4/2/6; tau=0.10 native 0 deploy vs PathMNIST 2",
+   "verdict": "PASS",
+   "evidence": {
+    "crcval@0": {
+     "deploy": 5,
+     "reject": 3,
+     "audit": 4
+    },
+    "crcval@0.1": {
+     "deploy": 0,
+     "reject": 12,
+     "audit": 0
+    },
+    "nct9000@0": {
+     "deploy": 4,
+     "reject": 2,
+     "audit": 6
+    },
+    "nct9000@0.1": {
+     "deploy": 2,
+     "reject": 9,
+     "audit": 1
+    },
+    "pm7180@0": {
+     "deploy": 4,
+     "reject": 2,
+     "audit": 6
+    },
+    "pm7180@0.1": {
+     "deploy": 2,
+     "reject": 8,
+     "audit": 2
+    }
+   },
+   "note": ""
+  },
+  {
+   "id": "C06",
+   "claim": "The 7 rejections at tau=0 have upper endpoint below zero and a realised loss",
+   "verdict": "PASS",
+   "evidence": {
+    "n": 7,
+    "hi_below_0": 7,
+    "delta_below_0": 7
+   },
+   "note": ""
+  },
+  {
+   "id": "C07",
+   "claim": "The deployments are pairs where B is much better and the shared error mass is small",
+   "verdict": "PASS",
+   "evidence": {
+    "median_share_deploy": 0.0802,
+    "median_share_audit": 0.5469,
+    "all_delta_positive": true
+   },
+   "note": ""
+  },
+  {
+   "id": "C08",
+   "claim": "Table 3 L3 medians 0.022/0.014/0.00857/0.00571 and coverage 0.993/0.991/0.996/0.998",
+   "verdict": "PASS",
+   "evidence": {
+    "median_of_cell_mean_widths": [
+     0.021951,
+     0.01396,
+     0.008567,
+     0.005705
+    ],
+    "coverage": [
+     0.992847,
+     0.991389,
+     0.995556,
+     0.9975
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C09",
+   "claim": "Clopper-Pearson never produces a point interval; zero-width share 0 at every budget",
+   "verdict": "PASS",
+   "evidence": {
+    "zero_width_share": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n_cells_median_zero": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C10",
+   "claim": "Mean width 28.8/19.3/13.1/9.4 (x1e-3), falling monotonically",
+   "verdict": "PASS",
+   "evidence": {
+    "mean_width_x1e3": [
+     28.84,
+     19.27,
+     13.15,
+     9.39
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C11",
+   "claim": "Narrower than L2 in 7/10/20/24 of 29; narrower than L1 in 22/25/33/35 of 36",
+   "verdict": "PASS",
+   "evidence": {
+    "below_L2": [
+     7,
+     10,
+     20,
+     24
+    ],
+    "below_L1": [
+     22,
+     25,
+     33,
+     35
+    ],
+    "den_L2": 29,
+    "den_L1": 36
+   },
+   "note": ""
+  },
+  {
+   "id": "C12",
+   "claim": "The normal form covers 0.939/0.947/0.939/0.930 on the draws where it produces an interval, and 0.779/0.857/0.909/0.946 overall",
+   "verdict": "PASS",
+   "evidence": {
+    "pooled_coverage": [
+     0.7788,
+     0.8569,
+     0.9085,
+     0.9465
+    ],
+    "coverage_given_positive_width": [
+     0.9388,
+     0.9473,
+     0.9387,
+     0.9305
+    ],
+    "zero_width_share": [
+     0.2,
+     0.1833,
+     0.2392,
+     0.4008
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C13",
+   "claim": "Audit rate at tau=0.02 falls 0.113/0.078/0.045/0.025",
+   "verdict": "PASS",
+   "evidence": {
+    "audit_rate_t002": [
+     0.1135,
+     0.0783,
+     0.0447,
+     0.0246
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C14",
+   "claim": "False certification 0.000069 at 25 labels and 0.000000 at larger budgets",
+   "verdict": "PASS",
+   "evidence": {
+    "false_deploy_t002": [
+     6.944444444444444e-05,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C15",
+   "claim": "tau=0 audit rate 0.180 at 25, falling to 0.139/0.134/0.131",
+   "verdict": "PASS",
+   "evidence": {
+    "audit_rate_t0": [
+     0.1805,
+     0.1394,
+     0.134,
+     0.131
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C16",
+   "claim": "Higher threshold makes a false deploy slightly more likely (0.000069 at tau=0 vs 0.000208 at tau=0.05)",
+   "verdict": "PASS",
+   "evidence": {
+    "fd_tau0_25": 6.944444444444444e-05,
+    "fd_tau005_25": 0.00020833333333333335
+   },
+   "note": ""
+  },
+  {
+   "id": "C17",
+   "claim": "False-reject rate 0.000694 at 50 labels (tau=0)",
+   "verdict": "PASS",
+   "evidence": {
+    "false_reject_t0": [
+     0.00020833333333333335,
+     0.0006944444444444445,
+     6.944444444444444e-05,
+     6.944444444444444e-05
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C18",
+   "claim": "Panel A: four arms 0.996/0.999/0.988/1.000 at 25; 0.995 to 0.998 at 100",
+   "verdict": "PASS",
+   "evidence": {
+    "preregistered": [
+     0.9958,
+     0.995
+    ],
+    "same_labels": [
+     0.9992,
+     0.9983
+    ],
+    "split_labels": [
+     0.9883,
+     0.9975
+    ],
+    "active": [
+     1.0,
+     1.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C19",
+   "claim": "Panel A label cost 25.0 / 275.0 / 300.0 at 25 labels (1053.7 / 1153.7 at 100)",
+   "verdict": "PASS",
+   "evidence": {
+    "preregistered": [
+     25.0,
+     100.0
+    ],
+    "same_labels": [
+     275.0,
+     1053.67
+    ],
+    "split_labels": [
+     300.0,
+     1153.67
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C20",
+   "claim": "Pre-registered pair is physics->phikon in all three settings, has the largest lower endpoint, and is also the largest realised gain",
+   "verdict": "PASS",
+   "evidence": {
+    "preregistered": {
+     "crcval": "physics->phikon",
+     "nct9000": "physics->phikon",
+     "pm7180": "physics->phikon"
+    },
+    "true_best": {
+     "crcval": "physics->phikon",
+     "nct9000": "physics->phikon",
+     "pm7180": "physics->phikon"
+    }
+   },
+   "note": ""
+  },
+  {
+   "id": "C21",
+   "claim": "Selected pair is truly best in 93.7%/97.7%/99.4%; bias 0.000923/0.000202/0.000254",
+   "verdict": "PASS",
+   "evidence": {
+    "frac_truly_best": [
+     0.9367,
+     0.9767,
+     0.9942
+    ],
+    "mean_bias": [
+     0.0009226,
+     0.0002016,
+     0.000254
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C22",
+   "claim": "Panel B: 0.756/0.900, 0.762/0.903, 0.630/0.808, 0.273/0.303",
+   "verdict": "PASS",
+   "evidence": {
+    "uniform": [
+     0.756,
+     0.9
+    ],
+    "stratified": [
+     0.762,
+     0.903
+    ],
+    "two_phase": [
+     0.63,
+     0.808
+    ],
+    "top_gap": [
+     0.273,
+     0.303
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C23",
+   "claim": "Stratified allocation is statistically indistinguishable from random sampling: 0.006 and 0.003, inside the 0.025 minimum detectable difference",
+   "verdict": "PASS",
+   "evidence": {
+    "differences": [
+     0.006,
+     0.003
+    ],
+    "min_detectable_difference": 0.024557
+   },
+   "note": ""
+  },
+  {
+   "id": "C24",
+   "claim": "Largest-gap arm: the realized gain falls outside the interval in about three quarters of draws",
+   "verdict": "PASS",
+   "evidence": {
+    "coverage": [
+     0.273,
+     0.303
+    ],
+    "outside": [
+     0.727,
+     0.697
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C25",
+   "claim": "Under the discrete-aware rule the largest-gap arm covers 1.000 in panel A",
+   "verdict": "PASS",
+   "evidence": {
+    "active_coverage": [
+     1.0,
+     1.0
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C26",
+   "claim": "6.2 medians D 0.0468, qA=qB 0.0445, qAB 0.0094, exclusive 0.0269, width 0.0187 (min 0.0039, max 0.173)",
+   "verdict": "PASS",
+   "evidence": {
+    "median_D": 0.046753,
+    "median_qA": 0.044533,
+    "median_qB": 0.044533,
+    "median_qAB": 0.009401,
+    "median_A_only": 0.02687,
+    "median_width_sharp": 0.018735,
+    "min_width": 0.0039,
+    "max_width": 0.173
+   },
+   "note": ""
+  },
+  {
+   "id": "C27",
+   "claim": "Median qAB/qA 0.455, max 0.808, min 0.019",
+   "verdict": "PASS",
+   "evidence": {
+    "median": 0.455137629027,
+    "max": 0.807692307692,
+    "min": 0.019099590723
+   },
+   "note": ""
+  },
+  {
+   "id": "C28",
+   "claim": "L2 feasible in 29 cells, refuted in 7",
+   "verdict": "PASS",
+   "evidence": {
+    "feasible": 29,
+    "refuted": 7
+   },
+   "note": ""
+  },
+  {
+   "id": "C29",
+   "claim": "Widest intervals come from large switch sets where the two models exchange errors in both directions; the narrowest come from small switch sets or a strong asymmetry that drives one repair mass near zero",
+   "verdict": "PASS",
+   "evidence": {
+    "narrowest": [
+     {
+      "cell": "crcval phikon->ctranspath",
+      "width": 0.0039,
+      "m": 20,
+      "D": 0.0028,
+      "qA_minus_qB": -0.0053,
+      "p_plus": 0.25,
+      "p_minus": 0.75
+     },
+     {
+      "cell": "crcval resnet18->phikon",
+      "width": 0.00432,
+      "m": 411,
+      "D": 0.0572,
+      "qA_minus_qB": 0.0604,
+      "p_plus": 0.993,
+      "p_minus": 0.005
+     },
+     {
+      "cell": "crcval phikon->resnet18",
+      "width": 0.00432,
+      "m": 35,
+      "D": 0.0049,
+      "qA_minus_qB": -0.0604,
+      "p_plus": 0.086,
+      "p_minus": 0.8
+     }
+    ],
+    "widest": [
+     {
+      "cell": "pm7180 resnet18->physics",
+      "width": 0.17019,
+      "m": 855,
+      "D": 0.1191,
+      "qA_minus_qB": -0.0343,
+      "p_plus": 0.44,
+      "p_minus": 0.359
+     },
+     {
+      "cell": "nct9000 physics->resnet18",
+      "width": 0.173,
+      "m": 1096,
+      "D": 0.1218,
+      "qA_minus_qB": 0.0982,
+      "p_plus": 0.817,
+      "p_minus": 0.083
+     },
+     {
+      "cell": "nct9000 resnet18->physics",
+      "width": 0.173,
+      "m": 1107,
+      "D": 0.123,
+      "qA_minus_qB": -0.0982,
+      "p_plus": 0.388,
+      "p_minus": 0.455
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C30",
+   "claim": "Table 7 action counts raw 13/7/16 and 12/18/6; percentile 12/12/12 and 12/18/6; disagreement 17/17/2 and 14/21/1",
+   "verdict": "PASS",
+   "evidence": {
+    "raw0": [
+     13,
+     7,
+     16
+    ],
+    "pct0": [
+     12,
+     12,
+     12
+    ],
+    "dis0": [
+     17,
+     17,
+     2
+    ],
+    "raw002": [
+     12,
+     18,
+     6
+    ],
+    "pct002": [
+     12,
+     18,
+     6
+    ],
+    "dis002": [
+     14,
+     21,
+     1
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": "C31",
+   "claim": "6 of 36 actions differ under percentile at tau=0 and 0 at tau=0.02; disagreement changes 14 and 5",
+   "verdict": "PASS",
+   "evidence": {
+    "percentile": [
+     6,
+     0
+    ],
+    "disagree": [
+     14,
+     5
+    ],
+    "pooled_in_json": {
+     "raw_vs_percentile": 6,
+     "raw_vs_disagree": 19
+    }
+   },
+   "note": ""
+  },
+  {
+   "id": "C32",
+   "claim": "Case-level redraw: expected flips 0.878 at tau=0 and 0.001 at tau=0.02; 6 cells within 3 SE and 2 within 1 SE",
+   "verdict": "PASS",
+   "evidence": {
+    "t0": {
+     "counts": {
+      "deploy": 13,
+      "reject": 7,
+      "audit": 16
+     },
+     "n_cells": 36,
+     "cells_with_margin_under_3_se": 6,
+     "cells_with_margin_under_1_se": 2,
+     "expected_case_level_flips": 0.878,
+     "expected_flips_de_inflated": 1.351
+    },
+    "t002": {
+     "counts": {
+      "deploy": 12,
+      "reject": 18,
+      "audit": 6
+     },
+     "n_cells": 36,
+     "cells_with_margin_under_3_se": 0,
+     "cells_with_margin_under_1_se": 0,
+     "expected_case_level_flips": 0.001,
+     "expected_flips_de_inflated": 0.032
+    }
+   },
+   "note": ""
+  },
+  {
+   "id": "C33",
+   "claim": "The two fragile cells have m=35, lower endpoint 0.000139 (flip 0.445) and upper endpoint 0.000557 (flip 0.305); at tau=0.02 neither is fragile",
+   "verdict": "PASS",
+   "evidence": [
+    {
+     "cell": "crcval ctranspath->phikon",
+     "tau": "0.0",
+     "m": 35,
+     "point": "deploy",
+     "margin": 0.000139,
+     "margin_over_se": 0.129,
+     "flip": 0.445,
+     "lo": 0.000139,
+     "hi": 0.004875
+    },
+    {
+     "cell": "crcval phikon->resnet18",
+     "tau": "0.0",
+     "m": 35,
+     "point": "reject",
+     "margin": 0.000557,
+     "margin_over_se": 0.582,
+     "flip": 0.305,
+     "lo": -0.004875,
+     "hi": -0.000557
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "C34",
+   "claim": "The counts are stable to about one decision",
+   "verdict": "PASS",
+   "evidence": {
+    "expected_flips_tau0": 0.878,
+    "n_cells": 36
+   },
+   "note": ""
+  },
+  {
+   "id": "C35",
+   "claim": "Information floor: bound named with sigma_z; median 39.0 labels with each cell's own variance, above 25 in 19, 50 in 10, 100 in 2; distribution-free version 157.7; CP reaches the structural width at 50, 1.28x the floor",
+   "verdict": "PASS",
+   "evidence": {
+    "median_floor_measured_var": 38.952,
+    "counts_above_measured": {
+     "25": 19,
+     "50": 10,
+     "100": 2
+    },
+    "floor_uniform_variance": 157.7,
+    "price_ratio": 1.284,
+    "median_var_z": 0.3615,
+    "max_var_z": 0.9536,
+    "n_cells": 36
+   },
+   "note": ""
+  },
+  {
+   "id": "C36",
+   "claim": "Median L3/L2 width ratio 1.51x at 25, 0.96 at 50, 0.59 at 100, 0.39 at 200; 50 labels beat the structural bound",
+   "verdict": "PASS",
+   "evidence": {
+    "ratios": {
+     "25": 1.51,
+     "50": 0.96,
+     "100": 0.59,
+     "200": 0.39
+    },
+    "first_below_l2": 50
+   },
+   "note": ""
+  },
+  {
+   "id": "C37",
+   "claim": "Design effect 2.451 at 50 labels and 3.039 at 100 labels",
+   "verdict": "PASS",
+   "evidence": {
+    "25": 2.578,
+    "50": 2.451,
+    "100": 3.039,
+    "200": 2.979
+   },
+   "note": ""
+  },
+  {
+   "id": "C38",
+   "claim": "Coverage numbers have wide uncertainty; the paper reports the pattern, not a precise estimate",
+   "verdict": "PASS",
+   "evidence": {
+    "min_detectable_difference": 0.024557,
+    "design_effect_used": 2.808
+   },
+   "note": ""
+  },
+  {
+   "id": "C39",
+   "claim": "Abstract: 'the identification step uses no new labels, and labels are spent only on the cells sent to audit'",
+   "verdict": "PASS",
+   "evidence": {
+    "zero_label_decisions": 20,
+    "cells_sent_to_audit": 16
+   },
+   "note": ""
+  }
+ ],
+ "floor_detail": [
+  {
+   "cell": "crcval|physics->resnet18",
+   "var_z": 0.4240580199021757,
+   "floor_quarter": 3.8414588206941254,
+   "floor_measured": 6.516005684157191,
+   "floor_universal": 15.365835282776501
+  },
+  {
+   "cell": "crcval|physics->ctranspath",
+   "var_z": 0.03848696060772183,
+   "floor_quarter": 138.78335128360314,
+   "floor_measured": 21.36539749543862,
+   "floor_universal": 555.1334051344126
+  },
+  {
+   "cell": "crcval|physics->phikon",
+   "var_z": 0.028544,
+   "floor_quarter": 1039.1757975147898,
+   "floor_measured": 118.64893585704863,
+   "floor_universal": 4156.703190059159
+  },
+  {
+   "cell": "crcval|resnet18->physics",
+   "var_z": 0.8740377454751924,
+   "floor_quarter": 17.649578920515662,
+   "floor_measured": 61.705592673095964,
+   "floor_universal": 70.59831568206265
+  },
+  {
+   "cell": "crcval|resnet18->ctranspath",
+   "var_z": 0.11918435408865152,
+   "floor_quarter": 85.63664866057667,
+   "floor_measured": 40.82619462771046,
+   "floor_universal": 342.5465946423067
+  },
+  {
+   "cell": "crcval|resnet18->phikon",
+   "var_z": 0.021749812042315644,
+   "floor_quarter": 675.2373208205917,
+   "floor_measured": 58.745139247218624,
+   "floor_universal": 2700.9492832823667
+  },
+  {
+   "cell": "crcval|ctranspath->resnet18",
+   "var_z": 0.3020214030915577,
+   "floor_quarter": 57.434077671175615,
+   "floor_measured": 69.38528289407186,
+   "floor_universal": 229.73631068470246
+  },
+  {
+   "cell": "crcval|ctranspath->phikon",
+   "var_z": 0.3314285714285714,
+   "floor_quarter": 4.070750047831763,
+   "floor_measured": 5.396651491982679,
+   "floor_universal": 16.28300019132705
+  },
+  {
+   "cell": "crcval|phikon->ctranspath",
+   "var_z": 0.75,
+   "floor_quarter": 24.009117629338284,
+   "floor_measured": 72.02735288801485,
+   "floor_universal": 96.03647051735314
+  },
+  {
+   "cell": "nct9000|physics->resnet18",
+   "var_z": 0.3615003463157334,
+   "floor_quarter": 3.8414588206941254,
+   "floor_measured": 5.554754776154221,
+   "floor_universal": 15.365835282776501
+  },
+  {
+   "cell": "nct9000|physics->ctranspath",
+   "var_z": 0.05195104447368235,
+   "floor_quarter": 101.06579679174219,
+   "floor_measured": 21.001894815583764,
+   "floor_universal": 404.26318716696875
+  },
+  {
+   "cell": "nct9000|physics->phikon",
+   "var_z": 0.024074239966025337,
+   "floor_quarter": 451.02041940820465,
+   "floor_measured": 43.431895225642045,
+   "floor_universal": 1804.0816776328186
+  },
+  {
+   "cell": "nct9000|resnet18->physics",
+   "var_z": 0.8392532043357169,
+   "floor_quarter": 23.246972199312566,
+   "floor_measured": 78.0403836375056,
+   "floor_universal": 92.98788879725026
+  },
+  {
+   "cell": "nct9000|resnet18->ctranspath",
+   "var_z": 0.1478356800326497,
+   "floor_quarter": 32.09559414159296,
+   "floor_measured": 18.97949594389729,
+   "floor_universal": 128.38237656637185
+  },
+  {
+   "cell": "nct9000|resnet18->phikon",
+   "var_z": 0.08482600883844071,
+   "floor_quarter": 134.65340037342023,
+   "floor_measured": 45.68844212080736,
+   "floor_universal": 538.6136014936809
+  },
+  {
+   "cell": "nct9000|ctranspath->resnet18",
+   "var_z": 0.5493934845226988,
+   "floor_quarter": 39.43695063803579,
+   "floor_measured": 86.6656149199206,
+   "floor_universal": 157.74780255214316
+  },
+  {
+   "cell": "nct9000|ctranspath->phikon",
+   "var_z": 0.3708408600897384,
+   "floor_quarter": 3.8414588206941254,
+   "floor_measured": 5.698279572262086,
+   "floor_universal": 15.365835282776501
+  },
+  {
+   "cell": "nct9000|phikon->resnet18",
+   "var_z": 0.5234964694424153,
+   "floor_quarter": 40.943437821492736,
+   "floor_measured": 85.73498058554603,
+   "floor_universal": 163.77375128597095
+  },
+  {
+   "cell": "nct9000|phikon->ctranspath",
+   "var_z": 0.9536000000000001,
+   "floor_quarter": 10.21181751683142,
+   "floor_measured": 38.95195673620177,
+   "floor_universal": 40.84727006732568
+  },
+  {
+   "cell": "pm7180|physics->resnet18",
+   "var_z": 0.5927574067481508,
+   "floor_quarter": 3.8414588206941254,
+   "floor_measured": 9.108212674737837,
+   "floor_universal": 15.365835282776501
+  },
+  {
+   "cell": "pm7180|physics->ctranspath",
+   "var_z": 0.07894483444832157,
+   "floor_quarter": 90.90493845100634,
+   "floor_measured": 28.70590126619823,
+   "floor_universal": 363.6197538040254
+  },
+  {
+   "cell": "pm7180|physics->phikon",
+   "var_z": 0.06119995537866384,
+   "floor_quarter": 158.48290687404483,
+   "floor_measured": 38.79658731588992,
+   "floor_universal": 633.9316274961793
+  },
+  {
+   "cell": "pm7180|resnet18->physics",
+   "var_z": 0.7923176361957527,
+   "floor_quarter": 11.79203521565586,
+   "floor_measured": 37.3721498720221,
+   "floor_universal": 47.16814086262344
+  },
+  {
+   "cell": "pm7180|resnet18->ctranspath",
+   "var_z": 0.10846687492393196,
+   "floor_quarter": 79.09395441731114,
+   "floor_measured": 34.31629624408665,
+   "floor_universal": 316.37581766924455
+  },
+  {
+   "cell": "pm7180|resnet18->phikon",
+   "var_z": 0.0800373332439124,
+   "floor_quarter": 127.23372397742196,
+   "floor_measured": 40.73379186337956,
+   "floor_universal": 508.93489590968784
+  },
+  {
+   "cell": "pm7180|ctranspath->resnet18",
+   "var_z": 0.4818583835047152,
+   "floor_quarter": 62.37053684279499,
+   "floor_measured": 120.21506424556192,
+   "floor_universal": 249.48214737117996
+  },
+  {
+   "cell": "pm7180|ctranspath->phikon",
+   "var_z": 0.6609119909926816,
+   "floor_quarter": 3.948907032296115,
+   "floor_measured": 10.439520035839308,
+   "floor_universal": 15.79562812918446
+  },
+  {
+   "cell": "pm7180|phikon->resnet18",
+   "var_z": 0.6638313609467456,
+   "floor_quarter": 33.91772946861599,
+   "floor_measured": 90.06261005349957,
+   "floor_universal": 135.67091787446395
+  },
+  {
+   "cell": "pm7180|phikon->ctranspath",
+   "var_z": 0.87603305785124,
+   "floor_quarter": 5.738475521938524,
+   "floor_measured": 20.10837703555318,
+   "floor_universal": 22.953902087754095
+  }
+ ]
+}

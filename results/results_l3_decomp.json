@@ -1,0 +1,77 @@
+{
+ "config": {
+  "n_cells": 36,
+  "draws": 400,
+  "seed": 20261028,
+  "k_labels": [
+   25,
+   50,
+   100,
+   200
+  ]
+ },
+ "rows": [
+  {
+   "k": 25,
+   "n_draws": 14400,
+   "zero_width_draws": 2880,
+   "zero_width_share": 0.2,
+   "coverage_of_zero_width_draws": 0.1388888888888889,
+   "positive_width_draws": 11520,
+   "coverage_of_positive_width_draws": 0.9388020833333334,
+   "overall_coverage": 0.7788194444444444,
+   "census_draws": 400,
+   "census_share": 0.027777777777777776,
+   "n_cells_with_m_at_most_k": 1,
+   "n_cells": 36
+  },
+  {
+   "k": 50,
+   "n_draws": 14400,
+   "zero_width_draws": 2640,
+   "zero_width_share": 0.18333333333333332,
+   "coverage_of_zero_width_draws": 0.45454545454545453,
+   "positive_width_draws": 11760,
+   "coverage_of_positive_width_draws": 0.9472789115646258,
+   "overall_coverage": 0.8569444444444444,
+   "census_draws": 1200,
+   "census_share": 0.08333333333333333,
+   "n_cells_with_m_at_most_k": 3,
+   "n_cells": 36
+  },
+  {
+   "k": 100,
+   "n_draws": 14400,
+   "zero_width_draws": 3445,
+   "zero_width_share": 0.23923611111111112,
+   "coverage_of_zero_width_draws": 0.8127721335268505,
+   "positive_width_draws": 10955,
+   "coverage_of_positive_width_draws": 0.9386581469648563,
+   "overall_coverage": 0.9085416666666667,
+   "census_draws": 2800,
+   "census_share": 0.19444444444444445,
+   "n_cells_with_m_at_most_k": 7,
+   "n_cells": 36
+  },
+  {
+   "k": 200,
+   "n_draws": 14400,
+   "zero_width_draws": 5771,
+   "zero_width_share": 0.40076388888888886,
+   "coverage_of_zero_width_draws": 0.9703690868133772,
+   "positive_width_draws": 8629,
+   "coverage_of_positive_width_draws": 0.9304670297832889,
+   "overall_coverage": 0.9464583333333333,
+   "census_draws": 5600,
+   "census_share": 0.3888888888888889,
+   "n_cells_with_m_at_most_k": 14,
+   "n_cells": 36
+  }
+ ],
+ "cell_m_summary": {
+  "min": 20,
+  "median": 373.5,
+  "max": 1647,
+  "n_m_below_25": 1
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "crcval": {
+  "n": 7180,
+  "train_size_per_fold": 1436,
+  "writer_fold_counts": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 1436,
+   "4": 5744
+  },
+  "writer_fold_share": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.2,
+   "4": 0.8
+  },
+  "no_case_scored_by_its_own_fold": true,
+  "canonical_vs_cache": {
+   "pred_equal": 7180,
+   "pred_total": 7180,
+   "pred_equal_all": true,
+   "conf_max_abs_diff": 0.0,
+   "conf_equal_all": true
+  },
+  "accuracy": {
+   "cache": 0.8979108635097494,
+   "canonical_rerun": 0.8979108635097494,
+   "standard_oof": 0.9307799442896936
+  },
+  "canonical_vs_standard": {
+   "pred_agreement": 0.9484679665738162,
+   "mean_margin_canonical": 0.7708317548746518,
+   "mean_margin_standard": 0.8257908077994429
+  }
+ },
+ "nct9000": {
+  "n": 9000,
+  "train_size_per_fold": 1800,
+  "writer_fold_counts": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 1800,
+   "4": 7200
+  },
+  "writer_fold_share": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.2,
+   "4": 0.8
+  },
+  "no_case_scored_by_its_own_fold": true,
+  "canonical_vs_cache": {
+   "pred_equal": 9000,
+   "pred_total": 9000,
+   "pred_equal_all": true,
+   "conf_max_abs_diff": 0.0,
+   "conf_equal_all": true
+  },
+  "accuracy": {
+   "cache": 0.7867777777777778,
+   "canonical_rerun": 0.7867777777777778,
+   "standard_oof": 0.8328888888888889
+  },
+  "canonical_vs_standard": {
+   "pred_agreement": 0.9082222222222223,
+   "mean_margin_canonical": 0.6433755555555556,
+   "mean_margin_standard": 0.696405111111111
+  }
+ },
+ "pm7180": {
+  "n": 7180,
+  "train_size_per_fold": 1436,
+  "writer_fold_counts": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 1436,
+   "4": 5744
+  },
+  "writer_fold_share": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.2,
+   "4": 0.8
+  },
+  "no_case_scored_by_its_own_fold": true,
+  "canonical_vs_cache": {
+   "pred_equal": 7180,
+   "pred_total": 7180,
+   "pred_equal_all": true,
+   "conf_max_abs_diff": 0.0,
+   "conf_equal_all": true
+  },
+  "accuracy": {
+   "cache": 0.8324512534818942,
+   "canonical_rerun": 0.8324512534818942,
+   "standard_oof": 0.8749303621169916
+  },
+  "canonical_vs_standard": {
+   "pred_agreement": 0.9238161559888579,
+   "mean_margin_canonical": 0.696050417827298,
+   "mean_margin_standard": 0.7511504178272981
+  }
+ },
+ "pathmnist_vs_crcval": {
+  "n_crcval": 7180,
+  "n_pm7180": 7180,
+  "n_equal": true,
+  "hist_crcval": [
+   1338,
+   847,
+   339,
+   634,
+   1035,
+   592,
+   741,
+   421,
+   1233
+  ],
+  "hist_pm7180": [
+   1338,
+   847,
+   339,
+   634,
+   1035,
+   592,
+   741,
+   421,
+   1233
+  ],
+  "hist_equal": true,
+  "label_vectors_equal_in_order": false,
+  "sorted_label_vectors_equal": true
+ }
+}

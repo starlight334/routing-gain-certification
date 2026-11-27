@@ -1,0 +1,1923 @@
+{
+  "config": {
+    "B": 1000,
+    "seed": 20261126,
+    "min_c": 20,
+    "domains": [
+      "crcval",
+      "nct9000",
+      "pm7180"
+    ],
+    "taus": [
+      0.0,
+      0.02
+    ],
+    "design_effect_inflation": 2.808,
+    "patient_ids_available": false,
+    "why": "sealed caches carry per-patch synthetic names only; no slide/patient barcode"
+  },
+  "definition_check": {
+    "max_abs_diff_vs_sealed_sharp": 4.540395837082656e-13
+  },
+  "aggregate": {
+    "0.0": {
+      "counts": {
+        "deploy": 13,
+        "reject": 7,
+        "audit": 16
+      },
+      "n_cells": 36,
+      "cells_with_margin_under_3_se": 6,
+      "cells_with_margin_under_1_se": 2,
+      "expected_case_level_flips": 0.878,
+      "expected_flips_de_inflated": 1.351
+    },
+    "0.02": {
+      "counts": {
+        "deploy": 12,
+        "reject": 18,
+        "audit": 6
+      },
+      "n_cells": 36,
+      "cells_with_margin_under_3_se": 0,
+      "cells_with_margin_under_1_se": 0,
+      "expected_case_level_flips": 0.001,
+      "expected_flips_de_inflated": 0.032
+    }
+  },
+  "cells": [
+    {
+      "domain": "crcval",
+      "a": "physics",
+      "b": "resnet18",
+      "n": 7180,
+      "m": 385,
+      "point": {
+        "qA": 0.102089,
+        "qB": 0.064067,
+        "qAB": 0.027437,
+        "D": 0.053621,
+        "lo": -0.03663,
+        "hi": 0.053621
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.002229,
+        "sd_hi": 0.002704,
+        "q05_lo": -0.04039,
+        "q95_lo": -0.033287,
+        "q05_hi": 0.049164,
+        "q95_hi": 0.058078,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.03663,
+          "margin_over_se": 13.548,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.033621,
+          "margin_over_se": 12.435,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "crcval",
+      "a": "physics",
+      "b": "ctranspath",
+      "n": 7180,
+      "m": 565,
+      "point": {
+        "qA": 0.102089,
+        "qB": 0.008914,
+        "qAB": 0.004735,
+        "D": 0.078691,
+        "lo": 0.065599,
+        "hi": 0.078691
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.003652,
+        "sd_hi": 0.003173,
+        "q05_lo": 0.059471,
+        "q95_lo": 0.071866,
+        "q05_hi": 0.073538,
+        "q95_hi": 0.083983,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.065599,
+          "margin_over_se": 17.96,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.045599,
+          "margin_over_se": 12.484,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "crcval",
+      "a": "physics",
+      "b": "phikon",
+      "n": 7180,
+      "m": 625,
+      "point": {
+        "qA": 0.102089,
+        "qB": 0.003621,
+        "qAB": 0.00195,
+        "D": 0.087047,
+        "lo": 0.081755,
+        "hi": 0.087047
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.003646,
+        "sd_hi": 0.00346,
+        "q05_lo": 0.076045,
+        "q95_lo": 0.087751,
+        "q05_hi": 0.081748,
+        "q95_hi": 0.092758,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.081755,
+          "margin_over_se": 22.421,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.061755,
+          "margin_over_se": 16.936,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "crcval",
+      "a": "resnet18",
+      "b": "physics",
+      "n": 7180,
+      "m": 493,
+      "point": {
+        "qA": 0.064067,
+        "qB": 0.102089,
+        "qAB": 0.027437,
+        "D": 0.068663,
+        "lo": -0.068663,
+        "hi": 0.032033
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.002937,
+        "sd_hi": 0.003739,
+        "q05_lo": -0.073538,
+        "q95_lo": -0.063928,
+        "q05_hi": 0.025905,
+        "q95_hi": 0.038029,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.032033,
+          "margin_over_se": 8.568,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "audit",
+          "case_flip_rate": 0.001,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1,
+            "audit": 999
+          },
+          "margin": 0.012033,
+          "margin_over_se": 3.219,
+          "flip_prob_de_inflated": 0.0274
+        }
+      }
+    },
+    {
+      "domain": "crcval",
+      "a": "resnet18",
+      "b": "ctranspath",
+      "n": 7180,
+      "m": 373,
+      "point": {
+        "qA": 0.064067,
+        "qB": 0.008914,
+        "qAB": 0.006825,
+        "D": 0.05195,
+        "lo": 0.040947,
+        "hi": 0.05195
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.003018,
+        "sd_hi": 0.002686,
+        "q05_lo": 0.036072,
+        "q95_lo": 0.045682,
+        "q05_hi": 0.047354,
+        "q95_hi": 0.056267,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.040947,
+          "margin_over_se": 13.568,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.020947,
+          "margin_over_se": 6.941,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "crcval",
+      "a": "resnet18",
+      "b": "phikon",
+      "n": 7180,
+      "m": 411,
+      "point": {
+        "qA": 0.064067,
+        "qB": 0.003621,
+        "qAB": 0.002925,
+        "D": 0.057242,
+        "lo": 0.052925,
+        "hi": 0.057242
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.002819,
+        "sd_hi": 0.002725,
+        "q05_lo": 0.048189,
+        "q95_lo": 0.057249,
+        "q05_hi": 0.052646,
+        "q95_hi": 0.061699,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.052925,
+          "margin_over_se": 18.775,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.032925,
+          "margin_over_se": 11.68,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "crcval",
+      "a": "ctranspath",
+      "b": "physics",
+      "n": 7180,
+      "m": 168,
+      "point": {
+        "qA": 0.008914,
+        "qB": 0.102089,
+        "qAB": 0.004735,
+        "D": 0.023398,
+        "lo": -0.023398,
+        "hi": -0.010306
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.001836,
+        "sd_hi": 0.002037,
+        "q05_lo": -0.026602,
+        "q95_lo": -0.020474,
+        "q05_hi": -0.013649,
+        "q95_hi": -0.006964,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 1.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.010306,
+          "margin_over_se": 5.059,
+          "flip_prob_de_inflated": 0.0013
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.030306,
+          "margin_over_se": 14.875,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "crcval",
+      "a": "ctranspath",
+      "b": "resnet18",
+      "n": 7180,
+      "m": 58,
+      "point": {
+        "qA": 0.008914,
+        "qB": 0.064067,
+        "qAB": 0.006825,
+        "D": 0.008078,
+        "lo": -0.008078,
+        "hi": 0.002089
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.001043,
+        "sd_hi": 0.000828,
+        "q05_lo": -0.009889,
+        "q95_lo": -0.006407,
+        "q05_hi": 0.000139,
+        "q95_hi": 0.003064,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.035
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.035,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 35,
+            "audit": 965
+          },
+          "margin": 0.002089,
+          "margin_over_se": 2.003,
+          "flip_prob_de_inflated": 0.116
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.017911,
+          "margin_over_se": 21.625,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "crcval",
+      "a": "ctranspath",
+      "b": "phikon",
+      "n": 7180,
+      "m": 35,
+      "point": {
+        "qA": 0.008914,
+        "qB": 0.003621,
+        "qAB": 0.002507,
+        "D": 0.004875,
+        "lo": 0.000139,
+        "hi": 0.004875
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.001081,
+        "sd_hi": 0.000819,
+        "q05_lo": -0.001532,
+        "q95_lo": 0.00195,
+        "q05_hi": 0.003482,
+        "q95_hi": 0.006128,
+        "p_lo_above_0": 0.555,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.445,
+          "case_bootstrap_counts": {
+            "deploy": 555,
+            "reject": 0,
+            "audit": 445
+          },
+          "margin": 0.000139,
+          "margin_over_se": 0.129,
+          "flip_prob_de_inflated": 0.4694
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.015125,
+          "margin_over_se": 18.457,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "crcval",
+      "a": "phikon",
+      "b": "physics",
+      "n": 7180,
+      "m": 108,
+      "point": {
+        "qA": 0.003621,
+        "qB": 0.102089,
+        "qAB": 0.00195,
+        "D": 0.015042,
+        "lo": -0.015042,
+        "hi": -0.009749
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.001401,
+        "sd_hi": 0.001599,
+        "q05_lo": -0.01727,
+        "q95_lo": -0.012674,
+        "q05_hi": -0.012256,
+        "q95_hi": -0.007103,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 1.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.009749,
+          "margin_over_se": 6.096,
+          "flip_prob_de_inflated": 0.0001
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.029749,
+          "margin_over_se": 18.602,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "crcval",
+      "a": "phikon",
+      "b": "resnet18",
+      "n": 7180,
+      "m": 35,
+      "point": {
+        "qA": 0.003621,
+        "qB": 0.064067,
+        "qAB": 0.002925,
+        "D": 0.004875,
+        "lo": -0.004875,
+        "hi": -0.000557
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.000807,
+        "sd_hi": 0.000957,
+        "q05_lo": -0.006135,
+        "q95_lo": -0.003482,
+        "q05_hi": -0.002228,
+        "q95_hi": 0.000836,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.695
+      },
+      "decisions": {
+        "0.0": {
+          "point": "reject",
+          "case_flip_rate": 0.305,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 695,
+            "audit": 305
+          },
+          "margin": 0.000557,
+          "margin_over_se": 0.582,
+          "flip_prob_de_inflated": 0.3642
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.020557,
+          "margin_over_se": 21.477,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "crcval",
+      "a": "phikon",
+      "b": "ctranspath",
+      "n": 7180,
+      "m": 20,
+      "point": {
+        "qA": 0.003621,
+        "qB": 0.008914,
+        "qAB": 0.002507,
+        "D": 0.002786,
+        "lo": -0.002786,
+        "hi": 0.001114
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.000619,
+        "sd_hi": 0.000468,
+        "q05_lo": -0.0039,
+        "q95_lo": -0.001811,
+        "q05_hi": 0.000279,
+        "q95_hi": 0.001671,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.024
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.024,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 24,
+            "audit": 976
+          },
+          "margin": 0.001114,
+          "margin_over_se": 1.799,
+          "flip_prob_de_inflated": 0.1416
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.018886,
+          "margin_over_se": 40.389,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "physics",
+      "b": "resnet18",
+      "n": 9000,
+      "m": 1096,
+      "point": {
+        "qA": 0.213222,
+        "qB": 0.115,
+        "qAB": 0.057,
+        "D": 0.121778,
+        "lo": -0.051222,
+        "hi": 0.121778
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.00569,
+        "sd_hi": 0.003391,
+        "q05_lo": -0.060333,
+        "q95_lo": -0.041111,
+        "q05_hi": 0.116222,
+        "q95_hi": 0.127111,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.051222,
+          "margin_over_se": 9.001,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.071222,
+          "margin_over_se": 12.516,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "physics",
+      "b": "ctranspath",
+      "n": 9000,
+      "m": 1508,
+      "point": {
+        "qA": 0.213222,
+        "qB": 0.025,
+        "qAB": 0.017333,
+        "D": 0.167556,
+        "lo": 0.134889,
+        "hi": 0.167556
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.004546,
+        "sd_hi": 0.003969,
+        "q05_lo": 0.127,
+        "q95_lo": 0.142111,
+        "q05_hi": 0.161,
+        "q95_hi": 0.174,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.134889,
+          "margin_over_se": 29.672,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.114889,
+          "margin_over_se": 25.272,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "physics",
+      "b": "phikon",
+      "n": 9000,
+      "m": 1647,
+      "point": {
+        "qA": 0.213222,
+        "qB": 0.013,
+        "qAB": 0.009111,
+        "D": 0.183,
+        "lo": 0.166111,
+        "hi": 0.183
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.004218,
+        "sd_hi": 0.003953,
+        "q05_lo": 0.159333,
+        "q95_lo": 0.172889,
+        "q05_hi": 0.176556,
+        "q95_hi": 0.189228,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.166111,
+          "margin_over_se": 39.386,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.146111,
+          "margin_over_se": 34.644,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "resnet18",
+      "b": "physics",
+      "n": 9000,
+      "m": 1107,
+      "point": {
+        "qA": 0.115,
+        "qB": 0.213222,
+        "qAB": 0.057,
+        "D": 0.123,
+        "lo": -0.123,
+        "hi": 0.05
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.003413,
+        "sd_hi": 0.004435,
+        "q05_lo": -0.129006,
+        "q95_lo": -0.117333,
+        "q05_hi": 0.043,
+        "q95_hi": 0.057333,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.05,
+          "margin_over_se": 11.274,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.03,
+          "margin_over_se": 6.764,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "resnet18",
+      "b": "ctranspath",
+      "n": 9000,
+      "m": 792,
+      "point": {
+        "qA": 0.115,
+        "qB": 0.025,
+        "qAB": 0.019556,
+        "D": 0.088,
+        "lo": 0.057556,
+        "hi": 0.088
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.003387,
+        "sd_hi": 0.002941,
+        "q05_lo": 0.051883,
+        "q95_lo": 0.063,
+        "q05_hi": 0.083106,
+        "q95_hi": 0.092667,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.057556,
+          "margin_over_se": 16.993,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.037556,
+          "margin_over_se": 11.088,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "resnet18",
+      "b": "phikon",
+      "n": 9000,
+      "m": 894,
+      "point": {
+        "qA": 0.115,
+        "qB": 0.013,
+        "qAB": 0.009222,
+        "D": 0.099333,
+        "lo": 0.082556,
+        "hi": 0.099333
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.003582,
+        "sd_hi": 0.003229,
+        "q05_lo": 0.077328,
+        "q95_lo": 0.089,
+        "q05_hi": 0.094333,
+        "q95_hi": 0.105117,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.082556,
+          "margin_over_se": 23.049,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.062556,
+          "margin_over_se": 17.465,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "ctranspath",
+      "b": "physics",
+      "n": 9000,
+      "m": 374,
+      "point": {
+        "qA": 0.025,
+        "qB": 0.213222,
+        "qAB": 0.017333,
+        "D": 0.041556,
+        "lo": -0.041556,
+        "hi": -0.008889
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.002105,
+        "sd_hi": 0.002583,
+        "q05_lo": -0.045111,
+        "q95_lo": -0.038222,
+        "q05_hi": -0.013,
+        "q95_hi": -0.004556,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 1.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.008889,
+          "margin_over_se": 3.442,
+          "flip_prob_de_inflated": 0.02
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.028889,
+          "margin_over_se": 11.185,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "ctranspath",
+      "b": "resnet18",
+      "n": 9000,
+      "m": 157,
+      "point": {
+        "qA": 0.025,
+        "qB": 0.115,
+        "qAB": 0.019556,
+        "D": 0.017444,
+        "lo": -0.017444,
+        "hi": 0.005444
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.001377,
+        "sd_hi": 0.000788,
+        "q05_lo": -0.019889,
+        "q95_lo": -0.015333,
+        "q05_hi": 0.004222,
+        "q95_hi": 0.006778,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.005444,
+          "margin_over_se": 3.955,
+          "flip_prob_de_inflated": 0.0091
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.014556,
+          "margin_over_se": 18.473,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "ctranspath",
+      "b": "phikon",
+      "n": 9000,
+      "m": 131,
+      "point": {
+        "qA": 0.025,
+        "qB": 0.013,
+        "qAB": 0.007889,
+        "D": 0.014556,
+        "lo": -0.003556,
+        "hi": 0.014556
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.001837,
+        "sd_hi": 0.001253,
+        "q05_lo": -0.006111,
+        "q95_lo": -0.000222,
+        "q05_hi": 0.012444,
+        "q95_hi": 0.016667,
+        "p_lo_above_0": 0.041,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.041,
+          "case_bootstrap_counts": {
+            "deploy": 41,
+            "reject": 0,
+            "audit": 959
+          },
+          "margin": 0.003556,
+          "margin_over_se": 1.935,
+          "flip_prob_de_inflated": 0.1241
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.005444,
+          "margin_over_se": 4.345,
+          "flip_prob_de_inflated": 0.0048
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "phikon",
+      "b": "physics",
+      "n": 9000,
+      "m": 252,
+      "point": {
+        "qA": 0.013,
+        "qB": 0.213222,
+        "qAB": 0.009111,
+        "D": 0.028,
+        "lo": -0.028,
+        "hi": -0.011111
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.001718,
+        "sd_hi": 0.001923,
+        "q05_lo": -0.030778,
+        "q95_lo": -0.025111,
+        "q05_hi": -0.014333,
+        "q95_hi": -0.007889,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 1.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.011111,
+          "margin_over_se": 5.777,
+          "flip_prob_de_inflated": 0.0003
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.031111,
+          "margin_over_se": 16.174,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "phikon",
+      "b": "resnet18",
+      "n": 9000,
+      "m": 111,
+      "point": {
+        "qA": 0.013,
+        "qB": 0.115,
+        "qAB": 0.009222,
+        "D": 0.012333,
+        "lo": -0.012333,
+        "hi": 0.003778
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.001119,
+        "sd_hi": 0.000981,
+        "q05_lo": -0.014222,
+        "q95_lo": -0.01055,
+        "q05_hi": 0.001444,
+        "q95_hi": 0.004889,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.004
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.004,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 4,
+            "audit": 996
+          },
+          "margin": 0.003778,
+          "margin_over_se": 3.377,
+          "flip_prob_de_inflated": 0.0219
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.016222,
+          "margin_over_se": 16.528,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "nct9000",
+      "a": "phikon",
+      "b": "ctranspath",
+      "n": 9000,
+      "m": 75,
+      "point": {
+        "qA": 0.013,
+        "qB": 0.025,
+        "qAB": 0.007889,
+        "D": 0.008333,
+        "lo": -0.008333,
+        "hi": 0.005111
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.000998,
+        "sd_hi": 0.000754,
+        "q05_lo": -0.010111,
+        "q95_lo": -0.006778,
+        "q05_hi": 0.003889,
+        "q95_hi": 0.006444,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.005111,
+          "margin_over_se": 5.121,
+          "flip_prob_de_inflated": 0.0011
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.014889,
+          "margin_over_se": 19.759,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "physics",
+      "b": "resnet18",
+      "n": 7180,
+      "m": 636,
+      "point": {
+        "qA": 0.167549,
+        "qB": 0.133287,
+        "qAB": 0.06532,
+        "D": 0.088579,
+        "lo": -0.067967,
+        "hi": 0.088579
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.003039,
+        "sd_hi": 0.003357,
+        "q05_lo": -0.07312,
+        "q95_lo": -0.063092,
+        "q05_hi": 0.082869,
+        "q95_hi": 0.094018,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.067967,
+          "margin_over_se": 20.243,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.068579,
+          "margin_over_se": 20.426,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "physics",
+      "b": "ctranspath",
+      "n": 7180,
+      "m": 934,
+      "point": {
+        "qA": 0.167549,
+        "qB": 0.019359,
+        "qAB": 0.011978,
+        "D": 0.130084,
+        "lo": 0.103343,
+        "hi": 0.130084
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.00463,
+        "sd_hi": 0.004092,
+        "q05_lo": 0.095543,
+        "q95_lo": 0.110585,
+        "q05_hi": 0.12312,
+        "q95_hi": 0.13663,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.103343,
+          "margin_over_se": 22.319,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.083343,
+          "margin_over_se": 18.0,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "physics",
+      "b": "phikon",
+      "n": 7180,
+      "m": 1002,
+      "point": {
+        "qA": 0.167549,
+        "qB": 0.015599,
+        "qAB": 0.009471,
+        "D": 0.139554,
+        "lo": 0.117827,
+        "hi": 0.139554
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.004504,
+        "sd_hi": 0.004182,
+        "q05_lo": 0.110167,
+        "q95_lo": 0.125209,
+        "q05_hi": 0.13273,
+        "q95_hi": 0.1461,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.117827,
+          "margin_over_se": 26.163,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.097827,
+          "margin_over_se": 21.722,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "resnet18",
+      "b": "physics",
+      "n": 7180,
+      "m": 855,
+      "point": {
+        "qA": 0.133287,
+        "qB": 0.167549,
+        "qAB": 0.06532,
+        "D": 0.119081,
+        "lo": -0.102228,
+        "hi": 0.067967
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.003507,
+        "sd_hi": 0.002893,
+        "q05_lo": -0.107799,
+        "q95_lo": -0.096379,
+        "q05_hi": 0.063092,
+        "q95_hi": 0.072702,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.067967,
+          "margin_over_se": 19.38,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.047967,
+          "margin_over_se": 13.677,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "resnet18",
+      "b": "ctranspath",
+      "n": 7180,
+      "m": 785,
+      "point": {
+        "qA": 0.133287,
+        "qB": 0.019359,
+        "qAB": 0.014624,
+        "D": 0.109331,
+        "lo": 0.085237,
+        "hi": 0.109331
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.004303,
+        "sd_hi": 0.003789,
+        "q05_lo": 0.078823,
+        "q95_lo": 0.092347,
+        "q05_hi": 0.103621,
+        "q95_hi": 0.115606,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.085237,
+          "margin_over_se": 19.811,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.065237,
+          "margin_over_se": 15.163,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "resnet18",
+      "b": "phikon",
+      "n": 7180,
+      "m": 846,
+      "point": {
+        "qA": 0.133287,
+        "qB": 0.015599,
+        "qAB": 0.010724,
+        "D": 0.117827,
+        "lo": 0.097354,
+        "hi": 0.117827
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.004006,
+        "sd_hi": 0.003682,
+        "q05_lo": 0.090947,
+        "q95_lo": 0.104185,
+        "q05_hi": 0.111838,
+        "q95_hi": 0.124095,
+        "p_lo_above_0": 1.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.097354,
+          "margin_over_se": 24.304,
+          "flip_prob_de_inflated": 0.0
+        },
+        "0.02": {
+          "point": "deploy",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 1000,
+            "reject": 0,
+            "audit": 0
+          },
+          "margin": 0.077354,
+          "margin_over_se": 19.311,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "ctranspath",
+      "b": "physics",
+      "n": 7180,
+      "m": 272,
+      "point": {
+        "qA": 0.019359,
+        "qB": 0.167549,
+        "qAB": 0.011978,
+        "D": 0.037883,
+        "lo": -0.037883,
+        "hi": -0.011142
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.002254,
+        "sd_hi": 0.002728,
+        "q05_lo": -0.041365,
+        "q95_lo": -0.033983,
+        "q05_hi": -0.015181,
+        "q95_hi": -0.0064,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 1.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.011142,
+          "margin_over_se": 4.084,
+          "flip_prob_de_inflated": 0.0074
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.031142,
+          "margin_over_se": 11.414,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "ctranspath",
+      "b": "resnet18",
+      "n": 7180,
+      "m": 137,
+      "point": {
+        "qA": 0.019359,
+        "qB": 0.133287,
+        "qAB": 0.014624,
+        "D": 0.019081,
+        "lo": -0.019081,
+        "hi": 0.004735
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.001664,
+        "sd_hi": 0.001451,
+        "q05_lo": -0.022145,
+        "q95_lo": -0.016574,
+        "q05_hi": 0.001247,
+        "q95_hi": 0.005989,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.022
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.022,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 22,
+            "audit": 978
+          },
+          "margin": 0.004735,
+          "margin_over_se": 2.847,
+          "flip_prob_de_inflated": 0.0447
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.015265,
+          "margin_over_se": 10.52,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "ctranspath",
+      "b": "phikon",
+      "n": 7180,
+      "m": 73,
+      "point": {
+        "qA": 0.019359,
+        "qB": 0.015599,
+        "qAB": 0.009331,
+        "D": 0.010167,
+        "lo": -0.006267,
+        "hi": 0.010028
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.000911,
+        "sd_hi": 0.001118,
+        "q05_lo": -0.007799,
+        "q95_lo": -0.004875,
+        "q05_hi": 0.007939,
+        "q95_hi": 0.011699,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.006267,
+          "margin_over_se": 5.606,
+          "flip_prob_de_inflated": 0.0004
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.009972,
+          "margin_over_se": 8.92,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "phikon",
+      "b": "physics",
+      "n": 7180,
+      "m": 217,
+      "point": {
+        "qA": 0.015599,
+        "qB": 0.167549,
+        "qAB": 0.009471,
+        "D": 0.030223,
+        "lo": -0.030223,
+        "hi": -0.008496
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.002057,
+        "sd_hi": 0.002256,
+        "q05_lo": -0.033565,
+        "q95_lo": -0.02688,
+        "q05_hi": -0.011978,
+        "q95_hi": -0.004735,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.999
+      },
+      "decisions": {
+        "0.0": {
+          "point": "reject",
+          "case_flip_rate": 0.001,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 999,
+            "audit": 1
+          },
+          "margin": 0.008496,
+          "margin_over_se": 3.766,
+          "flip_prob_de_inflated": 0.0123
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.028496,
+          "margin_over_se": 12.633,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "phikon",
+      "b": "resnet18",
+      "n": 7180,
+      "m": 104,
+      "point": {
+        "qA": 0.015599,
+        "qB": 0.133287,
+        "qAB": 0.010724,
+        "D": 0.014485,
+        "lo": -0.014485,
+        "hi": 0.004875
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.001365,
+        "sd_hi": 0.001031,
+        "q05_lo": -0.016713,
+        "q95_lo": -0.012396,
+        "q05_hi": 0.002925,
+        "q95_hi": 0.006267,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.001
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.001,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1,
+            "audit": 999
+          },
+          "margin": 0.004875,
+          "margin_over_se": 3.57,
+          "flip_prob_de_inflated": 0.0166
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.015125,
+          "margin_over_se": 14.666,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    },
+    {
+      "domain": "pm7180",
+      "a": "phikon",
+      "b": "ctranspath",
+      "n": 7180,
+      "m": 55,
+      "point": {
+        "qA": 0.015599,
+        "qB": 0.019359,
+        "qAB": 0.009331,
+        "D": 0.00766,
+        "lo": -0.00766,
+        "hi": 0.006267
+      },
+      "case_bootstrap": {
+        "B": 1000,
+        "sd_lo": 0.001013,
+        "sd_hi": 0.000913,
+        "q05_lo": -0.009331,
+        "q95_lo": -0.005989,
+        "q05_hi": 0.004735,
+        "q95_hi": 0.00766,
+        "p_lo_above_0": 0.0,
+        "p_hi_below_0": 0.0
+      },
+      "decisions": {
+        "0.0": {
+          "point": "audit",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 0,
+            "audit": 1000
+          },
+          "margin": 0.006267,
+          "margin_over_se": 6.186,
+          "flip_prob_de_inflated": 0.0001
+        },
+        "0.02": {
+          "point": "reject",
+          "case_flip_rate": 0.0,
+          "case_bootstrap_counts": {
+            "deploy": 0,
+            "reject": 1000,
+            "audit": 0
+          },
+          "margin": 0.013733,
+          "margin_over_se": 15.035,
+          "flip_prob_de_inflated": 0.0
+        }
+      }
+    }
+  ],
+  "caveat": "Case-level resampling treats patches as independent. Patches from one slide are correlated, so every sd here is a lower bound; the de-inflated column multiplies sd by sqrt(design effect) as an approximation, and neither column is a patient-level bootstrap."
+}

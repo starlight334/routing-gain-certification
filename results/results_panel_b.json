@@ -1,0 +1,36 @@
+{
+ "source_file": "<PROJECT_ROOT>\\audit_before_fusion_20261126\\inputs\\实验数据\\选择后认证的覆盖失效实验.json",
+ "n_cells": 33,
+ "draws_per_cell": 200,
+ "seed": 20261028,
+ "arm_map": {
+  "uniform": "uniform",
+  "stratified": "stratified",
+  "split": "two_phase",
+  "active": "top_gap"
+ },
+ "numbers": {
+  "n_cells": "33",
+  "draws": "200",
+  "uniform_cov_25": "0.756",
+  "uniform_w_25": "0.0202",
+  "uniform_cov_100": "0.900",
+  "uniform_w_100": "0.0097",
+  "stratified_cov_25": "0.762",
+  "stratified_w_25": "0.0200",
+  "stratified_cov_100": "0.903",
+  "stratified_w_100": "0.0096",
+  "two_phase_cov_25": "0.630",
+  "two_phase_w_25": "0.0235",
+  "two_phase_cov_100": "0.808",
+  "two_phase_w_100": "0.0122",
+  "top_gap_cov_25": "0.273",
+  "top_gap_w_25": "0.0125",
+  "top_gap_cov_100": "0.303",
+  "top_gap_w_100": "0.0052",
+  "uniform_cov_50": "0.838",
+  "stratified_cov_50": "0.836",
+  "two_phase_cov_50": "0.721",
+  "top_gap_cov_50": "0.303"
+ }
+}

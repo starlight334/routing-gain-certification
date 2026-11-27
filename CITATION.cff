@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Certifying Routing Gain under Partial Identification: Sharp Intervals, Finite-Label Audits, and a Linear-Program Lower Bound"
+message: "If you use this code, please cite the preprint."
+type: software
+authors:
+  - family-names: Liu
+    given-names: Xiaoan
+  - family-names: Xu
+    given-names: Yuemin
+year: 2026
+license: MIT

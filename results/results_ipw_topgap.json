@@ -1,0 +1,108 @@
+{
+ "config": {
+  "cells": 33,
+  "draws": 200,
+  "k_grid": [
+   25,
+   50,
+   100
+  ],
+  "min_m": 40,
+  "pps_ht": "gap-proportional PPS without replacement, Horvitz-Thompson mean with Poisson variance",
+  "seed": 20261028,
+  "top_gap": "k largest absolute confidence gaps, naive normal interval",
+  "z": 1.959963984540054
+ },
+ "rows": [
+  {
+   "arm": "top_gap",
+   "coverage": 0.2727272727272727,
+   "draws": 200,
+   "k": 25,
+   "mean_bias": 0.012222505838327567,
+   "mean_width": 0.012524360666241753,
+   "n_cells": 33,
+   "n_eval": 6600
+  },
+  {
+   "arm": "pps_ht",
+   "coverage": 0.6192424242424243,
+   "draws": 200,
+   "k": 25,
+   "mean_bias": 0.01582205709199441,
+   "mean_width": 0.12487126414676535,
+   "n_cells": 33,
+   "n_eval": 6600
+  },
+  {
+   "arm": "pps_hajek",
+   "coverage": 0.25575757575757574,
+   "draws": 200,
+   "k": 25,
+   "mean_bias": -0.0011515674414721688,
+   "mean_width": 0.01404188351358747,
+   "n_cells": 33,
+   "n_eval": 6600
+  },
+  {
+   "arm": "top_gap",
+   "coverage": 0.30303030303030304,
+   "draws": 200,
+   "k": 50,
+   "mean_bias": 0.01085819907524643,
+   "mean_width": 0.008378249929939368,
+   "n_cells": 33,
+   "n_eval": 6600
+  },
+  {
+   "arm": "pps_ht",
+   "coverage": 0.514090909090909,
+   "draws": 200,
+   "k": 50,
+   "mean_bias": 0.00970470543103538,
+   "mean_width": 0.08239242790015416,
+   "n_cells": 33,
+   "n_eval": 6600
+  },
+  {
+   "arm": "pps_hajek",
+   "coverage": 0.24454545454545454,
+   "draws": 200,
+   "k": 50,
+   "mean_bias": -0.0006227863309458453,
+   "mean_width": 0.011304614607485804,
+   "n_cells": 33,
+   "n_eval": 6600
+  },
+  {
+   "arm": "top_gap",
+   "coverage": 0.30303030303030304,
+   "draws": 200,
+   "k": 100,
+   "mean_bias": 0.009574453541918724,
+   "mean_width": 0.005240043346956397,
+   "n_cells": 33,
+   "n_eval": 6600
+  },
+  {
+   "arm": "pps_ht",
+   "coverage": 0.39015151515151514,
+   "draws": 200,
+   "k": 100,
+   "mean_bias": 0.023445374085275365,
+   "mean_width": 0.058626317370801456,
+   "n_cells": 33,
+   "n_eval": 6600
+  },
+  {
+   "arm": "pps_hajek",
+   "coverage": 0.22166666666666668,
+   "draws": 200,
+   "k": 100,
+   "mean_bias": -0.0004296204725505106,
+   "mean_width": 0.008895317226997825,
+   "n_cells": 33,
+   "n_eval": 6600
+  }
+ ]
+}

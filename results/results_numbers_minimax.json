@@ -1,0 +1,14 @@
+{
+ "numbers": {
+  "bound_25": "0.0181",
+  "ratio_25": "1.6",
+  "bound_50": "0.0127",
+  "ratio_50": "1.5",
+  "bound_100": "0.0084",
+  "ratio_100": "1.5",
+  "n_cells": "36",
+  "grid": "50"
+ },
+ "source": "results_minimax_strict_g50.json",
+ "note": "printed forms for the linear-program lower bound"
+}

@@ -1,0 +1,258 @@
+{
+ "n_checks": 17,
+ "n_consistent": 17,
+ "n_inconsistent": 0,
+ "alpha": 0.05,
+ "tail_budget": 0.0125,
+ "checks": [
+  {
+   "check": "Eq.(13) counts",
+   "doc": "L478: D=m/n, q_A, q_B, q_AB from the cohort",
+   "code": "sharp_interval_v2.py:125-128",
+   "expected": "identical",
+   "observed": {
+    "max_abs_diff": 4.874642356433867e-13,
+    "n_cells": 36
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "Thm 1 feasibility",
+   "doc": "L122: four conditions",
+   "code": "sharp_interval_v2.py implied by counts",
+   "expected": {
+    "violations": 0
+   },
+   "observed": {
+    "violations": 0,
+    "min_slack": 0.0051532033426183845
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "closed form vs sealed",
+   "doc": "L124-126: eqs. (10),(11)",
+   "code": "sharp_interval_v2.py:155-160",
+   "expected": "identical",
+   "observed": {
+    "max_abs_diff": 4.540395837082656e-13
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "closed form vs LP",
+   "doc": "L484: 'closed form and LP agree in all 36 cells'",
+   "code": "sharp_interval_v2.py:86-96",
+   "expected": {
+    "mismatches": 0
+   },
+   "observed": {
+    "max_abs_diff": 1.3877787807814457e-17,
+    "mismatches": 0
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "Appendix A construction",
+   "doc": "L486: explicit table, re-marginalised",
+   "code": "sharp_interval_v2.py:99-150",
+   "expected": "{'residual < 1e-12'}",
+   "observed": {
+    "max_residual": 2.220446049250313e-16,
+    "min_cell_mass": 0.0
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "strictly inside [-D,D]",
+   "doc": "L180: 'strictly inside in every cell'",
+   "code": "sharp_interval_v2.py width_sharp vs 2D",
+   "expected": {
+    "strict": 36,
+    "equal": 0
+   },
+   "observed": {
+    "strict": 36,
+    "equal": 0,
+    "cells": 36
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "small-switch regime",
+   "doc": "L150: 12 of the 36 cells; width identity",
+   "code": "sharp_interval_v2.py common_regime",
+   "expected": {
+    "cells": 12,
+    "width_identity": 12
+   },
+   "observed": {
+    "cells": 12,
+    "width_identity": 12
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "decision rule",
+   "doc": "L252-256: deploy if lo>=tau, reject if hi<tau, else audit",
+   "code": "cert_first_routing.py:113-121",
+   "expected": {
+    "mismatches": 0
+   },
+   "observed": {
+    "comparisons": 180,
+    "mismatches": 0
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "eq.(14) at alpha/4 = shipped code",
+   "doc": "L492-496: four tails, alpha/4 each",
+   "code": "cp_core_v2.py:68-72",
+   "expected": {
+    "mismatches": 0
+   },
+   "observed": {
+    "comparisons": 490,
+    "mismatches": 0,
+    "max_abs_diff": 0.0
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "detects the two-tail rule",
+   "doc": "old allocation would fail this check",
+   "code": "cp_core_v2.py A4 vs ALPHA/2",
+   "expected": {
+    "wider_under_alpha4": true
+   },
+   "observed": {
+    "width_alpha4": 0.11528788264794543,
+    "width_alpha2": 0.10108425621952838
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "tail budget",
+   "doc": "L494: 'the four error budgets add to alpha'",
+   "code": "cp_core_v2.py:51 A4=ALPHA/4",
+   "expected": {
+    "sum": 0.05
+   },
+   "observed": {
+    "per_tail": 0.0125,
+    "sum_of_four": 0.05
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "census is the only point draw",
+   "doc": "Table 3 note: zero width only at census",
+   "code": "cp_core_v2.py:122-131",
+   "expected": {
+    "zero_share == census_share": true
+   },
+   "observed": {
+    "budgets": 4,
+    "identical": true,
+    "census_share": [
+     0.027777777777777776,
+     0.08333333333333333,
+     0.19444444444444445,
+     0.3888888888888889
+    ]
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "two-sided coverage",
+   "doc": "Table 3: nominal 95%, four tails",
+   "code": "cp_core_v2.py ladder()",
+   "expected": "{'min_coverage >= 0.95'}",
+   "observed": {
+    "min_coverage": 0.9970138888888889
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "cost of the fourth tail",
+   "doc": "§18: width grows 13-14%",
+   "code": "cp_core_v2.py cp4 vs cp2s",
+   "expected": {
+    "cp4 wider at every budget": true
+   },
+   "observed": {
+    "ratio": {
+     "25": 1.1316912391339407,
+     "50": 1.1346324222592077,
+     "100": 1.1357671626367072,
+     "200": 1.1366497757796237
+    }
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "actions partition",
+   "doc": "L252-256: three actions, no residual",
+   "code": "cp_core_v2.py stress()",
+   "expected": {
+    "max_deviation": 0.0
+   },
+   "observed": {
+    "max_deviation": 1.1102230246251565e-16,
+    "rows": 20
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "false certification at tau=0.02",
+   "doc": "§5.3: 0.000000 at every budget",
+   "code": "cp_core_v2.py stress()",
+   "expected": {
+    "max": 0.0
+   },
+   "observed": {
+    "max": 0.0
+   },
+   "verdict": "consistent",
+   "note": ""
+  },
+  {
+   "check": "eq.(14) printed with alpha/4",
+   "doc": "L508-512: four tails, alpha/4 each",
+   "code": "cp_core_v2.py:51 A4=ALPHA/4",
+   "expected": {
+    "one equation": true,
+    "alpha/4 in eq": true,
+    "alpha/2 absent": true,
+    "intro says alpha/4": true,
+    "tail budget stated": true
+   },
+   "observed": {
+    "n_eq14": 1,
+    "eq_has_alpha4": true,
+    "eq_has_alpha2": false,
+    "intro_alpha4": true,
+    "tail_budget_stated": true
+   },
+   "verdict": "consistent",
+   "note": ""
+  }
+ ],
+ "scope_note": "identification chain re-run; CP chain re-run against cp_core_v2.py (four tails, census exact). Appendix A construction and the LP comparison are re-executed here, not copied from the earlier receipt."
+}

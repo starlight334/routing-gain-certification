@@ -1,0 +1,304 @@
+{
+  "config": {
+    "k_grid": [
+      25,
+      50,
+      100,
+      200
+    ],
+    "nominal": 0.95,
+    "draws_per_cell": 400,
+    "note": "36 cells = 12 directed pairs x 3 settings; CRC-VAL-HE-7K appears twice"
+  },
+  "Q1_coverage": {
+    "25": {
+      "n_cells": 36,
+      "draws_per_cell": 400,
+      "pooled_coverage": 0.992847,
+      "cell_mean": 0.992847,
+      "cell_sd": 0.006765,
+      "cell_min": 0.975,
+      "cell_max": 1.0,
+      "cell_q25": 0.991875,
+      "cell_median": 0.995,
+      "se_cluster": 0.001128,
+      "ci95_cluster": [
+        0.990637,
+        0.995057
+      ],
+      "se_if_draws_independent": 0.000702,
+      "design_effect": 2.578,
+      "n_cells_below_nominal": 0,
+      "n_cells_below_090": 0,
+      "worst_cell_coverage": 0.975
+    },
+    "50": {
+      "n_cells": 36,
+      "draws_per_cell": 400,
+      "pooled_coverage": 0.991389,
+      "cell_mean": 0.991389,
+      "cell_sd": 0.007232,
+      "cell_min": 0.9775,
+      "cell_max": 1.0,
+      "cell_q25": 0.985,
+      "cell_median": 0.99125,
+      "se_cluster": 0.001205,
+      "ci95_cluster": [
+        0.989026,
+        0.993751
+      ],
+      "se_if_draws_independent": 0.00077,
+      "design_effect": 2.451,
+      "n_cells_below_nominal": 0,
+      "n_cells_below_090": 0,
+      "worst_cell_coverage": 0.9775
+    },
+    "100": {
+      "n_cells": 36,
+      "draws_per_cell": 400,
+      "pooled_coverage": 0.995556,
+      "cell_mean": 0.995556,
+      "cell_sd": 0.005798,
+      "cell_min": 0.9825,
+      "cell_max": 1.0,
+      "cell_q25": 0.9925,
+      "cell_median": 0.99875,
+      "se_cluster": 0.000966,
+      "ci95_cluster": [
+        0.993662,
+        0.997449
+      ],
+      "se_if_draws_independent": 0.000554,
+      "design_effect": 3.039,
+      "n_cells_below_nominal": 0,
+      "n_cells_below_090": 0,
+      "worst_cell_coverage": 0.9825
+    },
+    "200": {
+      "n_cells": 36,
+      "draws_per_cell": 400,
+      "pooled_coverage": 0.9975,
+      "cell_mean": 0.9975,
+      "cell_sd": 0.004309,
+      "cell_min": 0.9825,
+      "cell_max": 1.0,
+      "cell_q25": 0.996875,
+      "cell_median": 1.0,
+      "se_cluster": 0.000718,
+      "ci95_cluster": [
+        0.996092,
+        0.998908
+      ],
+      "se_if_draws_independent": 0.000416,
+      "design_effect": 2.979,
+      "n_cells_below_nominal": 0,
+      "n_cells_below_090": 0,
+      "worst_cell_coverage": 0.9825
+    }
+  },
+  "Q2_actions": {
+    "n_cells": 36,
+    "per_tau": {
+      "0": {
+        "full": {
+          "deploy": 13,
+          "reject": 7,
+          "audit": 16
+        },
+        "per_setting": {
+          "crcval": {
+            "deploy": 5,
+            "reject": 3,
+            "audit": 4
+          },
+          "nct9000": {
+            "deploy": 4,
+            "reject": 2,
+            "audit": 6
+          },
+          "pm7180": {
+            "deploy": 4,
+            "reject": 2,
+            "audit": 6
+          }
+        },
+        "leave_one_setting_out": {
+          "crcval": {
+            "deploy": 8,
+            "reject": 4,
+            "audit": 12
+          },
+          "nct9000": {
+            "deploy": 9,
+            "reject": 5,
+            "audit": 10
+          },
+          "pm7180": {
+            "deploy": 9,
+            "reject": 5,
+            "audit": 10
+          }
+        },
+        "leave_one_collection_out": {
+          "CRC-VAL-HE-7K": {
+            "deploy": 4,
+            "reject": 2,
+            "audit": 6
+          },
+          "NCT-CRC-9k": {
+            "deploy": 9,
+            "reject": 5,
+            "audit": 10
+          }
+        },
+        "n_distinct_pairs": 12,
+        "n_distinct_pairs_deployed": 5,
+        "deployed_pairs": [
+          "ctranspath->phikon",
+          "physics->ctranspath",
+          "physics->phikon",
+          "resnet18->ctranspath",
+          "resnet18->phikon"
+        ]
+      },
+      "0.02": {
+        "full": {
+          "deploy": 12,
+          "reject": 18,
+          "audit": 6
+        },
+        "per_setting": {
+          "crcval": {
+            "deploy": 4,
+            "reject": 6,
+            "audit": 2
+          },
+          "nct9000": {
+            "deploy": 4,
+            "reject": 6,
+            "audit": 2
+          },
+          "pm7180": {
+            "deploy": 4,
+            "reject": 6,
+            "audit": 2
+          }
+        },
+        "leave_one_setting_out": {
+          "crcval": {
+            "deploy": 8,
+            "reject": 12,
+            "audit": 4
+          },
+          "nct9000": {
+            "deploy": 8,
+            "reject": 12,
+            "audit": 4
+          },
+          "pm7180": {
+            "deploy": 8,
+            "reject": 12,
+            "audit": 4
+          }
+        },
+        "leave_one_collection_out": {
+          "CRC-VAL-HE-7K": {
+            "deploy": 4,
+            "reject": 6,
+            "audit": 2
+          },
+          "NCT-CRC-9k": {
+            "deploy": 8,
+            "reject": 12,
+            "audit": 4
+          }
+        },
+        "n_distinct_pairs": 12,
+        "n_distinct_pairs_deployed": 4,
+        "deployed_pairs": [
+          "physics->ctranspath",
+          "physics->phikon",
+          "resnet18->ctranspath",
+          "resnet18->phikon"
+        ]
+      }
+    },
+    "cells_per_collection": {
+      "CRC-VAL-HE-7K": 24,
+      "NCT-CRC-9k": 12
+    }
+  },
+  "Q3_selection": {
+    "n_cells": 33,
+    "draws_per_cell": 200,
+    "evaluations_per_arm": 6600,
+    "reference_coverage": 0.756,
+    "design_effect_used": 2.808,
+    "se_if_independent": 0.005287,
+    "se_cluster_adjusted": 0.00886,
+    "min_detectable_difference_95": 0.024557,
+    "observed_differences_k25": {
+      "uniform_minus_stratified": -0.006,
+      "uniform_minus_two_phase": 0.126,
+      "uniform_minus_top_gap": 0.483
+    },
+    "observed_differences_k100": {
+      "uniform_minus_stratified": -0.003,
+      "uniform_minus_two_phase": 0.092,
+      "uniform_minus_top_gap": 0.597
+    },
+    "comparisons": [
+      {
+        "comparison": "uniform_minus_stratified",
+        "k": "k25",
+        "difference": -0.006,
+        "distinguishable_at_95": false
+      },
+      {
+        "comparison": "uniform_minus_stratified",
+        "k": "k100",
+        "difference": -0.003,
+        "distinguishable_at_95": false
+      },
+      {
+        "comparison": "uniform_minus_two_phase",
+        "k": "k25",
+        "difference": 0.126,
+        "distinguishable_at_95": true
+      },
+      {
+        "comparison": "uniform_minus_two_phase",
+        "k": "k100",
+        "difference": 0.092,
+        "distinguishable_at_95": true
+      },
+      {
+        "comparison": "uniform_minus_top_gap",
+        "k": "k25",
+        "difference": 0.483,
+        "distinguishable_at_95": true
+      },
+      {
+        "comparison": "uniform_minus_top_gap",
+        "k": "k100",
+        "difference": 0.597,
+        "distinguishable_at_95": true
+      }
+    ]
+  },
+  "verdicts": [
+    "k=25: pooled 0.9928 but cell range 0.9750-1.0000, 0/36 cells below 0.95, cluster SE 0.0011 (design effect 2.6)",
+    "k=50: pooled 0.9914 but cell range 0.9775-1.0000, 0/36 cells below 0.95, cluster SE 0.0012 (design effect 2.5)",
+    "k=100: pooled 0.9956 but cell range 0.9825-1.0000, 0/36 cells below 0.95, cluster SE 0.0010 (design effect 3.0)",
+    "k=200: pooled 0.9975 but cell range 0.9825-1.0000, 0/36 cells below 0.95, cluster SE 0.0007 (design effect 3.0)",
+    "action counts: two independent collections, 36 cells, 12 distinct directed pairs; each deploy count is deterministic given the 36 intervals",
+    "uniform vs stratified: 0.006 / 0.003, below the minimum detectable difference 0.025 -> not distinguishable",
+    "uniform vs two-phase: 0.126 / 0.092 and vs top-gap: 0.483 / 0.597 -> both above 0.025, distinguishable",
+    "the 13 deploys at tau=0 split 4 from NCT-CRC-9k (12 cells) and 9 from CRC-VAL-HE-7K (24 cells); they involve 5 distinct directed pairs out of 12"
+  ],
+  "sources": {
+    "ladder_cp": "../results_ladder_cp.json",
+    "actions": "../../inputs/实验数据/零新增标签的部署拒绝补充审计表.json",
+    "panel_b": "results_panel_b.json"
+  }
+}
