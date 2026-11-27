@@ -587,12 +587,12 @@ The possible-table set is convex and compact. The image of a convex set under a 
 
 **Use of AI tools.** Two language-model assistants were used in the preparation of this work, and neither is an author. DeepSeek-V4.1-Flash was used to write analysis scripts that check whether every number in the manuscript matches the recorded computational output, to polish the prose, and to check English grammar and word choice. ChatGPT 6 Astra was used to check whether the derivations in the paper are consistent with the code that produces the results. No text and no result was accepted without review: each number in the paper is bound to a signed receipt in the project ledger, a script re-checks every binding before each rebuild of the document, and the authors take full responsibility for the content.
 
-**Materials.** The prediction caches, analysis scripts, figure scripts, and sealed result files are in the project repository described under Data and Code Availability. The provenance ledger records, for each result file, the command, the script digest, the input and output digests, and a signature.
+**Materials.** The prediction caches, analysis scripts, figure scripts, and sealed result files are archived at the repository and DOI given under Data and Code Availability. The provenance ledger records, for each result file, the command, the script digest, the input and output digests, and a signature.
 
 
 ## Data and Code Availability
 
-The prediction files, analysis scripts, figure scripts, and sealed result files are available in the project repository. The confidence-sensitivity results are in results_conf_sensitivity.json. The provenance ledger records the command, the script hash, the input and output hashes, and a signature for each result file. We provide the full 36-cell table as a supplementary file.
+Code, the three prediction caches, and every result file used in this paper are archived at https://github.com/starlight334/routing-gain-certification and deposited with a persistent identifier at Zenodo (DOI [TBC-zenodo]). The repository holds the analysis scripts, the figure scripts, the sealed result files, and a manifest giving the SHA-256 of every file, so that any printed number can be traced to the file that produced it. It does not redistribute the source images: the three tissue collections are public benchmarks with their own terms. Feature caches are not included, because they can be rebuilt from the images with the scripts provided. A provenance ledger records, for each result file, the command, the script digest, the input and output digests, and a signature. We provide the full 36-cell table as a supplementary file, and the confidence-definition sensitivity results are in `results_conf_sensitivity.json`.
 
 ## References
 
