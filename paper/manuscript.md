@@ -577,7 +577,7 @@ The possible-table set is convex and compact. The image of a convex set under a 
 
 ## Declarations
 
-**Ethics.** This study is a secondary analysis of two public, de-identified benchmark collections, NCT-CRC-9k and CRC-VAL-HE-7K, the latter also used through its PathMNIST rendering. No new human subjects were enrolled, no identifiable patient data were accessed, and no clinical intervention was performed. [TBC: institutional review waiver or exemption reference, if the venue requires one.]
+**Ethics.** This study is a secondary analysis of two public, de-identified benchmark collections, NCT-CRC-9k and CRC-VAL-HE-7K, the latter also used through its PathMNIST rendering. No new human subjects were enrolled, no identifiable patient data were accessed, and no clinical intervention was performed. Because these collections are public and de-identified, this work is not human-subjects research, and no institutional review board approval or approval number applies.
 
 **Funding.** This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
 
