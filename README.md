@@ -1,54 +1,78 @@
 # Certifying routing gain under partial identification
 
-Code and derived data for the manuscript
+**Same four counts, different gains.** On one real cell the gain of a fixed
+model-switching rule is anywhere in `[-0.0366, +0.0536]` — the unlabeled counts
+do not pin it down. This repository contains the code and derived data behind
+that statement: a sharp identification interval, finite-label audits that keep
+their nominal coverage, and a linear-program lower bound on any procedure's width.
 
-> **Certifying Routing Gain under Partial Identification: Sharp Intervals,
-> Finite-Label Audits, and a Linear-Program Lower Bound**
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24599059-1f6feb)](https://doi.org/10.5281/zenodo.24599059)
+[![Licence: MIT](https://img.shields.io/badge/code-MIT-2ea44f)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-2ea44f)](LICENSE-DATA.md)
 
-The paper studies a rule that switches cases from a base model to a second
-model when the two predictions disagree. It gives the sharp identification
-interval for the gain of a fixed rule, finite-label audits that keep nominal
-coverage, and a linear-program lower bound on the width of any procedure.
+Preprint: *Certifying Routing Gain under Partial Identification: Sharp
+Intervals, Finite-Label Audits, and a Linear-Program Lower Bound*
 
-## What is in this repository
+## Thirty-second check
+
+```
+py -3 -m pip install -r requirements.txt
+py -3 code/quickstart.py
+```
+
+It rebuilds one cell from the raw prediction cache and prints
+
+```
+switch set m         625
+D = m/n              0.08705
+qA, qB, qAB          0.9936  0.0096  0.0032
+sharp interval       [0.0710, 0.0870]
+realized gain        +0.0857
+CP at k=25           width 0.0280   coverage 1.0000  (400 draws)
+```
+
+then checks `m`, `D` and the realized gain against `results/` and exits non-zero
+if they disagree. No downloads, no training: the caches ship with the repo.
+
+## What is here
 
 | path | content |
 |---|---|
-| `code/` | every script that produces a number, a table or a figure in the paper |
-| `data/predictions/` | the three prediction caches used in the paper (out-of-fold predictions, confidences, labels) |
-| `results/` | the JSON files that the manuscript numbers are read from |
-| `paper/manuscript.md` | the manuscript source that the PDF was built from |
-| `REPRODUCE.md` | which script produces which table, and the commands |
+| `code/quickstart.py` | one cell end to end, with self-check against the stored results |
+| `code/` | theory and experiment code: sharp intervals, LP lower bound, finite-label CP audits, selection designs, significance |
+| `data/predictions/` | three prediction caches (out-of-fold predictions, confidences, labels) |
+| `results/` | the JSON files every manuscript number is read from |
+| `paper/manuscript.md` | manuscript source, figures included |
+| `REPRODUCE.md` | script -> table/figure map and the commands |
 | `CROSSWALK.md` | table or figure -> script -> output file |
-| `manifest.json` | SHA-256 of every file in this repository |
+| `manifest.json` | SHA-256 of every file |
+
+## What the code answers
+
+- **Sharp interval.** `code/sharp_interval_v2.py` — closed-form endpoints of the
+  identification interval, cross-checked against an independent linear program on
+  all 36 cells (max gap 1.39e-17) and against an explicit table construction
+  (max re-marginalisation error 2.22e-16).
+- **Labelled audits.** `code/cp_core_v2.py`, `code/ladder_l3_realized.py` —
+  Clopper–Pearson on the two indicator arms with a four-tail budget; coverage
+  0.997/0.997/0.998/0.999 at 25/50/100/200 labels, no degenerate draws.
+- **Lower bound.** `code/minimax_bound.py`, `code/two_point_bound.py` — linear
+  program and Le Cam certificates on the width any 95% procedure must pay; the
+  finite-label interval sits at 1.6/1.5/1.5 times that bound.
+- **Routing policy.** `code/table7_actions.py`, `code/selection_pair.py` — the
+  deploy/reject/audit decision rule and the selection designs behind Table 5.
 
 ## What is NOT here
 
 Raw pathology images. The paper uses two public collections, NCT-CRC-9k and
-CRC-VAL-HE-7K (the latter also through its PathMNIST rendering). Both are
-third-party benchmarks with their own terms; download them from the original
-sources (see `LICENSE-DATA.md`). Everything in this repository is derived:
-predictions, confidences, labels and aggregated results.
+CRC-VAL-HE-7K (the latter also via its PathMNIST 28px rendering, which is the
+same images, not a third cohort). Both are third-party benchmarks with their own
+terms — download them from the original sources. Everything here is derived.
 
-No patient identifiers are present anywhere in this repository, because none
-were available in the source caches either: the collection files carry only
-per-patch synthetic names.
+No patient identifiers appear anywhere: the source caches carry only per-patch
+synthetic names.
 
-## Setup
+## Licence and citation
 
-```
-py -3 -m pip install -r requirements.txt      # Windows launcher; use python3 elsewhere
-```
-
-Every script has one line near the top that points at the prediction caches.
-Change it to `data/predictions/` before running (see `REPRODUCE.md`, step 0).
-
-## Licence
-
-- Code: MIT (`LICENSE`)
-- Derived data and results in this repository: CC BY 4.0 (`LICENSE-DATA.md`)
-- Upstream collections: their own terms, not covered here
-
-## Citation
-
-If you use this code, please cite the preprint (see `CITATION.cff`).
+Code MIT, derived data and results CC BY 4.0, upstream collections their own
+terms. If you use this, please cite the preprint (`CITATION.cff`).
