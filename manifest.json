@@ -153,8 +153,8 @@
    "bytes": 184448
   },
   "paper/manuscript.md": {
-   "sha256": "24af316eb26a8e665df453e0e686791a0f0ce11fb83c5a362879b4a918b0ce59",
-   "bytes": 97524
+   "sha256": "729f7454dfd0f335d7df7985e98ce08877be3dad554d9f9596487ac2d5388d0c",
+   "bytes": 97564
   },
   "results/results_cohort_bootstrap.json": {
    "sha256": "7867146884e2edff10f6a077250999ad02dd707a9a283e27787024eea8ff0eaf",
@@ -230,5 +230,5 @@
   }
  },
  "n_files": 57,
- "total_bytes": 1770599
+ "total_bytes": 1770639
 }
