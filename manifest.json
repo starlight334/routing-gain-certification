@@ -132,21 +132,9 @@
    "sha256": "a38b4b8068bd8e2a360e688a878e38080cc52e8ce797127c15af5f71bf0ada86",
    "bytes": 197328
   },
-  "figures/fig1_fibre_segment.png": {
-   "sha256": "5449cb0b572a56b618408e654e8cab32fccbaff25de433c5c043fd7b4a93706a",
-   "bytes": 57317
-  },
   "figures/fig2_identification_fibre.png": {
    "sha256": "85c7276923e29182e02485370a83248bda33d355fab1a43f611a2e438c14d200",
    "bytes": 265712
-  },
-  "figures/fig2_width_vs_order.png": {
-   "sha256": "972799719b6f043a61d3d25521feebbfb4dd451c0b201391e661a1bbe57763da",
-   "bytes": 49701
-  },
-  "figures/fig3_independence_ratio.png": {
-   "sha256": "4073c786947ace5ccf9c77b5cd9954a2289598b57422389d53bd4cdabae6c395",
-   "bytes": 68462
   },
   "figures/fig3_information_ladder.png": {
    "sha256": "249a28eccdb269a4e2f83648f4c7615cdd9a90a1e184715678881f14cbb62087",
@@ -155,14 +143,6 @@
   "figures/fig4_certification_routing.png": {
    "sha256": "574784b7d09f015fe8fcfa7747770e3d4c887722122c633bf8792a0b91705c16",
    "bytes": 115081
-  },
-  "figures/fig4_order_ladder.png": {
-   "sha256": "d712372016017f8b307709268d1d34541e7a654e5e49280cc99b61cca52e44f3",
-   "bytes": 46599
-  },
-  "figures/fig5_ci_decay.png": {
-   "sha256": "633b40eab3bacdacdf53f55f842cdf9d11a3cb58609c8bb2cdbce7806c0ef864",
-   "bytes": 43754
   },
   "figures/table1_decomposition_infographic.png": {
    "sha256": "8fd7a9da1a4eb50fc7e74c3863afb81ebabf02cce9cb7fec49e3f4fc75a2be9e",
@@ -245,6 +225,6 @@
    "bytes": 6143
   }
  },
- "n_files": 61,
- "total_bytes": 2030156
+ "n_files": 56,
+ "total_bytes": 1764323
 }
