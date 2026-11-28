@@ -25,7 +25,7 @@ import numpy as np
 sys.stdout.reconfigure(encoding="utf-8")
 
 REV = os.path.dirname(os.path.abspath(__file__))
-CK = r"<PROJECT_ROOT>\histotutor\checkpoints"
+CK = r"C:\Users\16948\Documents\医学教育\histotutor\checkpoints"
 
 DOMAINS = ["crcval", "nct9000", "pm7180"]
 MODELS = ["physics", "resnet18", "ctranspath", "phikon"]

@@ -66,6 +66,9 @@ def mask(text):
     text = re.sub(r"\b(?:Ed|X)25519\b", " CRYPTO ", text)
     text = re.sub(r"\[\d\d(?:,\d\d)*\]", " [REF] ", text)
     text = re.sub(r"\b\d\d_[A-Za-z0-9_]+", " PATHDIR ", text)
+    # identifiers, not measurements: DOIs and URLs carry digit runs too
+    text = re.sub(r"\b10\.\d{4,9}/[^\s)\]<>]+", " DOI ", text)
+    text = re.sub(r"https?://[^\s)\]<>]+", " URL ", text)
     return text
 
 

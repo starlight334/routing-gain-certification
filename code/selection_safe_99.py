@@ -21,14 +21,14 @@ import os
 
 import numpy as np
 
-CKPT = r"<PROJECT_ROOT>\histotutor\checkpoints"
+CKPT = r"C:\Users\16948\Documents\医学教育\histotutor\checkpoints"
 DOMAINS = ["crcval", "nct9000", "pm7180"]
 MODELS = ["physics", "resnet18", "ctranspath", "phikon"]
 K_GRID = [25, 50, 100]
 DRAWS = 200
 SEED = 20261028
 Z95 = 2.5758
-OUT = r"<PROJECT_ROOT>\audit_before_fusion_20261126\revision\results_selection_safe_v2_99.json"
+OUT = r"C:\Users\16948\Documents\医学教育\audit_before_fusion_20261126\revision\results_selection_safe_v2_99.json"
 
 
 def cells():

@@ -36,7 +36,7 @@ import numpy as np
 sys.stdout.reconfigure(encoding="utf-8")
 
 HERE = Path(__file__).resolve().parent
-CK = Path(r"<PROJECT_ROOT>\histotutor\checkpoints")
+CK = Path(r"C:\Users\16948\Documents\医学教育\histotutor\checkpoints")
 SHARP = Path("audit_before_fusion_20261126/inputs/实验数据/36个模型对的锐识别区间.json")
 OUT = HERE / "results_cohort_bootstrap.json"
 

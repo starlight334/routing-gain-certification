@@ -16,7 +16,7 @@ try:
 except Exception:
     pass
 
-ROOT = r"<PROJECT_ROOT>"
+ROOT = r"C:\Users\16948\Documents\医学教育"
 SRC = os.path.join(ROOT, "audit_before_fusion_20261126", "inputs", "实验数据",
                    "置信度定义敏感性实验.json")
 OUT = os.path.join(ROOT, "audit_before_fusion_20261126", "revision", "results_table7.json")

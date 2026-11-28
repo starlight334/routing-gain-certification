@@ -35,7 +35,7 @@ import os
 import numpy as np
 from scipy.optimize import linprog
 
-ROOT = r"<PROJECT_ROOT>"
+ROOT = r"C:\Users\16948\Documents\医学教育"
 CKPT = os.path.join(ROOT, "histotutor", "checkpoints")
 OUT = os.path.join(ROOT, "04_theory_advance", "results_sharp_interval_v2.json")
 

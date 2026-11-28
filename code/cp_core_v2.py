@@ -33,7 +33,7 @@ try:
 except Exception:
     pass
 
-ROOT = r"<PROJECT_ROOT>"
+ROOT = r"C:\Users\16948\Documents\医学教育"
 CK = os.path.join(ROOT, "histotutor", "checkpoints")
 REV = os.path.join(ROOT, "audit_before_fusion_20261126", "revision")
 LADDER_SEALED = os.path.join(ROOT, "audit_before_fusion_20261126", "inputs",

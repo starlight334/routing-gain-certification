@@ -8,7 +8,7 @@ says which command produces which file.
 Each script reads the prediction caches from one constant, for example
 
 ```python
-CK = Path(r"<PROJECT_ROOT>\histotutor\checkpoints")
+CK = Path(r"C:\Users\...\histotutor\checkpoints")
 ```
 
 Change that single line to the absolute path of `data/predictions/` in your

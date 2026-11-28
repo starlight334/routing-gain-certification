@@ -18,7 +18,7 @@ import numpy as np
 sys.stdout.reconfigure(encoding="utf-8")
 
 HERE = Path(__file__).resolve().parent
-CK = Path(r"<PROJECT_ROOT>\histotutor\checkpoints")
+CK = Path(r"C:\Users\16948\Documents\医学教育\histotutor\checkpoints")
 CACHES = {
     "crcval": CK / "crcval_110d_cache.npz",
     "nct9000": CK / "nct_110d_9000_cache.npz",

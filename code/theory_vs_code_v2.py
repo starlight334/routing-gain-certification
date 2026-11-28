@@ -23,7 +23,7 @@ try:
 except Exception:
     pass
 
-ROOT = r"<PROJECT_ROOT>"
+ROOT = r"C:\Users\16948\Documents\医学教育"
 AUD = os.path.join(ROOT, "audit_before_fusion_20261126")
 REV = os.path.join(AUD, "revision")
 DATA = os.path.join(AUD, "inputs", "实验数据")

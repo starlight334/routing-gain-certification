@@ -1,7 +1,7 @@
 {
   "caches": {
     "crcval": {
-      "path": "<PROJECT_ROOT>\\histotutor\\checkpoints\\crcval_110d_cache.npz",
+      "path": "C:\\Users\\16948\\Documents\\医学教育\\histotutor\\checkpoints\\crcval_110d_cache.npz",
       "keys": [
         "X",
         "faithful",
@@ -35,7 +35,7 @@
       "n_rows": 7180
     },
     "nct9000": {
-      "path": "<PROJECT_ROOT>\\histotutor\\checkpoints\\nct_110d_9000_cache.npz",
+      "path": "C:\\Users\\16948\\Documents\\医学教育\\histotutor\\checkpoints\\nct_110d_9000_cache.npz",
       "keys": [
         "P1",
         "P1P4",
@@ -72,7 +72,7 @@
       "n_rows": 9000
     },
     "pm7180": {
-      "path": "<PROJECT_ROOT>\\histotutor\\checkpoints\\pathmnist_110d_cache.npz",
+      "path": "C:\\Users\\16948\\Documents\\医学教育\\histotutor\\checkpoints\\pathmnist_110d_cache.npz",
       "keys": [
         "X",
         "y"

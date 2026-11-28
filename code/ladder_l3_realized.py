@@ -22,7 +22,7 @@ try:
 except Exception:
     pass
 
-ROOT = r"<PROJECT_ROOT>"
+ROOT = r"C:\Users\16948\Documents\医学教育"
 CK = os.path.join(ROOT, "histotutor", "checkpoints")
 LADDER = os.path.join(ROOT, "audit_before_fusion_20261126", "inputs", "实验数据",
                       "假设信息阶梯的宽度与覆盖.json")
