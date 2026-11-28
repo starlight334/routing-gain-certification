@@ -1,8 +1,8 @@
 # Certifying Routing Gain under Partial Identification: Sharp Intervals, Finite-Label Audits, and a Linear-Program Lower Bound
 
-Xiaoan Liu^1, Yuemin Xu^1,*
+Xiaoan Liu$^{1}$, Yuemin Xu$^{1,*}$
 
-^1 School of Basic Medical Sciences, Gansu Medical College, Pingliang, Gansu, China
+$^{1}$ School of Basic Medical Sciences, Gansu Medical College, Pingliang, Gansu, China
 
 Correspondence: jizhuwodeshe@163.com
 
