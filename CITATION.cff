@@ -5,7 +5,24 @@ type: software
 authors:
   - family-names: Liu
     given-names: Xiaoan
+    orcid: "https://orcid.org/0009-0009-2516-7476"
   - family-names: Xu
     given-names: Yuemin
+    orcid: "https://orcid.org/0009-0000-3779-1772"
 year: 2026
 license: MIT
+doi: 10.5281/zenodo.24599059
+url: "https://github.com/starlight334/routing-gain-certification"
+preferred-citation:
+  type: article
+  title: "Certifying Routing Gain under Partial Identification: Sharp Intervals, Finite-Label Audits, and a Linear-Program Lower Bound"
+  authors:
+    - family-names: Liu
+      given-names: Xiaoan
+      orcid: "https://orcid.org/0009-0009-2516-7476"
+    - family-names: Xu
+      given-names: Yuemin
+      orcid: "https://orcid.org/0009-0000-3779-1772"
+  year: 2026
+  doi: 10.5281/zenodo.24620680
+  url: "https://doi.org/10.5281/zenodo.24620680"

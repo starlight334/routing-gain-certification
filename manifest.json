@@ -5,8 +5,8 @@
    "bytes": 58
   },
   "CITATION.cff": {
-   "sha256": "d1b35fee9b37e23ac097fc5f887fc78b53255c53efde678123398f7bec536b4f",
-   "bytes": 351
+   "sha256": "4fefbc64813c7f18d2f51b3c689d14d9ddf43e22e6e24b746c3947b1c7e8c251",
+   "bytes": 1029
   },
   "CROSSWALK.md": {
    "sha256": "4fd2b7453314d2b06ab67ee69f77e9cce8734aaecb18736d6539c1467559436c",
@@ -21,8 +21,8 @@
    "bytes": 967
   },
   "README.md": {
-   "sha256": "2887ca8f6346a363910e7813e18cfeac7b2190afcdce4626e03de5bb22df93ad",
-   "bytes": 3632
+   "sha256": "71c3f8e23857b20a4872149237e5856244912f3977b0e49262ad2a050903bc43",
+   "bytes": 3925
   },
   "REPRODUCE.md": {
    "sha256": "df8894959cc7afa9612a0f4239f35c0538439dee991e48802d35d6ba7f6de919",
@@ -153,8 +153,8 @@
    "bytes": 184448
   },
   "paper/manuscript.md": {
-   "sha256": "76896751dfe870c6149d4c9890ad1889ecadb502e6934ead9cbe9f736d2a953c",
-   "bytes": 97576
+   "sha256": "3b0b0ecb6c206a7832073a72c83d719a33dde8085bcabefe03301366ea0e3c3f",
+   "bytes": 97652
   },
   "results/results_cohort_bootstrap.json": {
    "sha256": "7867146884e2edff10f6a077250999ad02dd707a9a283e27787024eea8ff0eaf",
@@ -230,5 +230,5 @@
   }
  },
  "n_files": 57,
- "total_bytes": 1770651
+ "total_bytes": 1771698
 }
