@@ -32,6 +32,10 @@
    "sha256": "10c4d20829000d4700bbbc173f620c6b412810d145a307284730112b636c2716",
    "bytes": 58
   },
+  "code/asym_sim.py": {
+   "sha256": "524b742b4180874f9abfa09da17669e8910baf60a9cbd127f38f73728ae86efe",
+   "bytes": 4910
+  },
   "code/cohort_bootstrap.py": {
    "sha256": "43ca1803d6785602d99951cad36f97dfa2305cee30a015f2f4fe276b0f3e9a61",
    "bytes": 8352
@@ -41,8 +45,8 @@
    "bytes": 24139
   },
   "code/coverage_check.py": {
-   "sha256": "f2362980da3d55b2ec790b20a14d46dc590260a2c0b8bf23a32df766e8b75526",
-   "bytes": 5982
+   "sha256": "62ffea2bfaa6c06877b7068e675e069c3a46ac8ded7197e764e344f4150746ba",
+   "bytes": 6250
   },
   "code/cp_core.py": {
    "sha256": "cda70df8974f296b4f5c44d75e82832f00655ddef69241265d363f3886cc281b",
@@ -153,8 +157,8 @@
    "bytes": 184448
   },
   "paper/manuscript.md": {
-   "sha256": "3b0b0ecb6c206a7832073a72c83d719a33dde8085bcabefe03301366ea0e3c3f",
-   "bytes": 97652
+   "sha256": "bae100f110741c23ccb529d7c3fa1124eb273e1709c65df9cead5e54aabc974c",
+   "bytes": 102746
   },
   "results/results_cohort_bootstrap.json": {
    "sha256": "7867146884e2edff10f6a077250999ad02dd707a9a283e27787024eea8ff0eaf",
@@ -229,6 +233,6 @@
    "bytes": 6143
   }
  },
- "n_files": 57,
- "total_bytes": 1771698
+ "n_files": 58,
+ "total_bytes": 1781970
 }

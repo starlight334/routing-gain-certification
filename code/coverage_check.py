@@ -38,6 +38,11 @@ NUMS = [
     HERE / "results_two_point_bound.json",
     HERE / "results_numbers_minimax.json",
     HERE / "results_minimax_strict_g50.json",
+    HERE / "results_asymptotics.json",
+    HERE / "results_patch_asym.json",
+    HERE / "results_patch_asym2.json",
+    HERE / "results_patch_asym3.json",
+    HERE / "results_asym_printed.json",
 ]
 PANEL_B = HERE / "results_panel_b.json"
 OUT = HERE / "results_number_coverage.json"
@@ -47,6 +52,7 @@ TOKEN = re.compile(r"(?<![\w.,-])-?\d+(?:\.\d+)?(?![\d]|\.\d)")
 # decimal.  Anything else (0.445, 39.4, 0.02) is a number, not a section label.
 SECTION_RE = re.compile(r"^[1-8](\.\d)?$")
 STRUCTURAL = {
+    "000",   # the tail of "$4{,}000$" once the brace split is applied
     "0.0", "0.00", "0.01", "0.02", "0.05", "0.10", "1.96", "2.5", "97.5",
     "5", "10", "20", "25", "40", "42", "50", "80", "95", "100", "110", "200",
     "400", "500", "1436", "1800", "7180", "9000", "20261028", "01", "10", "11", "00", "72", "-1",

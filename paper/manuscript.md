@@ -10,7 +10,7 @@ ORCID: Xiaoan Liu 0009-0009-2516-7476; Yuemin Xu 0009-0000-3779-1772
 
 ## Abstract
 
-A routing rule switches cases from a base model to a second model when the two predictions disagree. Whether the switch raises accuracy is a partial-identification question: the counts a team can estimate before deployment do not pin the gain down. We show that the two marginal error rates, the pairwise error rate, and the switch-set size leave it unidentified, and we build three objects on that fact. Many full eight-cell tables agree with the same counts and give different gains. We derive the narrowest identification interval for the gain of a fixed routing rule. No narrower interval can contain every gain compatible with the counts, and each endpoint is reached by a concrete table. Three results follow. The interval is the projection of a linear program over the switch set, which makes it computable for any cell. A finite-label interval built from the same counts holds its nominal coverage at every budget, and a linear-program certificate bounds the width of any procedure that keeps coverage on the same populations. The confidence rule that defines the switch set changes both the switch set and the decision, so the definition belongs to the estimand rather than to preprocessing. We call the shared error mass $q_{AB}$ the common blind-spot mass. The name is operational; it does not by itself identify a causal imaging or biological mechanism. We define directional complementarity, $r_{B\to A} = a$ and $r_{A\to B} = b$, and prove the identity $\Delta_C = D(r_{B\to A\mid C} - r_{A\to B\mid C})$ that connects shared errors, conditional repair, and routing gain. The inputs are estimated from a labeled validation set; the identification step uses no new labels, and labels are spent only on the cells sent to audit. The pathology data used below illustrate the language rather than support a clinical claim: the cells are patch-level, the collections are public benchmarks, and no patient-level split is available. The evidence falls on two dimensions: a measurement dimension (no labels, validation table, labels from audit, full labels) and an assumption dimension (for example, non-harmfulness). Each step measures something different and carries a different verification cost. More observations and stronger assumptions can both shrink the interval, but they do different things and carry different verification costs. Certification-first routing turns the interval into an action. The rule deploys when the whole interval is above a threshold, rejects when the whole interval is below it, and audits when the interval crosses it. On 36 directed model-pair cells from two public tissue collections, one of which we evaluate under two renderings, the rule certifies 13 gains, rejects 7, and sends 16 to audit (collect labels on selected cases) at a zero gain threshold. A confidence-definition check shows that the $\tau = 0.02$ policy is stable under rank normalization of confidence, and that dropping confidence changes the observed switch set. The same interval and the same rule apply to any switch set, whatever the model pair and whatever the task.
+A routing rule switches cases from a base model to a second model when the two predictions disagree. Whether the switch raises accuracy is a partial-identification question: the counts a team can estimate before deployment do not pin the gain down. We show that the two marginal error rates, the pairwise error rate, and the switch-set size leave it unidentified, and we build three objects on that fact. Many full eight-cell tables agree with the same counts and give different gains. We derive the narrowest identification interval for the gain of a fixed routing rule. No narrower interval can contain every gain compatible with the counts, and each endpoint is reached by a concrete table. Three results follow. The interval is the projection of a linear program over the switch set, which makes it computable for any cell. A finite-label interval built from the same counts holds its nominal coverage at every budget, and a linear-program certificate bounds the width of any procedure that keeps coverage on the same populations, and the interval is asymptotically conservative with a closed-form constant relative to the normal-theory width (Section 4.4). The confidence rule that defines the switch set changes both the switch set and the decision, so the definition belongs to the estimand rather than to preprocessing. We call the shared error mass $q_{AB}$ the common blind-spot mass. The name is operational; it does not by itself identify a causal imaging or biological mechanism. We define directional complementarity, $r_{B\to A} = a$ and $r_{A\to B} = b$, and prove the identity $\Delta_C = D(r_{B\to A\mid C} - r_{A\to B\mid C})$ that connects shared errors, conditional repair, and routing gain. The inputs are estimated from a labeled validation set; the identification step uses no new labels, and labels are spent only on the cells sent to audit. The pathology data used below illustrate the language rather than support a clinical claim: the cells are patch-level, the collections are public benchmarks, and no patient-level split is available. The evidence falls on two dimensions: a measurement dimension (no labels, validation table, labels from audit, full labels) and an assumption dimension (for example, non-harmfulness). Each step measures something different and carries a different verification cost. More observations and stronger assumptions can both shrink the interval, but they do different things and carry different verification costs. Certification-first routing turns the interval into an action. The rule deploys when the whole interval is above a threshold, rejects when the whole interval is below it, and audits when the interval crosses it. On 36 directed model-pair cells from two public tissue collections, one of which we evaluate under two renderings, the rule certifies 13 gains, rejects 7, and sends 16 to audit (collect labels on selected cases) at a zero gain threshold. A confidence-definition check shows that the $\tau = 0.02$ policy is stable under rank normalization of confidence, and that dropping confidence changes the observed switch set. The same interval and the same rule apply to any switch set, whatever the model pair and whatever the task.
 
 **Keywords:** model fusion; error complementarity; shared error mass; partial identification; certification; routing; medical AI
 
@@ -256,6 +256,81 @@ A narrow interval is not automatically a more accurate one: if its coverage is l
 The dimensions do not rank assumptions as bad. An assumption can be useful when it is stated, tested, and reported. The L2 assumption is refuted in 7 of 36 cells. A paper that hides the refuted cells would report a narrower interval than the data support. The dimensions make the refutation visible.
 
 Neither dimension dominates the other. Each shrinks the interval for its own reason, and each costs something different to obtain.
+
+### 4.4 What happens as the budget grows
+
+The interval in (14) is a finite-sample construction, and the paper's claims do not
+need asymptotics. A theory reader will still ask what the construction converges to,
+because that is what separates a rule of thumb from an estimator. This subsection
+answers the question for the sampling scheme actually used: $k$ labels drawn without
+replacement from a fixed cell of $m$ cases, with $k/m \to \rho \in [0,1)$.
+
+**Sampling model.** Let $z_i \in \{-1,0,+1\}$ be the gain the rule earns on case $i$
+inside the switch set, so that $\Delta = D \mathbb{E}[z]$ with $D = m/n$ fixed.
+Write $p_+ = \mathbb{P}(z=1)$, $p_- = \mathbb{P}(z=-1)$, $p_0 = 1 - p_+ - p_-$,
+$\sigma^2 = p_+ + p_- - (p_+ - p_-)^2 = \mathrm{Var}(z)$, and
+$s_\pm^2 = p_\pm (1 - p_\pm)$. The three quantities differ: $s_\pm$ is the binomial
+standard deviation of one arm, while $\sigma$ is the standard deviation of the
+signed sum, which carries the negative covariance between the two arms.
+
+**Theorem 2 (design-based limit).** If $k \to \infty$ with $k/m \to \rho < 1$, then
+$k^{1/2}(\hat{\Delta} - \Delta) \Rightarrow N\{0, D^2 \sigma^2 (1-\rho)\}$, where
+$\hat{\Delta} = D \bar z$. Consequently the normal interval with a finite-population
+correction has limiting width $2 z_{1-\alpha/2} D \sigma (1-\rho)^{1/2} k^{-1/2}$ and
+limiting coverage $1-\alpha$.
+
+*Proof sketch.* Sample means of a without-replacement sample satisfy a central limit
+theorem with variance $\sigma^2 (1-\rho)/k$ once the sampling fraction tends to
+$\rho$; the finite-population correction is exactly the factor $(1-\rho)$ inside the
+variance, and the delta method carries it through $D$. The width statement follows by
+substituting the consistent variance estimate $\hat\sigma^2$.
+
+**Theorem 3 (what the four-tail interval converges to).** Under the same limit, the
+interval (14) has $\sqrt{k}\, w_k \to 2 z_{1-\alpha/4} D (s_+ + s_-)$, where $w_k$ is
+its width, and its coverage tends to one. Two features drive the gap to Theorem 2.
+First, the four single-sided budgets cost the factor $z_{1-\alpha/4}/z_{1-\alpha/2}$
+on each arm. Second, the interval treats the two arms as independent binomials, so it
+pays the sum of the arm deviations $s_+ + s_-$ rather than the deviation of the signed
+sum $\sigma$, and $s_+ + s_- \geq \sigma$ with equality only in the degenerate case
+$p_+ = p_- = 0$. Because (14) applies no finite-population correction, its limiting
+width does not depend on $\rho$ at all.
+
+**Corollary (efficiency loss, in closed form).** Write the ratio of the limiting
+widths as $c(p,\rho) = \dfrac{z_{1-\alpha/4}}{z_{1-\alpha/2}} \cdot
+\dfrac{s_+ + s_-}{\sigma} \cdot (1-\rho)^{-1/2}$. Then $c \geq
+\dfrac{z_{1-\alpha/4}}{z_{1-\alpha/2}} (1-\rho)^{-1/2} = 1.1436\,(1-\rho)^{-1/2}$ at
+$\alpha = 0.05$, and $c \to \infty$ as $\rho \to 1$: sampling a vanishing fraction of
+the cell costs nothing, sampling most of it costs everything the interval could have
+gained. At the sampling fractions this paper uses, $k/m \le 25/625 = 0.04$, the last
+factor is at most $1.02$ and the gap is dominated by the first two.
+
+**Numerical check.** Table 6 reports a known-truth simulation on synthetic cells with
+$D = 0.25$, $4{,}000$ replications per budget, and budgets from $k = 100$ to
+$k = 1{,}600$. Coverage of (14) is at least 0.9998 at every budget, as Theorem 3 predicts,
+while the normal interval sits at its nominal level. The measured ratio of
+widths approaches the predicted $c$ as $k$ grows, and the
+last row shows the same mechanism at a different variance profile.
+
+| budget $k$ | $(p_-, p_+)$ | coverage (14) | coverage, nominal | ratio to Theorem 2 width | predicted $c$ |
+|---|---|---|---|---|---|
+| 100 | (0.30, 0.10) | 1.0000 | 0.9493 | 1.92 | 2.04 |
+| 400 | (0.30, 0.10) | 1.0000 | 0.9503 | 2.02 | 2.04 |
+| 1,600 | (0.30, 0.10) | 1.0000 | 0.9473 | 2.06 | 2.04 |
+| 1,600 | (0.10, 0.10) | 1.0000 | 0.9527 | 2.22 | 2.17 |
+
+Table 6. Known-truth simulation for the design-based interval. The ratio column
+compares the mean width of (14) with the width implied by Theorem 2 at the same
+budget; the last column is $c(p,\rho)$ evaluated at the simulated parameters. The
+coverage columns are for $\Delta$, not for $\theta$.
+Two readings follow. The interval is asymptotically conservative rather than
+asymptotically tight, so the empirical gaps reported in Section 6 are not artefacts of
+a small sample; and the factor costs are attributable, which matters if a user wants
+to trade some of them away. Dropping the finite-population correction is the cheapest
+choice at small $\rho$ and the most expensive at large $\rho$; recovering the
+covariance term would require a joint interval for the two arms rather than two
+single-arm intervals combined by Bonferroni. We do not pursue either here, because the
+paper's use case draws a few dozen labels from cells of several hundred cases, and
+because the identification result of Section 3 is what the rule needs, not efficiency.
 
 ## 5. Certification-First Routing
 
