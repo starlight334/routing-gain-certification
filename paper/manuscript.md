@@ -157,19 +157,7 @@ We call this the small-switch regime, $D \le q_A$ and $D \le q_B$. It holds in 1
 
 The interval can lie entirely above zero, entirely below zero, or cross zero. If $\Delta_{lo} > 0$, the rule helps under every compatible law. If $\Delta_{hi} < 0$, the rule hurts under every compatible law. If $\Delta_{lo} \le 0 \le \Delta_{hi}$, the sign is not identified. The interval does not say which law is true. It says which laws are compatible with the counts.
 
-The conditions are one object rather than four. Let $a = q_A - q_{AB}$,
-$b = q_B - q_{AB}$ and $c = q_{AB}$. A law compatible with the table is a triple
-$(s_{10}, s_{01}, s_{11})$ with $0 \le s_{10} \le a$, $0 \le s_{01} \le b$, $0 \le s_{11} \le c$ and
-$s_{10} + s_{01} + s_{11} = D$, and the gain is $\Delta = s_{10} - s_{01}$. The last of these inequalities is what makes the box non-empty; the other three say that
-$(a, b, c)$ can come from a table at all. Together they are compatibility conditions on
-the population, not four independent tests: a table that violates one of them is not a table
-that any law could generate, and a table estimated from a sample can violate one only because
-the estimates disagree with each other. Two consequences are used below. The interval is the
-whole of $[-D, D]$ if and only if $a \ge D$ and $b \ge D$: then both exclusive masses can absorb
-the entire switch set and the labels buy nothing. And the interval is a point when $a = b = 0$,
-that is, when every switch-case fails both models; then $\Delta = 0$ however the labels fall. Both
-readings are verified against the 36 cells and against 1,073 synthetic tables drawn from
-self-consistent counts, with no exception.
+The conditions are one object rather than four. Let $a = q_A - q_{AB}$, $b = q_B - q_{AB}$ and $c = q_{AB}$. A law compatible with the table is a triple $(s_{10}, s_{01}, s_{11})$ with $0 \le s_{10} \le a$, $0 \le s_{01} \le b$, $0 \le s_{11} \le c$ and $s_{10} + s_{01} + s_{11} = D$, and the gain is $\Delta = s_{10} - s_{01}$. The last of these inequalities is what makes the box non-empty; the other three say that $(a, b, c)$ can come from a table at all. Together they are compatibility conditions on the population, not four independent tests: a table that violates one of them is not a table that any law could generate, and a table estimated from a sample can violate one only because the estimates disagree with each other. Two consequences are used below. The interval is the whole of $[-D, D]$ if and only if $a \ge D$ and $b \ge D$: then both exclusive masses can absorb the entire switch set and the labels buy nothing. And the interval is a point when $a = b = 0$, that is, when every switch-case fails both models; then $\Delta = 0$ however the labels fall. Both readings are verified against the 36 cells and against 1,073 synthetic tables drawn from self-consistent counts, with no exception.
 
 ### 3.3 Shared-error mass limits certifiable repair
 
@@ -265,92 +253,36 @@ Neither dimension dominates the other. Each shrinks the interval for its own rea
 
 ### 4.4 What the four-tail interval converges to
 
-The interval in (14) is a finite-sample construction, and none of the paper's
-decisions needs asymptotics. A reader who works on inference will still ask what
-the construction converges to, because that is what separates a rule of thumb
-from an estimator. This subsection answers the question for the sampling scheme
-the paper uses: $k$ labels drawn without replacement from a fixed cell of $m$
-cases, with $k/m \to \rho \in [0,1)$.
+The interval in (14) is a finite-sample construction, and none of the paper's decisions needs asymptotics. A reader who works on inference will still ask what the construction converges to, because that is what separates a rule of thumb from an estimator. This subsection answers the question for the sampling scheme the paper uses: $k$ labels drawn without replacement from a fixed cell of $m$ cases, with $k/m \to \rho \in [0,1)$.
 
-**Sampling model.** Let $z_i \in \{-1,0,+1\}$ be the gain the rule earns on case
-$i$ inside the switch set, so that $\Delta = D \mathbb{E}[z]$ with $D = m/n$.
-Write $p_+ = \mathbb{P}(z=1)$, $p_- = \mathbb{P}(z=-1)$,
-$p_0 = 1 - p_+ - p_-$, and $\sigma^2 = p_+ + p_- - (p_+ - p_-)^2 =
-\mathrm{Var}(z)$, with $s_\pm^2 = p_\pm (1 - p_\pm)$. The indicator arms
-$X_+ = 1\{z=1\}$ and $X_- = 1\{z=-1\}$ are mutually exclusive, so
-$\mathrm{Cov}(X_+,X_-) = -p_+p_-$ and
+**Sampling model.** Let $z_i \in \{-1,0,+1\}$ be the gain the rule earns on case $i$ inside the switch set, so that $\Delta = D \mathbb{E}[z]$ with $D = m/n$.
+Write $p_+ = \mathbb{P}(z=1)$, $p_- = \mathbb{P}(z=-1)$, $p_0 = 1 - p_+ - p_-$, and $\sigma^2 = p_+ + p_- - (p_+ - p_-)^2 = \mathrm{Var}(z)$, with $s_\pm^2 = p_\pm (1 - p_\pm)$. The indicator arms $X_+ = 1\{z=1\}$ and $X_- = 1\{z=-1\}$ are mutually exclusive, so $\mathrm{Cov}(X_+,X_-) = -p_+p_-$ and
 
 $$ \sigma^2 = s_+^2 + s_-^2 + 2 p_+ p_-. $$
 
-The signed sum therefore carries a negative covariance, and the sum of the arm
-deviations, $s_+ + s_-$, is larger than $\sigma$ by exactly the amount that
-covariance allows.
+The signed sum therefore carries a negative covariance, and the sum of the arm deviations, $s_+ + s_-$, is larger than $\sigma$ by exactly the amount that covariance allows.
 
-**Theorem 2 (design-based limit).** Take a sequence of finite populations of
-size $m \to \infty$, each observed through a simple random sample without
-replacement of size $k_m$ with $k_m/m \to \rho < 1$. Suppose the population
-proportions satisfy $p_{m,+} \to p_+$ and $p_{m,-} \to p_-$ with
-$\sigma^2 = \lim \mathrm{Var}(z_{{m},\cdot}) > 0$, and that $D_m \to D$. Then
+**Theorem 2 (design-based limit).** Take a sequence of finite populations of size $m \to \infty$, each observed through a simple random sample without replacement of size $k_m$ with $k_m/m \to \rho < 1$. Suppose the population proportions satisfy $p_{m,+} \to p_+$ and $p_{m,-} \to p_-$ with $\sigma^2 = \lim \mathrm{Var}(z_{{m},\cdot}) > 0$, and that $D_m \to D$. Then
 
 $$ k^{1/2}(\hat{\Delta} - \Delta) \Rightarrow N\{0, D^2 \sigma^2 (1-\rho)\}, $$
 
-so the normal interval with a finite-population correction has limiting width
-$2 z_{1-\alpha/2} D \sigma (1-\rho)^{1/2} k^{-1/2}$ and limiting coverage
-$1-\alpha$. The sample variance of $z$ is consistent for $\sigma^2$ under the
-same limit, which is what makes the interval usable without knowing $\sigma$.
+so the normal interval with a finite-population correction has limiting width $2 z_{1-\alpha/2} D \sigma (1-\rho)^{1/2} k^{-1/2}$ and limiting coverage $1-\alpha$. The sample variance of $z$ is consistent for $\sigma^2$ under the same limit, which is what makes the interval usable without knowing $\sigma$.
 
-The statement is about a sequence because a single fixed population has a fixed
-$z$-vector; what grows is the population relative to the sample. If repair cases
-become rare and the population variance tends to zero, the limit is degenerate
-and the normal approximation says nothing.
+The statement is about a sequence because a single fixed population has a fixed $z$-vector; what grows is the population relative to the sample. If repair cases become rare and the population variance tends to zero, the limit is degenerate and the normal approximation says nothing.
 
-**Theorem 3 (what (14) converges to).** Under the same limit (14) has
-$\sqrt{k}\, w_k \to 2 z_{1-\alpha/4} D (s_+ + s_-)$. Two features set this
-apart from Theorem 2. The four single-sided budgets cost the factor
-$z_{1-\alpha/4}/z_{1-\alpha/2}$, and the construction applies no
-finite-population correction at all, so its limiting width does not depend on
-$\rho$. Its coverage does not tend to one. With $S = s_+ + s_-$,
+**Theorem 3 (what (14) converges to).** Under the same limit (14) has $\sqrt{k}\, w_k \to 2 z_{1-\alpha/4} D (s_+ + s_-)$. Two features set this apart from Theorem 2. The four single-sided budgets cost the factor $z_{1-\alpha/4}/z_{1-\alpha/2}$, and the construction applies no finite-population correction at all, so its limiting width does not depend on $\rho$. Its coverage does not tend to one. With $S = s_+ + s_-$,
 
 $$ \lim P(\Delta \in I_k) =
 2\Phi\!\left(\frac{z_{1-\alpha/4} S}{\sigma \sqrt{1-\rho}}\right) - 1, $$
 
-which is strictly below one whenever $\rho < 1$ and $\sigma > 0$, and tends to
-one only as the sampling fraction tends to one. The interval is asymptotically
-conservative, not asymptotically tight, and the excess is a fixed amount rather
-than a vanishing one.
+which is strictly below one whenever $\rho < 1$ and $\sigma > 0$, and tends to one only as the sampling fraction tends to one. The interval is asymptotically conservative, not asymptotically tight, and the excess is a fixed amount rather than a vanishing one.
 
-**How the two widths differ.** The ratio $S/\sigma$ measures what a union bound
-costs. The interval combines two marginal bounds and never uses the joint law of
-the arms, which is where the negative covariance sits; so it pays $s_+ + s_-$
-where the signed sum needs only $\sigma$. Because $S^2 - \sigma^2 =
-2(s_+ s_- - p_+ p_-) = 2\{\sqrt{p_+ p_- (1-p_+)(1-p_-)} - p_+p_-\}$, the ratio
-equals one exactly when $p_+ = 0$, $p_- = 0$, or $p_+ + p_- = 1$, and satisfies
-$1 \le S/\sigma < \sqrt{2}$ otherwise, with the upper end approached as both
-arms become rare. Bonferroni needs no independence assumption; the cost is that
-the joint structure is left on the table.
+**How the two widths differ.** The ratio $S/\sigma$ measures what a union bound costs. The interval combines two marginal bounds and never uses the joint law of the arms, which is where the negative covariance sits; so it pays $s_+ + s_-$ where the signed sum needs only $\sigma$. Because $S^2 - \sigma^2 = 2(s_+ s_- - p_+ p_-) = 2\{\sqrt{p_+ p_- (1-p_+)(1-p_-)} - p_+p_-\}$, the ratio equals one exactly when $p_+ = 0$, $p_- = 0$, or $p_+ + p_- = 1$, and satisfies $1 \le S/\sigma < \sqrt{2}$ otherwise, with the upper end approached as both arms become rare. Bonferroni needs no independence assumption; the cost is that the joint structure is left on the table.
 
-**Corollary (width against the Wald interval).** Let
-$R(p,\rho) = \dfrac{z_{1-\alpha/4}}{z_{1-\alpha/2}} \cdot
-\dfrac{s_+ + s_-}{\sigma} \cdot (1-\rho)^{-1/2}$. Then $R$ is the first-order
-ratio of the width of (14) to the width of the design-based Wald interval at the
-same budget, and $R \ge 1.1436\,(1-\rho)^{-1/2}$ at $\alpha = 0.05$, with
-$R \to \infty$ as $\rho \to 1$. Two limits on what the ratio means. It compares
-(14) with one procedure, the Wald interval, and says nothing about minimax width
-or about any optimality claim. It also does not explain the gap between (14) and
-the linear-program bound of Section 4.2: that bound covers a different object,
-the expected width over a class of populations, and the two are not on a common
-scale. At the sampling fractions the paper uses, $k/m$ ranges from a few percent
-to one half, so the last factor is at most $\sqrt{2}$.
+**Corollary (width against the Wald interval).** Let $R(p,\rho) = \dfrac{z_{1-\alpha/4}}{z_{1-\alpha/2}} \cdot \dfrac{s_+ + s_-}{\sigma} \cdot (1-\rho)^{-1/2}$. Then $R$ is the first-order ratio of the width of (14) to the width of the design-based Wald interval at the same budget, and $R \ge 1.1436\,(1-\rho)^{-1/2}$ at $\alpha = 0.05$, with $R \to \infty$ as $\rho \to 1$. Two limits on what the ratio means. It compares (14) with one procedure, the Wald interval, and says nothing about minimax width or about any optimality claim. It also does not explain the gap between (14) and the linear-program bound of Section 4.2: that bound covers a different object, the expected width over a class of populations, and the two are not on a common scale. At the sampling fractions the paper uses, $k/m$ ranges from a few percent to one half, so the last factor is at most $\sqrt{2}$.
 
-**Numerical check.** Table 3 reports a known-truth simulation on synthetic cells
-with $D = 0.25$, $4{,}000$ replications per budget, and budgets from $k = 100$ to
-$k = 1{,}600$. The four-tail interval covers the true gain in every replication,
-while the predicted limits, evaluated at the simulated parameters, lie between
-$0.99994$ and $0.99998$: $4{,}000$ replications cannot separate those from one.
-The normal interval sits at its nominal level, and the measured width ratio
-against it falls from 2.15 to 2.07 as $k$ grows, approaching the predicted
-constant. The last row repeats the exercise at a different variance profile,
-where $S/\sigma$ is larger and the predicted ratio grows with it.
+**Numerical check.** Table 3 reports a known-truth simulation on synthetic cells with $D = 0.25$, $4{,}000$ replications per budget, and budgets from $k = 100$ to $k = 1{,}600$. The four-tail interval covers the true gain in every replication, while the predicted limits, evaluated at the simulated parameters, lie between $0.99994$ and $0.99998$: $4{,}000$ replications cannot separate those from one.
+The normal interval sits at its nominal level, and the measured width ratio against it falls from 2.15 to 2.07 as $k$ grows, approaching the predicted constant. The last row repeats the exercise at a different variance profile, where $S/\sigma$ is larger and the predicted ratio grows with it.
 
 | budget $k$ | $(p_-, p_+)$ | coverage (14) | coverage, nominal | $S/\sigma$ | width ratio to Wald | predicted $R$ | predicted coverage limit |
 |---|---|---|---|---|---|---|---|
@@ -359,72 +291,33 @@ where $S/\sigma$ is larger and the predicted ratio grows with it.
 | 1,600 | (0.30, 0.10) | 1.0000 | 0.9473 | 1.2638 | 2.07 | 2.04 | 0.999938 |
 | 1,600 | (0.10, 0.10) | 1.0000 | 0.9527 | 1.3416 | 2.21 | 2.17 | 0.999979 |
 
-Table 3. Known-truth simulation for the four-tail interval. The ratio column
-divides the mean width of (14) by the mean width of the design-based Wald
-interval at the same budget; the predicted $R$ is $c(p,\rho)$ evaluated at the
-simulated parameters, and the last column evaluates the coverage limit above.
+Table 3. Known-truth simulation for the four-tail interval. The ratio column divides the mean width of (14) by the mean width of the design-based Wald interval at the same budget; the predicted $R$ is $c(p,\rho)$ evaluated at the simulated parameters, and the last column evaluates the coverage limit above.
 Coverage is reported for $\Delta$, not for $\theta$.
 
-Two readings follow. The interval is asymptotically conservative, so the
-empirical gaps in Section 6 are not artefacts of a small sample. And the cost is
-attributable: four tails cost a factor 1.1436 at every budget, the missing
-covariance costs whatever $S/\sigma$ charges, and the missing finite-population
-correction costs nothing at small $k/m$ and everything as $k/m \to 1$. Recovering
-the covariance would require a joint interval for the two arms instead of two
-single-arm intervals combined by a union bound, which we do not pursue here: the
-use case draws a few dozen labels from cells of several hundred cases, and the
-rule needs the identification result of Section 3, not efficiency.
+Two readings follow. The interval is asymptotically conservative, so the empirical gaps in Section 6 are not artefacts of a small sample. And the cost is attributable: four tails cost a factor 1.1436 at every budget, the missing covariance costs whatever $S/\sigma$ charges, and the missing finite-population correction costs nothing at small $k/m$ and everything as $k/m \to 1$. Recovering the covariance would require a joint interval for the two arms instead of two single-arm intervals combined by a union bound, which we do not pursue here: the use case draws a few dozen labels from cells of several hundred cases, and the rule needs the identification result of Section 3, not efficiency.
 
 ### 4.5 When the counts are themselves estimated
 
 Theorem 1 conditions on four population counts. Three of them need labels:
-$q_A$, $q_B$ and $q_{AB}$. The fourth, $D$, does not, because the switch set is
-defined by predictions and a confidence rule. Write
-$\theta=(q_A,q_B,q_{AB})$ and hold $D$ fixed. Then $\theta$ is estimated from a
-validation sample, and the identification interval is known only up to that
-estimation. Ignoring it understates the interval, which is the practical version
-of the worry raised after Theorem 1.
+$q_A$, $q_B$ and $q_{AB}$. The fourth, $D$, does not, because the switch set is defined by predictions and a confidence rule. Write $\theta=(q_A,q_B,q_{AB})$ and hold $D$ fixed. Then $\theta$ is estimated from a validation sample, and the identification interval is known only up to that estimation. Ignoring it understates the interval, which is the practical version of the worry raised after Theorem 1.
 
-Projection carries the estimation error into the interval without a delta
-method. Let $\mathcal C_{1-\alpha}$ be a confidence region for $\theta$, let
-$\Theta$ be the feasibility set of Theorem 1, and set
+Projection carries the estimation error into the interval without a delta method. Let $\mathcal C_{1-\alpha}$ be a confidence region for $\theta$, let $\Theta$ be the feasibility set of Theorem 1, and set
 
 $$\mathcal J=\Big[\inf_{\theta\in\mathcal C_{1-\alpha}\cap\Theta}
-\Delta_{lo}(\theta),\ \sup_{\theta\in\mathcal C_{1-\alpha}\cap\Theta}
-\Delta_{hi}(\theta)\Big].$$
+\Delta_{lo}(\theta),\ \sup_{\theta\in\mathcal C_{1-\alpha}\cap\Theta} \Delta_{hi}(\theta)\Big].$$
 
-**Theorem 4.** If $\Pr(\theta\in\mathcal C_{1-\alpha})\ge 1-\alpha$ then
-$\Pr(\Delta\in\mathcal J)\ge 1-\alpha$.
+**Theorem 4.** If $\Pr(\theta\in\mathcal C_{1-\alpha})\ge 1-\alpha$ then $\Pr(\Delta\in\mathcal J)\ge 1-\alpha$.
 
-*Proof.* On the event $\theta\in\mathcal C_{1-\alpha}$, Theorem 1 gives
-$\Delta\in[\Delta_{lo}(\theta),\Delta_{hi}(\theta)]$, and that interval is
-contained in $\mathcal J$.
+*Proof.* On the event $\theta\in\mathcal C_{1-\alpha}$, Theorem 1 gives $\Delta\in[\Delta_{lo}(\theta),\Delta_{hi}(\theta)]$, and that interval is contained in $\mathcal J$.
 
-**A remark on the kink.** Both endpoints contain a minimum and a maximum, so they
-are not differentiable where the small-switch and general regimes meet, and a
-delta method has nothing to differentiate there. The projection never
-differentiates either endpoint: it evaluates them on a set and takes an extremum.
-A piecewise-linear function attains its extremum on the boundary of a convex
-region, so only the boundary of $\mathcal C_{1-\alpha}$ has to be searched.
+**A remark on the kink.** Both endpoints contain a minimum and a maximum, so they are not differentiable where the small-switch and general regimes meet, and a delta method has nothing to differentiate there. The projection never differentiates either endpoint: it evaluates them on a set and takes an extremum.
+A piecewise-linear function attains its extremum on the boundary of a convex region, so only the boundary of $\mathcal C_{1-\alpha}$ has to be searched.
 
-**Corollary (decision error).** Route with $\mathcal J$: deploy if
-$\inf\mathcal J\ge\tau$, reject if $\sup\mathcal J<\tau$, and audit
-otherwise. Then $\Pr(\text{deploy}\mid\Delta<\tau)\le\alpha$.
+**Corollary (decision error).** Route with $\mathcal J$: deploy if $\inf\mathcal J\ge\tau$, reject if $\sup\mathcal J<\tau$, and audit otherwise. Then $\Pr(\text{deploy}\mid\Delta<\tau)\le\alpha$.
 
-*Proof.* Deploy implies $\Delta_{lo}(\theta)\ge\inf\mathcal J\ge\tau$ for
-every admissible $\theta$, so $\Delta\ge\tau$ on the event
-$\theta\in\mathcal C_{1-\alpha}$, whose complement has probability at most
-$\alpha$.
+*Proof.* Deploy implies $\Delta_{lo}(\theta)\ge\inf\mathcal J\ge\tau$ for every admissible $\theta$, so $\Delta\ge\tau$ on the event $\theta\in\mathcal C_{1-\alpha}$, whose complement has probability at most $\alpha$.
 
-**Numerical check.** Table 4 reports the outcome. The simulation draws the four cell counts from a
-multinomial, builds an ellipsoidal region from the multinomial covariance, and
-projects. It uses 2000 replications per configuration, 4000 search
-directions per replication, and $D=0.3$. The true $\theta$ lies inside the
-region in 0.9465 to 0.9545 of replications, which is the calibration
-of the region itself. The projected interval covers the true gain in 1.0000 of
-replications in every configuration, and it is wider than the interval computed
-at the estimated counts by a factor 1.79 at $n=200$, 1.37 at $n=800$, and
-1.18 at $n=3200$.
+**Numerical check.** Table 4 reports the outcome. The simulation draws the four cell counts from a multinomial, builds an ellipsoidal region from the multinomial covariance, and projects. It uses 2000 replications per configuration, 4000 search directions per replication, and $D=0.3$. The true $\theta$ lies inside the region in 0.9465 to 0.9545 of replications, which is the calibration of the region itself. The projected interval covers the true gain in 1.0000 of replications in every configuration, and it is wider than the interval computed at the estimated counts by a factor 1.79 at $n=200$, 1.37 at $n=800$, and 1.18 at $n=3200$.
 
 | validation size $n$ | table | projected width | width at estimated counts | ratio | $\theta$ inside region |
 |---|---|---|---|---|---|
@@ -434,27 +327,14 @@ at the estimated counts by a factor 1.79 at $n=200$, 1.37 at $n=800$, and
 | 200 | T2 | 0.4890 | 0.2866 | 1.71 | 0.9510 |
 | 800 | T2 | 0.4105 | 0.2926 | 1.40 | 0.9465 |
 
-Table 4. Projection of the identification interval over a confidence region for
-the label-dependent counts. T1 has cell probabilities
-($0.6,0.3,0.06,0.04$) in the order both correct, A wrong, B wrong, both wrong;
+Table 4. Projection of the identification interval over a confidence region for the label-dependent counts. T1 has cell probabilities ($0.6,0.3,0.06,0.04$) in the order both correct, A wrong, B wrong, both wrong;
 T2 has ($0.55,0.25,0.15,0.05$). Widths are means over replications.
 
-The reading is that counting error is not ignorable at the validation sizes this
-paper can afford. At $n=200$ a valid interval is nearly twice as wide as the one
-computed at the estimated counts; the gap closes slowly, and at $n=3200$ it is
-still 1.18. Part of the width is the price of validity rather than of counting:
-the region holds $\theta$ only with probability $1-\alpha$, and the true gain
-need not sit at an endpoint, so coverage of $\mathcal J$ is 1.0000 rather than the
-nominal level. A tighter construction would need a joint region for
-$(\theta,\Delta)$, or a one-sided bound built for the single decision at hand.
+The reading is that counting error is not ignorable at the validation sizes this paper can afford. At $n=200$ a valid interval is nearly twice as wide as the one computed at the estimated counts; the gap closes slowly, and at $n=3200$ it is still 1.18. Part of the width is the price of validity rather than of counting:
+the region holds $\theta$ only with probability $1-\alpha$, and the true gain need not sit at an endpoint, so coverage of $\mathcal J$ is 1.0000 rather than the nominal level. A tighter construction would need a joint region for $(\theta,\Delta)$, or a one-sided bound built for the single decision at hand.
 We do not attempt either here.
 
-One limitation of the simulation. The region is built from the covariance at the
-true counts, so the numbers isolate the projection step and do not price the noise
-in an estimated covariance; with $\hat\Sigma$ the coverage of the region would
-drift slightly below nominal. The $D$ count is treated as known, which is
-accurate when the validation sample is the same cohort the switch set is scored
-on, and optimistic when it is not.
+One limitation of the simulation. The region is built from the covariance at the true counts, so the numbers isolate the projection step and do not price the noise in an estimated covariance; with $\hat\Sigma$ the coverage of the region would drift slightly below nominal. The $D$ count is treated as known, which is accurate when the validation sample is the same cohort the switch set is scored on, and optimistic when it is not.
 
 **Spending the budget that is left.** The interval of Section 3.2 is sharp in the counts it uses. The interval we use for decisions is exact, but exact does not mean efficient. We can measure how much of its error budget the CP rule leaves unused.
 
@@ -485,97 +365,41 @@ We do not claim that this construction is best. The lower bound of Section 4.5 i
 
 ### 4.6 Choosing the pair, reporting every pair, and stopping early
 
-Everything so far fixes one pair before any label is read. Three common practices
-break that. Each has a cheap repair, and the repairs are not free.
+Everything so far fixes one pair before any label is read. Three common practices break that. Each has a cheap repair, and the repairs are not free.
 
-**Selecting the pair.** Suppose the analyst certifies the pair with the largest
-point estimate, using the same labels. The selected pair is the one whose point
-estimate is largest, which favours pairs whose noise went up, so its interval no
-longer covers with probability $1-\alpha$. If $J$ pairs are compared and each is
-given a level $\alpha/J$ interval, the probability of any wrong certification is
-at most $\alpha$ by the union bound, and no assumption about dependence between
-pairs is needed.
+**Selecting the pair.** Suppose the analyst certifies the pair with the largest point estimate, using the same labels. The selected pair is the one whose point estimate is largest, which favours pairs whose noise went up, so its interval no longer covers with probability $1-\alpha$. If $J$ pairs are compared and each is given a level $\alpha/J$ interval, the probability of any wrong certification is at most $\alpha$ by the union bound, and no assumption about dependence between pairs is needed.
 
-**Reporting every pair.** The same correction covers a table that certifies all
-$J$ pairs at once: build each interval at level $\alpha/J$ and the chance that any
-of the $J$ statements is wrong is at most $\alpha$.
+**Reporting every pair.** The same correction covers a table that certifies all $J$ pairs at once: build each interval at level $\alpha/J$ and the chance that any of the $J$ statements is wrong is at most $\alpha$.
 
-**Stopping early.** Labels often arrive in batches and the rule stops as soon as a
-decision is reached. A fixed-level interval is not valid under that rule: the
-decision is made at a random batch, and a rule that may look at $K$ batches has
-$K$ chances to be wrong. Splitting the level by $\alpha_k=6\alpha/(\pi^2k^2)$ at
-batch $k$ gives $\sum_k\alpha_k=\alpha$, so the probability of a false deploy at
-any batch is at most $\alpha$. The series is one choice among many; any
-$\sum_k\alpha_k\le\alpha$ works.
+**Stopping early.** Labels often arrive in batches and the rule stops as soon as a decision is reached. A fixed-level interval is not valid under that rule: the decision is made at a random batch, and a rule that may look at $K$ batches has $K$ chances to be wrong. Splitting the level by $\alpha_k=6\alpha/(\pi^2k^2)$ at batch $k$ gives $\sum_k\alpha_k=\alpha$, so the probability of a false deploy at any batch is at most $\alpha$. The series is one choice among many; any $\sum_k\alpha_k\le\alpha$ works.
 
-**What the repairs cost.** The simulation draws labels for $J=12$ pairs with
-$k=400$ labels each, at $D=0.3$, and repeats 4000 times. Covering the pair chosen
-by the largest point estimate gives 0.9657 with a per-pair interval and
-0.9988 with a Bonferroni interval; the Bonferroni width is 1.58 times the
-per-pair width (0.0650 against 0.0412). For the stopping rule, a fixed level
-produces a false deploy in 0.0283 of repetitions and the spending series in
-0.0030, while the share of repetitions that stop before the last batch
-falls from 0.23 to 0.02.
+**What the repairs cost.** The simulation draws labels for $J=12$ pairs with $k=400$ labels each, at $D=0.3$, and repeats 4000 times. Covering the pair chosen by the largest point estimate gives 0.9657 with a per-pair interval and 0.9988 with a Bonferroni interval; the Bonferroni width is 1.58 times the per-pair width (0.0650 against 0.0412). For the stopping rule, a fixed level produces a false deploy in 0.0283 of repetitions and the spending series in 0.0030, while the share of repetitions that stop before the last batch falls from 0.23 to 0.02.
 
-The honest reading is that multiplicity is not what binds at these budgets. With
-$k=400$ labels and $D=0.3$ the interval is about 0.0412 wide, which is larger
-than the threshold margin the rule is asked to resolve, so a near-threshold pair
-cannot be certified however the level is split; the observed coverage of the
-selected pair (0.9657) stays above nominal even though selection biases the
-point estimate upward. What the corrections do change is the decision: the
-Bonferroni width is 1.58 times larger, and the spending series removes early
-stopping almost entirely (0.23 to 0.02). Multiplicity becomes the
-binding constraint only once the interval is narrow enough to resolve the
-threshold, which is a statement about $k$, not about $J$.
+The honest reading is that multiplicity is not what binds at these budgets. With $k=400$ labels and $D=0.3$ the interval is about 0.0412 wide, which is larger than the threshold margin the rule is asked to resolve, so a near-threshold pair cannot be certified however the level is split; the observed coverage of the selected pair (0.9657) stays above nominal even though selection biases the point estimate upward. What the corrections do change is the decision: the Bonferroni width is 1.58 times larger, and the spending series removes early stopping almost entirely (0.23 to 0.02). Multiplicity becomes the binding constraint only once the interval is narrow enough to resolve the threshold, which is a statement about $k$, not about $J$.
 
 
 ### 4.7 One error budget for fixed, selected, simultaneous, and sequential decisions
 
-The four decision settings share one object: a family of intervals indexed by a
-pair $j$ and a label batch $k$. Let $I_{j,k}$ be an interval for the gain of pair
-$j$ after batch $k$, and let $\mathcal H_{j,k}$ denote the information available
-when that interval is computed. Allocate nonnegative error budgets $\alpha_{j,k}$
-with
+The four decision settings share one object: a family of intervals indexed by a pair $j$ and a label batch $k$. Let $I_{j,k}$ be an interval for the gain of pair $j$ after batch $k$, and let $\mathcal H_{j,k}$ denote the information available when that interval is computed. Allocate nonnegative error budgets $\alpha_{j,k}$ with
 $$
 \sum_{j\in\mathcal J}\sum_{k\ge 1}\alpha_{j,k}\le\alpha.
 $$
-Construct $I_{j,k}$ at level $1-\alpha_{j,k}$, using either the fixed-count
-interval or the projected interval from Section 4.5.
+Construct $I_{j,k}$ at level $1-\alpha_{j,k}$, using either the fixed-count interval or the projected interval from Section 4.5.
 
-**Theorem 5 (master error-budget theorem).** Suppose each interval satisfies
-$\Pr\{\Delta_j\notin I_{j,k}\}\le\alpha_{j,k}$ for the indices that can be
-reported. Then, without any independence assumption,
+**Theorem 5 (master error-budget theorem).** Suppose each interval satisfies $\Pr\{\Delta_j\notin I_{j,k}\}\le\alpha_{j,k}$ for the indices that can be reported. Then, without any independence assumption,
 $$
 \Pr\{\Delta_j\in I_{j,k}\ \text{for every reported }(j,k)\}\ge 1-\alpha.
 $$
-Consequently, any rule that chooses a pair $\hat j$ from the observed data and a
-batch $\hat k$ from the observed history, and deploys only when
-$\inf I_{\hat j,\hat k}\ge\tau$, has
+Consequently, any rule that chooses a pair $\hat j$ from the observed data and a batch $\hat k$ from the observed history, and deploys only when $\inf I_{\hat j,\hat k}\ge\tau$, has
 $$
 \Pr\{\text{deploy and }\Delta_{\hat j}<\tau\}\le\alpha.
 $$
 
-*Proof.* The failure event is contained in the union of the events
-$\{\Delta_j\notin I_{j,k}\}$ over reported indices. The union bound gives
-$\Pr(\text{failure})\le\sum_{j,k}\alpha_{j,k}\le\alpha$. On the complement,
-all reported intervals contain their gains. Data-dependent selection and stopping
-therefore select a valid interval. A false deploy is a failure event.
+*Proof.* The failure event is contained in the union of the events $\{\Delta_j\notin I_{j,k}\}$ over reported indices. The union bound gives $\Pr(\text{failure})\le\sum_{j,k}\alpha_{j,k}\le\alpha$. On the complement, all reported intervals contain their gains. Data-dependent selection and stopping therefore select a valid interval. A false deploy is a failure event.
 
-The four cases are special allocations of the same budget. A fixed pair uses one
-index and one $\alpha_{j,k}$. Selecting after seeing all $J$ point estimates uses
-one batch and $\alpha_{j,1}=\alpha/J$. Reporting all $J$ pairs uses the same
-allocation simultaneously. For batches arriving over time, choose weights
-$w_k\ge0$ with $\sum_k w_k\le1$ and set
-$\alpha_{j,k}=\alpha w_k/J$; for one pair this reduces to the spending rule
-$\alpha_k=\alpha w_k$. The choice $w_k=6/(\pi^2k^2)$ gives the spending sequence
-used above. If the number of pairs is itself data-dependent, use a deterministic
-upper bound or allocate a summable budget to the pair index before observing the
-labels.
+The four cases are special allocations of the same budget. A fixed pair uses one index and one $\alpha_{j,k}$. Selecting after seeing all $J$ point estimates uses one batch and $\alpha_{j,1}=\alpha/J$. Reporting all $J$ pairs uses the same allocation simultaneously. For batches arriving over time, choose weights $w_k\ge0$ with $\sum_k w_k\le1$ and set $\alpha_{j,k}=\alpha w_k/J$; for one pair this reduces to the spending rule $\alpha_k=\alpha w_k$. The choice $w_k=6/(\pi^2k^2)$ gives the spending sequence used above. If the number of pairs is itself data-dependent, use a deterministic upper bound or allocate a summable budget to the pair index before observing the labels.
 
-This theorem separates validity from efficiency. The union bound controls the
-probability of any incorrect reported statement, while the interval construction
-controls width. It does not make the intervals narrow, and it does not turn a
-post-selection point estimate into an unbiased estimate.
+This theorem separates validity from efficiency. The union bound controls the probability of any incorrect reported statement, while the interval construction controls width. It does not make the intervals narrow, and it does not turn a post-selection point estimate into an unbiased estimate.
 
 We evaluate the general object rather than two of its instances. Five allocations spend the whole budget on the same $J=12$ pairs at $k=400$ labels, and they differ only in how the budget is split (Table 5). Two of them choose their weights after seeing the point estimates, which the theorem allows: the union bound holds conditionally on any realised weight vector whose entries sum to at most $\alpha$, so the weights need not be fixed in advance. The family-wise false-deploy rate is 0.0003 for the uniform split, 0.0000 for the concentrated one, 0.0005 for the proportional one, 0.0005 for the random one and 0.0000 for the degenerate one, against a budget of $0.05$: the guarantee does not depend on the split. What the split buys is different. Concentrating 60% of the budget on the pair that looks best raises the chance of at least one deploy from 0.997 to 1.000 at a cost in width on the other eleven pairs, and the proportional split buys the most deploys (1.509/12 on average) while leaving some pairs with a vacuous interval. The degenerate end is the useful warning: giving all of $\alpha$ to one fixed pair leaves a tight interval on that pair and deploys it 0.000 times per replication, because the budget was spent where nothing was decidable. A deployer should state the index set, the stopping rule and the weights; the weights must sum to at most $\alpha$, and they may depend on the labels already read.
 

@@ -1,5 +1,5 @@
 {
- "n_paragraphs": 582,
+ "n_paragraphs": 406,
  "n_tables": 14,
  "table_shapes": [
   [
@@ -201,6 +201,6 @@
   "1. Introduction",
   "A second model is worth deploying only if it corrects cases where the first one fails. When the two predictions disagree, a hospital can switch from the first model to the second on a switch set C. The rule is easy to state, but whether it raises accuracy on new cases is rarely tested before deployment. The deployment question is not which model is more accurate; it is whether the gain of the switch rule is identified by the data available before deployment. The shared part of the two error masses is qAB."
  ],
- "words": 19923,
- "chars": 122861
+ "words": 19909,
+ "chars": 122763
 }
