@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "pair": "CRC-VAL physics -> phikon",
+      "tables": "195",
+      "cp_width": "0.0303",
+      "new_width": "0.0052",
+      "ratio": "0.173",
+      "cover": "0.9990"
+    },
+    {
+      "pair": "CRC-VAL resnet18 -> phikon",
+      "tables": "132",
+      "cp_width": "0.0196",
+      "new_width": "0.0043",
+      "ratio": "0.219",
+      "cover": "0.9964"
+    },
+    {
+      "pair": "NCT-CRC ctranspath -> phikon",
+      "tables": "3,384",
+      "cp_width": "0.0088",
+      "new_width": "0.0087",
+      "ratio": "0.988",
+      "cover": "0.9984"
+    },
+    {
+      "pair": "CRC-VAL physics -> resnet18",
+      "tables": "49,422",
+      "cp_width": "0.0349",
+      "new_width": "0.0347",
+      "ratio": "0.996",
+      "cover": "0.9965"
+    },
+    {
+      "pair": "PathMNIST physics -> resnet18",
+      "tables": "178,149",
+      "cp_width": "0.0688",
+      "new_width": "0.0686",
+      "ratio": "0.998",
+      "cover": "0.9942"
+    },
+    {
+      "pair": "NCT-CRC physics -> resnet18",
+      "tables": "268,822",
+      "cp_width": "0.0770",
+      "new_width": "0.0769",
+      "ratio": "0.999",
+      "cover": "0.9965"
+    }
+  ],
+  "n_cells": "33",
+  "n_narrower": "33",
+  "max_e_theta": "0.0231",
+  "median_ratio": "0.806",
+  "min_ratio": "0.173",
+  "min_cover": "0.9923",
+  "alpha": "0.05",
+  "k": "25",
+  "tables_big": "268,822"
+}

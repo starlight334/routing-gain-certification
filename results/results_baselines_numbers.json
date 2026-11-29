@@ -1,0 +1,48 @@
+{
+ "numbers": {
+  "cert_25": "0.186",
+  "plug_25": "0.208",
+  "gap_25": "0.251",
+  "l2d_25": "0.274",
+  "ocell_25": "0.276",
+  "ocase_25": "0.452",
+  "depl_25": "0.221",
+  "aud_25": "0.140",
+  "rej_25": "0.639",
+  "pdepl_25": "0.276",
+  "fd_cert_25": "0.0000",
+  "fd_plug_25": "0.0039",
+  "cert_50": "0.245",
+  "plug_50": "0.257",
+  "gap_50": "0.306",
+  "l2d_50": "0.320",
+  "ocell_50": "0.316",
+  "ocase_50": "0.480",
+  "depl_50": "0.288",
+  "aud_50": "0.092",
+  "rej_50": "0.620",
+  "pdepl_50": "0.315",
+  "fd_cert_50": "0.0000",
+  "fd_plug_50": "0.0008",
+  "cert_100": "0.380",
+  "plug_100": "0.382",
+  "gap_100": "0.411",
+  "l2d_100": "0.423",
+  "ocell_100": "0.416",
+  "ocase_100": "0.543",
+  "depl_100": "0.436",
+  "aud_100": "0.051",
+  "rej_100": "0.512",
+  "pdepl_100": "0.446",
+  "fd_cert_100": "0.0000",
+  "fd_plug_100": "0.0004"
+ },
+ "config": {
+  "source": "results_baselines.json",
+  "source_run": "run_1342f81d80e7",
+  "rounding": "3 decimals, 4 for false-deploy rates"
+ },
+ "notes": [
+  "every string here is the exact text printed in Section 6.7 and Table 10"
+ ]
+}

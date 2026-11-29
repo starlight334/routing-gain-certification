@@ -20,6 +20,17 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 MD = HERE / "融合之前_正文源_修订.md"
 NUMS = [
+    "audit_before_fusion_20261126/revision/results_fidelity2.json",
+    "audit_before_fusion_20261126/revision/results_fidelity_numbers.json",
+    HERE / "results_fig6.json",
+    HERE / "results_baselines_numbers.json",
+    HERE / "results_l2d_numbers.json",
+    HERE / "results_scale_numbers.json",
+    HERE / "results_scale_cohorts.json",
+    HERE / "results_scale_cohorts_numbers.json",
+    HERE / "results_scale_dims.json",
+    HERE / "results_baselines.json",
+    HERE / "results_patch_baselines.json",
     HERE / "results_paper_numbers_v2.json",
     HERE / "results_numbers_hg.json",
     HERE / "results_paper_numbers_cp.json",
@@ -43,6 +54,14 @@ NUMS = [
     HERE / "results_patch_asym2.json",
     HERE / "results_patch_asym3.json",
     HERE / "results_asym_printed.json",
+    HERE / "results_asym_fixed.json",
+    HERE / "results_projection.json",
+    HERE / "results_decisions.json",
+    HERE / "results_budget.json",
+    HERE / "results_budget_printed.json",
+    HERE / "results_budget_table_check.json",
+    HERE / "results_table_numbering.json",
+    HERE / "results_placeholders.json",
 ]
 PANEL_B = HERE / "results_panel_b.json"
 OUT = HERE / "results_number_coverage.json"
@@ -94,7 +113,7 @@ def _walk(o):
 
 def allowed_literals():
     values = []
-    for path in list(NUMS) + [PANEL_B]:
+    for path in [Path(x) for x in list(NUMS) + [PANEL_B]]:
         d = json.loads(path.read_text(encoding="utf-8"))
         for v in d.get("numbers", {}).values():
             values.append(str(v).replace("\u2212", "-"))
@@ -158,3 +177,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+

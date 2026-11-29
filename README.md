@@ -65,6 +65,19 @@ if they disagree. No downloads, no training: the caches ship with the repo.
   finite-label interval sits at 1.6/1.5/1.5 times that bound.
 - **Routing policy.** `code/table7_actions.py`, `code/selection_pair.py` — the
   deploy/reject/audit decision rule and the selection designs behind Table 5.
+- **Spending the unused budget.** `code/fidelity_refine2.py` — the
+  Clopper-Pearson interval is exact but not efficient: in every cell it leaves
+  part of its own error budget unspent. Refining the rejection sets shrinks all
+  33 cells (median ratio 0.806, best 0.173) with coverage unchanged at 0.9923.
+- **Any budget split.** `code/budget_certify.py` — the family-wise guarantee does
+  not depend on how the total budget is divided, including splits chosen after
+  reading the labels; five allocations are simulated, worst family-wise error
+  0.0005 against a nominal 0.05.
+- **Learning-to-defer baselines.** `code/baselines.py`, `code/l2d_variants.py` —
+  the certificate against confidence routing, logistic deferral, gradient
+  boosting, an MLP and ridge, at matched label budgets, plus risk-coverage curves.
+- **Other modalities.** `code/scale_cohorts.py` — 45 further cells from four
+  further MedMNIST collections, same pipeline, no change to the rule.
 
 ## What is NOT here
 

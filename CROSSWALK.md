@@ -16,6 +16,15 @@
 | Section 5.6 exact version | `hypergeom_cp.py` | `results_hypergeom.json` |
 | Section 5.6 design weighting | `pps_variance.py`, `ipw_topgap.py` | `results_pps_variance.json`, `results_ipw_topgap.json` |
 | Section 4.2 lower bound | `minimax_bound.py --minimax 50` | `results_minimax_strict_g50.json` |
+| Section 4.5 refined interval (Table 12) | `fidelity_refine2.py` | `results_fidelity2.json` |
+| Section 4.5 refinement table (S5) | `fidelity_refine2.py` | `results_fidelity_numbers.json` |
+| Section 4.6 projection (Table 7) | `proj_region.py` | `results_projection.json` |
+| Section 4.7 pair selection and stopping | `decisions.py` | `results_decisions.json` |
+| Section 4.7 budget splits (Table 8) | `budget_certify.py` | `results_budget.json` |
+| Table 10 (deferral baselines) | `baselines.py` | `results_baselines.json` |
+| Table 11, Figure 5 | `l2d_variants.py` | `results_l2d_variants.json` |
+| Figure 6, Section 6.8 | `scale_cohorts.py` | `results_scale_cohorts.json` |
+| Sections 4.5-4.7 consistency | `theory_vs_code_v3.py` | `results_theory_vs_code_v3.json` |
 
 ## Integrity
 

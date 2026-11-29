@@ -1,0 +1,197 @@
+{
+ "n_missing": 0,
+ "missing": [],
+ "n_structural": 47,
+ "structural": [
+  {
+   "line": 37,
+   "token": "2.1"
+  },
+  {
+   "line": 47,
+   "token": "3.1"
+  },
+  {
+   "line": 51,
+   "token": "2.3"
+  },
+  {
+   "line": 59,
+   "token": "3.1"
+  },
+  {
+   "line": 134,
+   "token": "5.4"
+  },
+  {
+   "line": 136,
+   "token": "5.3"
+  },
+  {
+   "line": 174,
+   "token": "3.3"
+  },
+  {
+   "line": 186,
+   "token": "3.4"
+  },
+  {
+   "line": 198,
+   "token": "3.5"
+  },
+  {
+   "line": 225,
+   "token": "-1"
+  },
+  {
+   "line": 246,
+   "token": "-1"
+  },
+  {
+   "line": 252,
+   "token": "5.4"
+  },
+  {
+   "line": 275,
+   "token": "-1"
+  },
+  {
+   "line": 277,
+   "token": "-1"
+  },
+  {
+   "line": 280,
+   "token": "-1"
+  },
+  {
+   "line": 298,
+   "token": "-1"
+  },
+  {
+   "line": 334,
+   "token": "-1"
+  },
+  {
+   "line": 336,
+   "token": "-1"
+  },
+  {
+   "line": 486,
+   "token": "4.6"
+  },
+  {
+   "line": 610,
+   "token": "5.2"
+  },
+  {
+   "line": 618,
+   "token": "0.00"
+  },
+  {
+   "line": 634,
+   "token": "5.3"
+  },
+  {
+   "line": 646,
+   "token": "5.4"
+  },
+  {
+   "line": 650,
+   "token": "5.4"
+  },
+  {
+   "line": 684,
+   "token": "5.5"
+  },
+  {
+   "line": 706,
+   "token": "5.6"
+  },
+  {
+   "line": 710,
+   "token": "5.3"
+  },
+  {
+   "line": 716,
+   "token": "-1"
+  },
+  {
+   "line": 724,
+   "token": "110"
+  },
+  {
+   "line": 724,
+   "token": "500"
+  },
+  {
+   "line": 726,
+   "token": "3.3"
+  },
+  {
+   "line": 726,
+   "token": "4.6"
+  },
+  {
+   "line": 732,
+   "token": "3.5"
+  },
+  {
+   "line": 762,
+   "token": "6.5"
+  },
+  {
+   "line": 776,
+   "token": "6.6"
+  },
+  {
+   "line": 828,
+   "token": "6.8"
+  },
+  {
+   "line": 839,
+   "token": "5.2"
+  },
+  {
+   "line": 895,
+   "token": "110"
+  },
+  {
+   "line": 895,
+   "token": "500"
+  },
+  {
+   "line": 903,
+   "token": "6.5"
+  },
+  {
+   "line": 919,
+   "token": "-1"
+  },
+  {
+   "line": 921,
+   "token": "-1"
+  },
+  {
+   "line": 921,
+   "token": "-1"
+  },
+  {
+   "line": 927,
+   "token": "5.4"
+  },
+  {
+   "line": 927,
+   "token": "5.4"
+  },
+  {
+   "line": 929,
+   "token": "97.5"
+  },
+  {
+   "line": 933,
+   "token": "5.4"
+  }
+ ],
+ "n_distinct_tokens": 457,
+ "n_allowed_literals": 11691
+}

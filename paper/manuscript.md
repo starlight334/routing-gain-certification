@@ -10,7 +10,11 @@ ORCID: Xiaoan Liu 0009-0009-2516-7476; Yuemin Xu 0009-0000-3779-1772
 
 ## Abstract
 
-A routing rule switches cases from a base model to a second model when the two predictions disagree. Whether the switch raises accuracy is a partial-identification question: the counts a team can estimate before deployment do not pin the gain down. We show that the two marginal error rates, the pairwise error rate, and the switch-set size leave it unidentified, and we build three objects on that fact. Many full eight-cell tables agree with the same counts and give different gains. We derive the narrowest identification interval for the gain of a fixed routing rule. No narrower interval can contain every gain compatible with the counts, and each endpoint is reached by a concrete table. Three results follow. The interval is the projection of a linear program over the switch set, which makes it computable for any cell. A finite-label interval built from the same counts holds its nominal coverage at every budget, and a linear-program certificate bounds the width of any procedure that keeps coverage on the same populations, and the interval is asymptotically conservative with a closed-form constant relative to the normal-theory width (Section 4.4). The confidence rule that defines the switch set changes both the switch set and the decision, so the definition belongs to the estimand rather than to preprocessing. We call the shared error mass $q_{AB}$ the common blind-spot mass. The name is operational; it does not by itself identify a causal imaging or biological mechanism. We define directional complementarity, $r_{B\to A} = a$ and $r_{A\to B} = b$, and prove the identity $\Delta_C = D(r_{B\to A\mid C} - r_{A\to B\mid C})$ that connects shared errors, conditional repair, and routing gain. The inputs are estimated from a labeled validation set; the identification step uses no new labels, and labels are spent only on the cells sent to audit. The pathology data used below illustrate the language rather than support a clinical claim: the cells are patch-level, the collections are public benchmarks, and no patient-level split is available. The evidence falls on two dimensions: a measurement dimension (no labels, validation table, labels from audit, full labels) and an assumption dimension (for example, non-harmfulness). Each step measures something different and carries a different verification cost. More observations and stronger assumptions can both shrink the interval, but they do different things and carry different verification costs. Certification-first routing turns the interval into an action. The rule deploys when the whole interval is above a threshold, rejects when the whole interval is below it, and audits when the interval crosses it. On 36 directed model-pair cells from two public tissue collections, one of which we evaluate under two renderings, the rule certifies 13 gains, rejects 7, and sends 16 to audit (collect labels on selected cases) at a zero gain threshold. A confidence-definition check shows that the $\tau = 0.02$ policy is stable under rank normalization of confidence, and that dropping confidence changes the observed switch set. The same interval and the same rule apply to any switch set, whatever the model pair and whatever the task.
+A routing rule switches a case from one model to another when the two disagree. Whether the switch raises accuracy is a partial-identification question: the counts a team can estimate before deployment do not pin the gain down. Many complete error tables agree with the same four counts and give different gains. We derive the narrowest interval that must contain the gain of a fixed rule, show that no narrower interval can, and give a table that reaches each endpoint. The identification step uses no new labels.
+
+The interval can also carry a decision: deploy when the whole interval lies above a threshold, reject when it lies below, and ask for labels when it crosses. We build it from 25 to 100 labels per cell. Clopper-Pearson bounds at a nominal 95 percent level never collapse to a point, and they do not use all of the error budget they are given. Spending what is left makes all 33 cells narrower, by a median factor of 0.806, and coverage does not move. A linear-program certificate bounds the width of any procedure that keeps coverage on the same populations, and the rule stays within a factor of two of that bound.
+
+On 36 directed model-pair cells from two public tissue collections, one of which we evaluate under two renderings, the rule at a zero threshold certifies 13 gains, rejects 7, and sends 16 to audit. The collections are patch-level benchmarks. They show what the language does, not what a clinic should do.
 
 **Keywords:** model fusion; error complementarity; shared error mass; partial identification; certification; routing; medical AI
 
@@ -88,9 +92,9 @@ A table of the four objects may help:
 
 ![Decomposition diagram: Four objects in the routing-gain decomposition](figures/table1_decomposition_infographic.png)
 
-On C, the rule switches only when the two predictions differ. Therefore, A and B cannot both be right on C. This single fact drives the result. Table 2 shows the eight cells of the full table.
+On C, the rule switches only when the two predictions differ. Therefore, A and B cannot both be right on C. This single fact drives the result. Table 1 shows the eight cells of the full table.
 
-**Table 2.** The eight cells of the full error table. Inside C, the both-right cell is zero because the rule switches only when the predictions differ. The notation follows the text.
+**Table 1.** The eight cells of the full error table. Inside C, the both-right cell is zero because the rule switches only when the predictions differ. The notation follows the text.
 
 | A | B | inside C | outside C |
 |---|---|---|---|
@@ -142,6 +146,8 @@ We give the proof in Appendix A. Here we explain the result and the three cases 
 3. If $D > q_A$, we put $s_10 = a$ and $s_11 = q_{AB}$. The rest of C must be $s_01 = D - a - q_{AB}$, because the both-wrong cell is full. The gain is $a - (D - a - q_{AB})$, which equals $min(D, a) - (D - q_A)$.
 
 These three cases give the upper endpoint. The lower endpoint is symmetric, with the roles of A and B exchanged. The constructions use only cells that are allowed by the observed table. Therefore, each endpoint is a real compatible gain, not a bound that is approached but never reached. Since the possible-table set is a polytope and the gain is a linear function, the projection is an interval. Any interval that contains the projection must contain both endpoints. This is why no narrower interval can contain every compatible gain.
+
+Two qualifications belong with the word sharp. The first concerns information. The class of laws behind the interval is the set of laws that agree with the four summary counts; a law that carries more, such as the joint distribution of predicted classes inside $C$, is not in that class, and an interval built from it can be narrower. Sharpness is therefore relative to the counts, not to the data. The second concerns the sample. The projection is an interval because the population masses vary continuously. With $m$ cases the attainable gains sit on the lattice implied by integer counts, so a value strictly between the two endpoints need not be reachable by any table of $m$ cases, and the endpoints themselves are reached only up to that lattice.
 
 In many cells, the formula is simpler. If $D \le q_A$ and $D \le q_B$, then both maxima are zero and
 
@@ -214,9 +220,9 @@ The assumption dimension has its own levels. The one we study is **L2**, the non
 
 ### 4.2 Widths and coverage
 
-Table 3 reports the median width at each level. The numbers come from the 36 directed model-pair cells in Section 6.
+Table 2 reports the median width at each level. The numbers come from the 36 directed model-pair cells in Section 6.
 
-**Table 3.** The two dimensions of evidence. Widths are medians over 36 cells. L2 is an assumption on the target, not an observation; its median is over the 29 cells where the assumption is feasible. The L3 row is not an identification level: it is a nominal 95% finite-population interval for $\Delta$ built from $k$ labels drawn at random on $C$. The rule is discrete-aware: it forms a Clopper–Pearson bound on each of the two indicator arms of $z \in \{-1, 0, +1\}$ at level $\alpha/4$ on each of the four sides — two arms, two endpoints — so the four one-sided statements together cover $\Delta$ with probability at least $1 - \alpha$ (Section S3). The L3 width is the realized width of the reported procedure, averaged over 400 independent label draws in each cell and then taken as a median over cells. The interval is a point only when the budget reaches the change-set size, and there it is exact, because the population mean of $z$ is then known. Coverage is the fraction of draws in which the interval contains the realized gain, for the fixed finite cohort; it is coverage over repeated label draws without replacement from this cohort, not a guarantee for new patients or new hospitals. The last column counts the cells in which the mean L3 width is below the L2 width, out of the 29 cells where L2 is feasible. Widths are rounded to three significant figures.
+**Table 2.** The two dimensions of evidence. Widths are medians over 36 cells. L2 is an assumption on the target, not an observation; its median is over the 29 cells where the assumption is feasible. The L3 row is not an identification level: it is a nominal 95% finite-population interval for $\Delta$ built from $k$ labels drawn at random on $C$. The rule is discrete-aware: it forms a Clopper–Pearson bound on each of the two indicator arms of $z \in \{-1, 0, +1\}$ at level $\alpha/4$ on each of the four sides — two arms, two endpoints — so the four one-sided statements together cover $\Delta$ with probability at least $1 - \alpha$ (Section S3). The L3 width is the realized width of the reported procedure, averaged over 400 independent label draws in each cell and then taken as a median over cells. The interval is a point only when the budget reaches the change-set size, and there it is exact, because the population mean of $z$ is then known. Coverage is the fraction of draws in which the interval contains the realized gain, for the fixed finite cohort; it is coverage over repeated label draws without replacement from this cohort, not a guarantee for new patients or new hospitals. The last column counts the cells in which the mean L3 width is below the L2 width, out of the 29 cells where L2 is feasible. Widths are rounded to three significant figures.
 
 | Level | What is added | Median width | Finite-population coverage | Note |
 |---|---|---|---|---|
@@ -257,80 +263,333 @@ The dimensions do not rank assumptions as bad. An assumption can be useful when 
 
 Neither dimension dominates the other. Each shrinks the interval for its own reason, and each costs something different to obtain.
 
-### 4.4 What happens as the budget grows
+### 4.4 What the four-tail interval converges to
 
-The interval in (14) is a finite-sample construction, and the paper's claims do not
-need asymptotics. A theory reader will still ask what the construction converges to,
-because that is what separates a rule of thumb from an estimator. This subsection
-answers the question for the sampling scheme actually used: $k$ labels drawn without
-replacement from a fixed cell of $m$ cases, with $k/m \to \rho \in [0,1)$.
+The interval in (14) is a finite-sample construction, and none of the paper's
+decisions needs asymptotics. A reader who works on inference will still ask what
+the construction converges to, because that is what separates a rule of thumb
+from an estimator. This subsection answers the question for the sampling scheme
+the paper uses: $k$ labels drawn without replacement from a fixed cell of $m$
+cases, with $k/m \to \rho \in [0,1)$.
 
-**Sampling model.** Let $z_i \in \{-1,0,+1\}$ be the gain the rule earns on case $i$
-inside the switch set, so that $\Delta = D \mathbb{E}[z]$ with $D = m/n$ fixed.
-Write $p_+ = \mathbb{P}(z=1)$, $p_- = \mathbb{P}(z=-1)$, $p_0 = 1 - p_+ - p_-$,
-$\sigma^2 = p_+ + p_- - (p_+ - p_-)^2 = \mathrm{Var}(z)$, and
-$s_\pm^2 = p_\pm (1 - p_\pm)$. The three quantities differ: $s_\pm$ is the binomial
-standard deviation of one arm, while $\sigma$ is the standard deviation of the
-signed sum, which carries the negative covariance between the two arms.
+**Sampling model.** Let $z_i \in \{-1,0,+1\}$ be the gain the rule earns on case
+$i$ inside the switch set, so that $\Delta = D \mathbb{E}[z]$ with $D = m/n$.
+Write $p_+ = \mathbb{P}(z=1)$, $p_- = \mathbb{P}(z=-1)$,
+$p_0 = 1 - p_+ - p_-$, and $\sigma^2 = p_+ + p_- - (p_+ - p_-)^2 =
+\mathrm{Var}(z)$, with $s_\pm^2 = p_\pm (1 - p_\pm)$. The indicator arms
+$X_+ = 1\{z=1\}$ and $X_- = 1\{z=-1\}$ are mutually exclusive, so
+$\mathrm{Cov}(X_+,X_-) = -p_+p_-$ and
 
-**Theorem 2 (design-based limit).** If $k \to \infty$ with $k/m \to \rho < 1$, then
-$k^{1/2}(\hat{\Delta} - \Delta) \Rightarrow N\{0, D^2 \sigma^2 (1-\rho)\}$, where
-$\hat{\Delta} = D \bar z$. Consequently the normal interval with a finite-population
-correction has limiting width $2 z_{1-\alpha/2} D \sigma (1-\rho)^{1/2} k^{-1/2}$ and
-limiting coverage $1-\alpha$.
+$$ \sigma^2 = s_+^2 + s_-^2 + 2 p_+ p_-. $$
 
-*Proof sketch.* Sample means of a without-replacement sample satisfy a central limit
-theorem with variance $\sigma^2 (1-\rho)/k$ once the sampling fraction tends to
-$\rho$; the finite-population correction is exactly the factor $(1-\rho)$ inside the
-variance, and the delta method carries it through $D$. The width statement follows by
-substituting the consistent variance estimate $\hat\sigma^2$.
+The signed sum therefore carries a negative covariance, and the sum of the arm
+deviations, $s_+ + s_-$, is larger than $\sigma$ by exactly the amount that
+covariance allows.
 
-**Theorem 3 (what the four-tail interval converges to).** Under the same limit, the
-interval (14) has $\sqrt{k}\, w_k \to 2 z_{1-\alpha/4} D (s_+ + s_-)$, where $w_k$ is
-its width, and its coverage tends to one. Two features drive the gap to Theorem 2.
-First, the four single-sided budgets cost the factor $z_{1-\alpha/4}/z_{1-\alpha/2}$
-on each arm. Second, the interval treats the two arms as independent binomials, so it
-pays the sum of the arm deviations $s_+ + s_-$ rather than the deviation of the signed
-sum $\sigma$, and $s_+ + s_- \geq \sigma$ with equality only in the degenerate case
-$p_+ = p_- = 0$. Because (14) applies no finite-population correction, its limiting
-width does not depend on $\rho$ at all.
+**Theorem 2 (design-based limit).** Take a sequence of finite populations of
+size $m \to \infty$, each observed through a simple random sample without
+replacement of size $k_m$ with $k_m/m \to \rho < 1$. Suppose the population
+proportions satisfy $p_{m,+} \to p_+$ and $p_{m,-} \to p_-$ with
+$\sigma^2 = \lim \mathrm{Var}(z_{{m},\cdot}) > 0$, and that $D_m \to D$. Then
 
-**Corollary (efficiency loss, in closed form).** Write the ratio of the limiting
-widths as $c(p,\rho) = \dfrac{z_{1-\alpha/4}}{z_{1-\alpha/2}} \cdot
-\dfrac{s_+ + s_-}{\sigma} \cdot (1-\rho)^{-1/2}$. Then $c \geq
-\dfrac{z_{1-\alpha/4}}{z_{1-\alpha/2}} (1-\rho)^{-1/2} = 1.1436\,(1-\rho)^{-1/2}$ at
-$\alpha = 0.05$, and $c \to \infty$ as $\rho \to 1$: sampling a vanishing fraction of
-the cell costs nothing, sampling most of it costs everything the interval could have
-gained. At the sampling fractions this paper uses, $k/m \le 25/625 = 0.04$, the last
-factor is at most $1.02$ and the gap is dominated by the first two.
+$$ k^{1/2}(\hat{\Delta} - \Delta) \Rightarrow N\{0, D^2 \sigma^2 (1-\rho)\}, $$
 
-**Numerical check.** Table 6 reports a known-truth simulation on synthetic cells with
-$D = 0.25$, $4{,}000$ replications per budget, and budgets from $k = 100$ to
-$k = 1{,}600$. Coverage of (14) is at least 0.9998 at every budget, as Theorem 3 predicts,
-while the normal interval sits at its nominal level. The measured ratio of
-widths approaches the predicted $c$ as $k$ grows, and the
-last row shows the same mechanism at a different variance profile.
+so the normal interval with a finite-population correction has limiting width
+$2 z_{1-\alpha/2} D \sigma (1-\rho)^{1/2} k^{-1/2}$ and limiting coverage
+$1-\alpha$. The sample variance of $z$ is consistent for $\sigma^2$ under the
+same limit, which is what makes the interval usable without knowing $\sigma$.
 
-| budget $k$ | $(p_-, p_+)$ | coverage (14) | coverage, nominal | ratio to Theorem 2 width | predicted $c$ |
+The statement is about a sequence because a single fixed population has a fixed
+$z$-vector; what grows is the population relative to the sample. If repair cases
+become rare and the population variance tends to zero, the limit is degenerate
+and the normal approximation says nothing.
+
+**Theorem 3 (what (14) converges to).** Under the same limit (14) has
+$\sqrt{k}\, w_k \to 2 z_{1-\alpha/4} D (s_+ + s_-)$. Two features set this
+apart from Theorem 2. The four single-sided budgets cost the factor
+$z_{1-\alpha/4}/z_{1-\alpha/2}$, and the construction applies no
+finite-population correction at all, so its limiting width does not depend on
+$\rho$. Its coverage does not tend to one. With $S = s_+ + s_-$,
+
+$$ \lim P(\Delta \in I_k) =
+2\Phi\!\left(\frac{z_{1-\alpha/4} S}{\sigma \sqrt{1-\rho}}\right) - 1, $$
+
+which is strictly below one whenever $\rho < 1$ and $\sigma > 0$, and tends to
+one only as the sampling fraction tends to one. The interval is asymptotically
+conservative, not asymptotically tight, and the excess is a fixed amount rather
+than a vanishing one.
+
+**How the two widths differ.** The ratio $S/\sigma$ measures what a union bound
+costs. The interval combines two marginal bounds and never uses the joint law of
+the arms, which is where the negative covariance sits; so it pays $s_+ + s_-$
+where the signed sum needs only $\sigma$. Because $S^2 - \sigma^2 =
+2(s_+ s_- - p_+ p_-) = 2\{\sqrt{p_+ p_- (1-p_+)(1-p_-)} - p_+p_-\}$, the ratio
+equals one exactly when $p_+ = 0$, $p_- = 0$, or $p_+ + p_- = 1$, and satisfies
+$1 \le S/\sigma < \sqrt{2}$ otherwise, with the upper end approached as both
+arms become rare. Bonferroni needs no independence assumption; the cost is that
+the joint structure is left on the table.
+
+**Corollary (width against the Wald interval).** Let
+$R(p,\rho) = \dfrac{z_{1-\alpha/4}}{z_{1-\alpha/2}} \cdot
+\dfrac{s_+ + s_-}{\sigma} \cdot (1-\rho)^{-1/2}$. Then $R$ is the first-order
+ratio of the width of (14) to the width of the design-based Wald interval at the
+same budget, and $R \ge 1.1436\,(1-\rho)^{-1/2}$ at $\alpha = 0.05$, with
+$R \to \infty$ as $\rho \to 1$. Two limits on what the ratio means. It compares
+(14) with one procedure, the Wald interval, and says nothing about minimax width
+or about any optimality claim. It also does not explain the gap between (14) and
+the linear-program bound of Section 4.2: that bound covers a different object,
+the expected width over a class of populations, and the two are not on a common
+scale. At the sampling fractions the paper uses, $k/m$ ranges from a few percent
+to one half, so the last factor is at most $\sqrt{2}$.
+
+**Numerical check.** Table 3 reports a known-truth simulation on synthetic cells
+with $D = 0.25$, $4{,}000$ replications per budget, and budgets from $k = 100$ to
+$k = 1{,}600$. The four-tail interval covers the true gain in every replication,
+while the predicted limits, evaluated at the simulated parameters, lie between
+$0.99994$ and $0.99998$: $4{,}000$ replications cannot separate those from one.
+The normal interval sits at its nominal level, and the measured width ratio
+against it falls from 2.15 to 2.07 as $k$ grows, approaching the predicted
+constant. The last row repeats the exercise at a different variance profile,
+where $S/\sigma$ is larger and the predicted ratio grows with it.
+
+| budget $k$ | $(p_-, p_+)$ | coverage (14) | coverage, nominal | $S/\sigma$ | width ratio to Wald | predicted $R$ | predicted coverage limit |
+|---|---|---|---|---|---|---|---|
+| 100 | (0.30, 0.10) | 1.0000 | 0.9493 | 1.2638 | 2.15 | 2.04 | 0.999938 |
+| 400 | (0.30, 0.10) | 1.0000 | 0.9503 | 1.2638 | 2.12 | 2.04 | 0.999938 |
+| 1,600 | (0.30, 0.10) | 1.0000 | 0.9473 | 1.2638 | 2.07 | 2.04 | 0.999938 |
+| 1,600 | (0.10, 0.10) | 1.0000 | 0.9527 | 1.3416 | 2.21 | 2.17 | 0.999979 |
+
+Table 3. Known-truth simulation for the four-tail interval. The ratio column
+divides the mean width of (14) by the mean width of the design-based Wald
+interval at the same budget; the predicted $R$ is $c(p,\rho)$ evaluated at the
+simulated parameters, and the last column evaluates the coverage limit above.
+Coverage is reported for $\Delta$, not for $\theta$.
+
+Two readings follow. The interval is asymptotically conservative, so the
+empirical gaps in Section 6 are not artefacts of a small sample. And the cost is
+attributable: four tails cost a factor 1.1436 at every budget, the missing
+covariance costs whatever $S/\sigma$ charges, and the missing finite-population
+correction costs nothing at small $k/m$ and everything as $k/m \to 1$. Recovering
+the covariance would require a joint interval for the two arms instead of two
+single-arm intervals combined by a union bound, which we do not pursue here: the
+use case draws a few dozen labels from cells of several hundred cases, and the
+rule needs the identification result of Section 3, not efficiency.
+
+### 4.5 When the counts are themselves estimated
+
+Theorem 1 conditions on four population counts. Three of them need labels:
+$q_A$, $q_B$ and $q_{AB}$. The fourth, $D$, does not, because the switch set is
+defined by predictions and a confidence rule. Write
+$\theta=(q_A,q_B,q_{AB})$ and hold $D$ fixed. Then $\theta$ is estimated from a
+validation sample, and the identification interval is known only up to that
+estimation. Ignoring it understates the interval, which is the practical version
+of the worry raised after Theorem 1.
+
+Projection carries the estimation error into the interval without a delta
+method. Let $\mathcal C_{1-\alpha}$ be a confidence region for $\theta$, let
+$\Theta$ be the feasibility set of Theorem 1, and set
+
+$$\mathcal J=\Big[\inf_{\theta\in\mathcal C_{1-\alpha}\cap\Theta}
+\Delta_{lo}(\theta),\ \sup_{\theta\in\mathcal C_{1-\alpha}\cap\Theta}
+\Delta_{hi}(\theta)\Big].$$
+
+**Theorem 4.** If $\Pr(\theta\in\mathcal C_{1-\alpha})\ge 1-\alpha$ then
+$\Pr(\Delta\in\mathcal J)\ge 1-\alpha$.
+
+*Proof.* On the event $\theta\in\mathcal C_{1-\alpha}$, Theorem 1 gives
+$\Delta\in[\Delta_{lo}(\theta),\Delta_{hi}(\theta)]$, and that interval is
+contained in $\mathcal J$.
+
+**A remark on the kink.** Both endpoints contain a minimum and a maximum, so they
+are not differentiable where the small-switch and general regimes meet, and a
+delta method has nothing to differentiate there. The projection never
+differentiates either endpoint: it evaluates them on a set and takes an extremum.
+A piecewise-linear function attains its extremum on the boundary of a convex
+region, so only the boundary of $\mathcal C_{1-\alpha}$ has to be searched.
+
+**Corollary (decision error).** Route with $\mathcal J$: deploy if
+$\inf\mathcal J\ge\tau$, reject if $\sup\mathcal J<\tau$, and audit
+otherwise. Then $\Pr(\text{deploy}\mid\Delta<\tau)\le\alpha$.
+
+*Proof.* Deploy implies $\Delta_{lo}(\theta)\ge\inf\mathcal J\ge\tau$ for
+every admissible $\theta$, so $\Delta\ge\tau$ on the event
+$\theta\in\mathcal C_{1-\alpha}$, whose complement has probability at most
+$\alpha$.
+
+**Numerical check.** Table 4 reports the outcome. The simulation draws the four cell counts from a
+multinomial, builds an ellipsoidal region from the multinomial covariance, and
+projects. It uses 2000 replications per configuration, 4000 search
+directions per replication, and $D=0.3$. The true $\theta$ lies inside the
+region in 0.9465 to 0.9545 of replications, which is the calibration
+of the region itself. The projected interval covers the true gain in 1.0000 of
+replications in every configuration, and it is wider than the interval computed
+at the estimated counts by a factor 1.79 at $n=200$, 1.37 at $n=800$, and
+1.18 at $n=3200$.
+
+| validation size $n$ | table | projected width | width at estimated counts | ratio | $\theta$ inside region |
 |---|---|---|---|---|---|
-| 100 | (0.30, 0.10) | 1.0000 | 0.9493 | 1.92 | 2.04 |
-| 400 | (0.30, 0.10) | 1.0000 | 0.9503 | 2.02 | 2.04 |
-| 1,600 | (0.30, 0.10) | 1.0000 | 0.9473 | 2.06 | 2.04 |
-| 1,600 | (0.10, 0.10) | 1.0000 | 0.9527 | 2.22 | 2.17 |
+| 200 | T1 | 0.2598 | 0.1451 | 1.79 | 0.9545 |
+| 800 | T1 | 0.2101 | 0.1533 | 1.37 | 0.9540 |
+| 3200 | T1 | 0.1850 | 0.1569 | 1.18 | 0.9470 |
+| 200 | T2 | 0.4890 | 0.2866 | 1.71 | 0.9510 |
+| 800 | T2 | 0.4105 | 0.2926 | 1.40 | 0.9465 |
 
-Table 6. Known-truth simulation for the design-based interval. The ratio column
-compares the mean width of (14) with the width implied by Theorem 2 at the same
-budget; the last column is $c(p,\rho)$ evaluated at the simulated parameters. The
-coverage columns are for $\Delta$, not for $\theta$.
-Two readings follow. The interval is asymptotically conservative rather than
-asymptotically tight, so the empirical gaps reported in Section 6 are not artefacts of
-a small sample; and the factor costs are attributable, which matters if a user wants
-to trade some of them away. Dropping the finite-population correction is the cheapest
-choice at small $\rho$ and the most expensive at large $\rho$; recovering the
-covariance term would require a joint interval for the two arms rather than two
-single-arm intervals combined by Bonferroni. We do not pursue either here, because the
-paper's use case draws a few dozen labels from cells of several hundred cases, and
-because the identification result of Section 3 is what the rule needs, not efficiency.
+Table 4. Projection of the identification interval over a confidence region for
+the label-dependent counts. T1 has cell probabilities
+($0.6,0.3,0.06,0.04$) in the order both correct, A wrong, B wrong, both wrong;
+T2 has ($0.55,0.25,0.15,0.05$). Widths are means over replications.
+
+The reading is that counting error is not ignorable at the validation sizes this
+paper can afford. At $n=200$ a valid interval is nearly twice as wide as the one
+computed at the estimated counts; the gap closes slowly, and at $n=3200$ it is
+still 1.18. Part of the width is the price of validity rather than of counting:
+the region holds $\theta$ only with probability $1-\alpha$, and the true gain
+need not sit at an endpoint, so coverage of $\mathcal J$ is 1.0000 rather than the
+nominal level. A tighter construction would need a joint region for
+$(\theta,\Delta)$, or a one-sided bound built for the single decision at hand.
+We do not attempt either here.
+
+One limitation of the simulation. The region is built from the covariance at the
+true counts, so the numbers isolate the projection step and do not price the noise
+in an estimated covariance; with $\hat\Sigma$ the coverage of the region would
+drift slightly below nominal. The $D$ count is treated as known, which is
+accurate when the validation sample is the same cohort the switch set is scored
+on, and optimistic when it is not.
+
+**Spending the budget that is left.** The interval of Section 3.2 is sharp in the counts it uses. The interval we use for decisions is exact, but exact does not mean efficient. We can measure how much of its error budget the CP rule leaves unused.
+
+Fix one pair. Call a table of the four counts compatible when it agrees with the margins that are known before any switch-set label is read:
+
+$$\Theta=\{(u,v): u\le n(q_A-q_{AB}), \ v\le n(q_B-q_{AB}), 0\le m-u-v\le n\,q_{AB}\}$$
+
+Here $u$ and $v$ are the two repair counts inside the switch set. For each compatible table we compute, by summation, the probability that the CP interval misses the gain. Over the 33 cells the largest such probability is 0.0231, while the allowed error is 0.05. On this data the rule uses at most half of the budget it has.
+
+The rest can be spent. Let $e$ be the miss probability of a table and $b=0.05-e$ the part that is left. For each table we add to its rejection region the observations that CP still accepts and that are most likely under that table, until the added mass reaches $b$. Then we invert. Given the observed data we keep every table that is not rejected, and we report the smallest interval that contains the gains of all kept tables. The new rejection region contains the old one, so the new interval sits inside the old one, and the error is still at most 0.05. The step uses the same union bound as Section 4.7 and adds no assumption.
+
+Table 12 gives six of the 33 cells; the rest are in the supplement. Every cell gets narrower, but the size of the gain depends on the cell. When the compatible set is small the gain is large: for physics to phikon on CRC-VAL the width falls from 0.0303 to 0.0052. When the set is large the gain is almost none: for physics to resnet18 on NCT-CRC there are 268,822 compatible tables and the width moves from 0.0770 to 0.0769. The reason is plain. If many tables fit the margins, the CP interval is already close to the identification interval, and there is little left to remove.
+
+Coverage does not move. In the worst cell it is 0.9923 before and after, because the interval shrinks only by dropping tables that the budget already paid for.
+
+We do not claim that this construction is best. The lower bound of Section 4.5 is for a different objective, and a per-cell median is not the right thing to compare with it. What the table shows is smaller than that: CP is exact, it does not use all of its budget, and the budget can be spent without losing the guarantee.
+
+**Table 12.** Refining the CP interval with its own error budget. Six of the 33 cells, with $k=25$ labels. Compatible tables are the tables that agree with the margins known before any switch-set label is read. Ratio is the refined width over the CP width. Coverage is exact and does not change.
+
+| Pair | Compatible tables | CP width | Refined width | Ratio | Coverage |
+|---|---|---|---|---|---|
+| CRC-VAL physics→phikon | 195 | 0.0303 | 0.0052 | 0.173 | 0.9990 |
+| CRC-VAL resnet18→phikon | 132 | 0.0196 | 0.0043 | 0.219 | 0.9964 |
+| NCT-CRC ctranspath→phikon | 3,384 | 0.0088 | 0.0087 | 0.988 | 0.9984 |
+| CRC-VAL physics→resnet18 | 49,422 | 0.0349 | 0.0347 | 0.996 | 0.9965 |
+| PathMNIST physics→resnet18 | 178,149 | 0.0688 | 0.0686 | 0.998 | 0.9942 |
+| NCT-CRC physics→resnet18 | 268,822 | 0.0770 | 0.0769 | 0.999 | 0.9965 |
+
+### 4.6 Choosing the pair, reporting every pair, and stopping early
+
+Everything so far fixes one pair before any label is read. Three common practices
+break that. Each has a cheap repair, and the repairs are not free.
+
+**Selecting the pair.** Suppose the analyst certifies the pair with the largest
+point estimate, using the same labels. The selected pair is the one whose point
+estimate is largest, which favours pairs whose noise went up, so its interval no
+longer covers with probability $1-\alpha$. If $J$ pairs are compared and each is
+given a level $\alpha/J$ interval, the probability of any wrong certification is
+at most $\alpha$ by the union bound, and no assumption about dependence between
+pairs is needed.
+
+**Reporting every pair.** The same correction covers a table that certifies all
+$J$ pairs at once: build each interval at level $\alpha/J$ and the chance that any
+of the $J$ statements is wrong is at most $\alpha$.
+
+**Stopping early.** Labels often arrive in batches and the rule stops as soon as a
+decision is reached. A fixed-level interval is not valid under that rule: the
+decision is made at a random batch, and a rule that may look at $K$ batches has
+$K$ chances to be wrong. Splitting the level by $\alpha_k=6\alpha/(\pi^2k^2)$ at
+batch $k$ gives $\sum_k\alpha_k=\alpha$, so the probability of a false deploy at
+any batch is at most $\alpha$. The series is one choice among many; any
+$\sum_k\alpha_k\le\alpha$ works.
+
+**What the repairs cost.** The simulation draws labels for $J=12$ pairs with
+$k=400$ labels each, at $D=0.3$, and repeats 4000 times. Covering the pair chosen
+by the largest point estimate gives 0.9657 with a per-pair interval and
+0.9988 with a Bonferroni interval; the Bonferroni width is 1.58 times the
+per-pair width (0.0650 against 0.0412). For the stopping rule, a fixed level
+produces a false deploy in 0.0283 of repetitions and the spending series in
+0.0030, while the share of repetitions that stop before the last batch
+falls from 0.23 to 0.02.
+
+The honest reading is that multiplicity is not what binds at these budgets. With
+$k=400$ labels and $D=0.3$ the interval is about 0.0412 wide, which is larger
+than the threshold margin the rule is asked to resolve, so a near-threshold pair
+cannot be certified however the level is split; the observed coverage of the
+selected pair (0.9657) stays above nominal even though selection biases the
+point estimate upward. What the corrections do change is the decision: the
+Bonferroni width is 1.58 times larger, and the spending series removes early
+stopping almost entirely (0.23 to 0.02). Multiplicity becomes the
+binding constraint only once the interval is narrow enough to resolve the
+threshold, which is a statement about $k$, not about $J$.
+
+
+### 4.7 One error budget for fixed, selected, simultaneous, and sequential decisions
+
+The four decision settings share one object: a family of intervals indexed by a
+pair $j$ and a label batch $k$. Let $I_{j,k}$ be an interval for the gain of pair
+$j$ after batch $k$, and let $\mathcal H_{j,k}$ denote the information available
+when that interval is computed. Allocate nonnegative error budgets $\alpha_{j,k}$
+with
+$$
+\sum_{j\in\mathcal J}\sum_{k\ge 1}\alpha_{j,k}\le\alpha.
+$$
+Construct $I_{j,k}$ at level $1-\alpha_{j,k}$, using either the fixed-count
+interval or the projected interval from Section 4.5.
+
+**Theorem 5 (master error-budget theorem).** Suppose each interval satisfies
+$\Pr\{\Delta_j\notin I_{j,k}\}\le\alpha_{j,k}$ for the indices that can be
+reported. Then, without any independence assumption,
+$$
+\Pr\{\Delta_j\in I_{j,k}\ \text{for every reported }(j,k)\}\ge 1-\alpha.
+$$
+Consequently, any rule that chooses a pair $\hat j$ from the observed data and a
+batch $\hat k$ from the observed history, and deploys only when
+$\inf I_{\hat j,\hat k}\ge\tau$, has
+$$
+\Pr\{\text{deploy and }\Delta_{\hat j}<\tau\}\le\alpha.
+$$
+
+*Proof.* The failure event is contained in the union of the events
+$\{\Delta_j\notin I_{j,k}\}$ over reported indices. The union bound gives
+$\Pr(\text{failure})\le\sum_{j,k}\alpha_{j,k}\le\alpha$. On the complement,
+all reported intervals contain their gains. Data-dependent selection and stopping
+therefore select a valid interval. A false deploy is a failure event.
+
+The four cases are special allocations of the same budget. A fixed pair uses one
+index and one $\alpha_{j,k}$. Selecting after seeing all $J$ point estimates uses
+one batch and $\alpha_{j,1}=\alpha/J$. Reporting all $J$ pairs uses the same
+allocation simultaneously. For batches arriving over time, choose weights
+$w_k\ge0$ with $\sum_k w_k\le1$ and set
+$\alpha_{j,k}=\alpha w_k/J$; for one pair this reduces to the spending rule
+$\alpha_k=\alpha w_k$. The choice $w_k=6/(\pi^2k^2)$ gives the spending sequence
+used above. If the number of pairs is itself data-dependent, use a deterministic
+upper bound or allocate a summable budget to the pair index before observing the
+labels.
+
+This theorem separates validity from efficiency. The union bound controls the
+probability of any incorrect reported statement, while the interval construction
+controls width. It does not make the intervals narrow, and it does not turn a
+post-selection point estimate into an unbiased estimate.
+
+We evaluate the general object rather than two of its instances. Five allocations spend the whole budget on the same $J=12$ pairs at $k=400$ labels, and they differ only in how the budget is split (Table 5). Two of them choose their weights after seeing the point estimates, which the theorem allows: the union bound holds conditionally on any realised weight vector whose entries sum to at most $\alpha$, so the weights need not be fixed in advance. The family-wise false-deploy rate is 0.0003 for the uniform split, 0.0000 for the concentrated one, 0.0005 for the proportional one, 0.0005 for the random one and 0.0000 for the degenerate one, against a budget of $0.05$: the guarantee does not depend on the split. What the split buys is different. Concentrating 60% of the budget on the pair that looks best raises the chance of at least one deploy from 0.997 to 1.000 at a cost in width on the other eleven pairs, and the proportional split buys the most deploys (1.509/12 on average) while leaving some pairs with a vacuous interval. The degenerate end is the useful warning: giving all of $\alpha$ to one fixed pair leaves a tight interval on that pair and deploys it 0.000 times per replication, because the budget was spent where nothing was decidable. A deployer should state the index set, the stopping rule and the weights; the weights must sum to at most $\alpha$, and they may depend on the labels already read.
+
+**Table 5.** Five ways to spend the same error budget. Rows differ only in the vector $\alpha_{j}$ handed to the interval construction; every row spends exactly $\alpha=0.05$ of the $J=12$ pairs at $k=400$ labels, $D=0.30$, $\tau=0.02$. *FWER* is the share of replications in which some pair is deployed while its true gain is below $\tau$. *All cover* is the share in which all twelve intervals contain their gains. *Mean width* averages over the twelve intervals, so a pair that receives no budget counts at its vacuous width.
+
+| Allocation | Weights | FWER | All cover | $P$(any deploy) | Mean deploys | Mean width |
+| --- | --- | --- | --- | --- | --- | --- |
+| Uniform | every pair $\alpha/J=0.0042$ | 0.0003 | 0.9878 | 0.997 | 1.343 | 0.0690 |
+| Concentrated | 60% to the largest point estimate, rest even | 0.0000 | 0.9815 | 1.000 | 1.228 | 0.0738 |
+| Proportional | weights $\propto$ the point estimate | 0.0005 | 0.9788 | 1.000 | 1.509 | 0.1711 |
+| Random | Dirichlet$(1)$, fixed before the labels | 0.0005 | 0.9865 | 0.989 | 1.286 | 0.0729 |
+| Single pair | all of $\alpha$ on one pair | 0.0000 | 0.9653 | 0.000 | 0.000 | 0.5537 |
+
+
 
 ## 5. Certification-First Routing
 
@@ -344,15 +603,15 @@ The certification-first rule has three actions:
 - **Reject** if $\Delta_{hi} < \tau$. Every compatible law gives a gain below the threshold.
 - **Audit** if $\Delta_{lo} < \tau \le \Delta_{hi}$. The compatible laws fall on both sides of the threshold.
 
-We call a decision certified when every full table consistent with the counts gives the same side of the threshold. This is a statement about the counts, not a confidence statement, and it is not a guarantee of clinical benefit. Each threshold is a separate statement about one cell: the five rows of Table 4 are five such statements, and no statement in this paper is simultaneous over the 36 cells. A deployer who acts on all 36 at once needs a multiple-comparison correction that we do not supply. In other words, the counts leave no room for the opposite decision.
+We call a decision certified when every full table consistent with the counts gives the same side of the threshold. This is a statement about the counts, not a confidence statement, and it is not a guarantee of clinical benefit. Each threshold is a separate statement about one cell: the five rows of Table 6 are five such statements, and no statement in this paper is simultaneous over the 36 cells. A deployer who acts on all 36 at once needs a multiple-comparison correction that we do not supply. In other words, the counts leave no room for the opposite decision.
 
 An audit collects labels on selected cases. It names the missing observation and a candidate labeling design. The label cost we report is empirical; we do not give a general formula for a budget that guarantees resolution. The deployer can spend labels on the switch set, or lower the threshold, or abandon the pair. The choice stays explicit.
 
 ### 5.2 Zero-new-label decisions
 
-We first apply the rule with the validation table and no new labels. The input is the pairwise table and the switch-set size. Table 4 reports the decisions at five thresholds.
+We first apply the rule with the validation table and no new labels. The input is the pairwise table and the switch-set size. Table 6 reports the decisions at five thresholds.
 
-**Table 4.** Zero-new-label decisions on the 36 directed model-pair cells. The intervals are the identification intervals from Theorem 1. The mean $\Delta$ is the realized gain of the deployed cells.
+**Table 6.** Zero-new-label decisions on the 36 directed model-pair cells. The intervals are the identification intervals from Theorem 1. The mean $\Delta$ is the realized gain of the deployed cells.
 
 | $\tau$ | Deploy | Reject | Audit | Mean $\Delta$ of deployed |
 |---|---|---|---|---|
@@ -388,7 +647,7 @@ At $\tau = 0$ the audit rate is 0.210 at 25 labels, falling to 0.146, 0.081, and
 
 Two different selections are often confused. A deployer may pick the model pair out of many candidates, and a sampler may pick the cases to label. Theorem 1 is a statement about a fixed pair and a fixed, label-free switch set, so neither selection is inside its scope. We study them in two separate experiments. Panel A selects the pair and uses the paper's discrete-aware rule. Panel B selects the cases and holds the interval rule at the naive normal form, so that the four sampling designs can be compared like for like. The arms of the two panels condition on different cells and use different interval rules, so their coverages are not comparable with each other, and neither is comparable with the fixed-pair numbers of Section 4.2.
 
-**Table 5, panel A.** Selecting the pair under the discrete-aware rule. The candidate pool is 33 ordered pairs (9 in CRC-VAL-HE-7K, 12 in NCT-CRC-9k, 12 in PathMNIST). Each of the three settings contributes 400 draws, so each arm is evaluated on 1200 decisions. Coverage is the realized coverage of the nominal 95% interval for the pair that the arm selects in that draw; label cost is the expected number of labels spent per decision, counting the labels used for selection. The pre-registered arm fixes the pair from the zero-label validation table and spends labels only on the audit. The last row does not select a pair: it samples cases within the pre-registered pair, and it is included so that the case-selection design of Section 5.4 can also be read under the exact rule.
+**Table 7, panel A.** Selecting the pair under the discrete-aware rule. The candidate pool is 33 ordered pairs (9 in CRC-VAL-HE-7K, 12 in NCT-CRC-9k, 12 in PathMNIST). Each of the three settings contributes 400 draws, so each arm is evaluated on 1200 decisions. Coverage is the realized coverage of the nominal 95% interval for the pair that the arm selects in that draw; label cost is the expected number of labels spent per decision, counting the labels used for selection. The pre-registered arm fixes the pair from the zero-label validation table and spends labels only on the audit. The last row does not select a pair: it samples cases within the pre-registered pair, and it is included so that the case-selection design of Section 5.4 can also be read under the exact rule.
 
 | Arm | Coverage at 25 | Coverage at 100 | Labels per decision at 25 | Labels per decision at 100 | Median width at 25 |
 |---|---|---|---|---|---|
@@ -397,7 +656,7 @@ Two different selections are often confused. A deployer may pick the model pair 
 | Independent labels for certification | 0.999 | 0.999 | 300.0 | 1153.7 | 0.0544 |
 | Largest confidence gap (case-level, fixed pair) | 1.000 | 1.000 | 25.0 | 100.0 | 0.0449 |
 
-**Table 5, panel B.** Selecting the cases under the naive normal rule. The experiment uses the same 33 cells, a fixed pair per cell, and 200 draws per cell. Coverage is the realized coverage of a nominal 95% normal interval. Widths are means over draws. Panel B holds the interval shape fixed on purpose: it asks what the sampling design alone does.
+**Table 7, panel B.** Selecting the cases under the naive normal rule. The experiment uses the same 33 cells, a fixed pair per cell, and 200 draws per cell. Coverage is the realized coverage of a nominal 95% normal interval. Widths are means over draws. Panel B holds the interval shape fixed on purpose: it asks what the sampling design alone does.
 
 | Arm | Coverage at 25 | Width at 25 | Coverage at 100 | Width at 100 |
 |---|---|---|---|---|
@@ -424,9 +683,9 @@ The comparison between the two panels is the point of the experiment. Under a ru
 
 ### 5.5 Three decisions
 
-Table 6 shows three cells from CRC-VAL-7k at $\tau = 0.02$. They are the three actions.
+Table 8 shows three cells from CRC-VAL-7k at $\tau = 0.02$. They are the three actions.
 
-**Table 6.** Three real cells from CRC-VAL-7k at $\tau = 0.02$. The interval is the identification interval. The action follows the rule in Section 5.1. Here ctrans is short for ctranspath.
+**Table 8.** Three real cells from CRC-VAL-7k at $\tau = 0.02$. The interval is the identification interval. The action follows the rule in Section 5.1. Here ctrans is short for ctranspath.
 
 | Pair | $D$ | $\Delta_{lo}$ | $\Delta_{hi}$ | $\Delta$ | Action |
 |---|---|---|---|---|---|
@@ -452,7 +711,7 @@ Three variants of the interval are worth separating. They answer different quest
 
 **Simultaneous over cells.** The 36 cells are 36 statements. If a deployer acts on all of them at once, the error budget has to be split across cells: $0.05/36$ per cell, still with four tails, gives a per-tail budget of 0.000347222. At $\tau = 0$ the action shares then move from 0.520, 0.368 and 0.113 for deploy, reject and audit, when each cell carries its own $\alpha$, to 0.503, 0.337 and 0.160. The correction costs about five points of audits. No statement in this paper is simultaneous in that sense.
 
-**Design-weighted selection.** The largest-gap arm of Table 5 cannot be repaired by splitting the budget, because the bias is in the point estimate. It can be repaired by design, and the repair can be measured on the same cells. Drawing cases without replacement with probabilities proportional to the confidence gap and keeping the inclusion probabilities removes the bias: the Hájek [29] form moves it from +0.0122, +0.0109 and +0.0096 to -0.0009, -0.0003 and -0.0012 at 25, 50 and 100 labels. Coverage does not follow, because a systematic probability-proportional-to-size draw with one random start has no computable joint inclusion probabilities, and the Poisson linearisation that stands in for them is anti-conservative: coverage is 0.253, 0.254 and 0.209. Resampling that same sample does not repair it either (0.274, 0.286 and 0.281).
+**Design-weighted selection.** The largest-gap arm of Table 7 cannot be repaired by splitting the budget, because the bias is in the point estimate. It can be repaired by design, and the repair can be measured on the same cells. Drawing cases without replacement with probabilities proportional to the confidence gap and keeping the inclusion probabilities removes the bias: the Hájek [29] form moves it from +0.0122, +0.0109 and +0.0096 to -0.0009, -0.0003 and -0.0012 at 25, 50 and 100 labels. Coverage does not follow, because a systematic probability-proportional-to-size draw with one random start has no computable joint inclusion probabilities, and the Poisson linearisation that stands in for them is anti-conservative: coverage is 0.253, 0.254 and 0.209. Resampling that same sample does not repair it either (0.274, 0.286 and 0.281).
 
 What does recover coverage is a design that admits a variance estimator, together with an interval that cannot collapse on a ternary outcome. Drawing one case from each of $k$ gap-ordered strata admits the Hartley–Rao paired estimator [28]; with it coverage reaches 0.715, 0.809 and 0.885. The residual failure is structural rather than arithmetic: because $z \in \{-1, 0, +1\}$, the two paired draws often return the same value, the variance estimate is exactly zero in 21.5, 11.1 and 17.2 percent of draws, and a zero-width interval cannot cover. Replacing the estimate by the distribution-free bound $\mathrm{Var}(z) \le 1$ — the right bound for a ternary $z$, not the quarter that belongs to a $0/1$ indicator — gives 0.990, 0.984 and 0.991, at widths 4.0, 4.1 and 4.4 times those of the deterministic arm. That arm is narrow because it is not a sample: it covers 0.273, 0.303 and 0.303. The selection bias is therefore removable by design, a valid interval for that design is available at a factor of about four in width, and the cheap alternative is not a cheaper version of the same guarantee but a different, uncovered statement.
 
@@ -486,7 +745,7 @@ The 7 refuted cells at L2 are the cells where the assumption $\Delta \ge 0$ is f
 
 ### 6.3 Three actions
 
-Table 6 and Figure 4a show the three actions on three cells from CRC-VAL-7k. The deploy cell is physics-to-phikon. The rule switches 0.0870 of cases, and the interval is $[0.0818, 0.0870]$. The realized gain is 0.0857. The lower endpoint is 0.0818 in error-rate units. At $\tau = 0.02$, the whole interval is above the threshold.
+Table 8 and Figure 4a show the three actions on three cells from CRC-VAL-7k. The deploy cell is physics-to-phikon. The rule switches 0.0870 of cases, and the interval is $[0.0818, 0.0870]$. The realized gain is 0.0857. The lower endpoint is 0.0818 in error-rate units. At $\tau = 0.02$, the whole interval is above the threshold.
 
 The audit cell is physics-to-resnet18. The interval is $[-0.0366, 0.0536]$, and the realized gain is 0.0387. The interval crosses the threshold, so the pairwise table does not decide the case: the rule may help or hurt. The decision stays open until labels are collected.
 
@@ -502,9 +761,9 @@ The interval uses the counts $q_A$, $q_B$, $q_{AB}$, and $D$. It does not use a 
 
 ### 6.5 The confidence scale
 
-The switch set uses the comparison $conf_B > conf_A$. Raw confidence scores from different models are not on a common scale. A model that is systematically overconfident can enter the switch set more often. The interval is conditional on the switch set, so the definition of $C$ matters. We check two alternatives to the raw rule. The percentile rule compares each model's confidence with its own within-cohort rank: a case enters $C$ when the predictions differ and B's percentile is above A's. The disagreement rule drops confidence entirely: every disagreement enters $C$. Table 7 reports the results.
+The switch set uses the comparison $conf_B > conf_A$. Raw confidence scores from different models are not on a common scale. A model that is systematically overconfident can enter the switch set more often. The interval is conditional on the switch set, so the definition of $C$ matters. We check two alternatives to the raw rule. The percentile rule compares each model's confidence with its own within-cohort rank: a case enters $C$ when the predictions differ and B's percentile is above A's. The disagreement rule drops confidence entirely: every disagreement enters $C$. Table 9 reports the results.
 
-**Table 7.** Sensitivity to the definition of the switch set. Each row recomputes the 36 cells from the sealed predictions with a different $C$. The action counts are at $\tau=0$ and $\tau=0.02$. The last two columns count the cell-action pairs that differ from the raw rule separately at each threshold, and then pooled over the two thresholds.
+**Table 9.** Sensitivity to the definition of the switch set. Each row recomputes the 36 cells from the sealed predictions with a different $C$. The action counts are at $\tau=0$ and $\tau=0.02$. The last two columns count the cell-action pairs that differ from the raw rule separately at each threshold, and then pooled over the two thresholds.
 
 | Switch set $C$ | Actions at $\tau=0$ (deploy / reject / audit) | Actions at $\tau=0.02$ (deploy / reject / audit) | Median width | Median $\Delta$ | Changed at $\tau=0$ | Changed at $\tau=0.02$ | Pooled |
 |---|---|---|---|---|---|---|---|
@@ -519,6 +778,73 @@ At the operating threshold $\tau = 0.02$, the raw and percentile rules agree on 
 The case study shows the procedure in action. It certifies 13 gains, rejects 7 losses, and sends 16 cells to audit at $\tau = 0$. It certifies 12 gains at $\tau = 0.02$. It shows that the shared-error mass is large in these models. It shows that a small label budget costs width rather than coverage: at 25 labels the mean interval width is 32.5 in units of 0.001, the coverage is 0.997, and the audit rate at $\tau = 0.02$ is 0.127. It shows that a normal interval at the same nominal level covers 0.939 on the draws where it produces an interval and 0.779 overall at 25 labels: the point draws account for the difference between the two, and the shortfall below 0.95 on the non-degenerate draws is the normal approximation itself. It shows that sampling the largest confidence gaps is worse than sampling at random. It does not show that pair selection is the main risk: in these data the pre-registered pair is also the best pair, and pair selection costs little coverage.
 
 The case study does not show clinical benefit. The outcomes are model errors on public benchmarks. A clinical deployment would need external validation, a prospective study, and a risk-benefit analysis. The contribution here is a method for deciding whether a fusion gain is identified before deployment. The case study shows how the method behaves on real error patterns.
+
+### 6.7 The certificate against confidence routing and learned deferral
+
+A reviewer will ask what the certificate buys over simply routing by confidence or learning a deferral rule. We give every rule the same labels and score it on held-out cases. Each cell's switch set is split at random into $k$ labelled cases and the rest; the cell-level rules use the $k$ labels to decide the whole cell, the case-level rules use them to fit a rule that routes individual cases, and everything is scored by the error rate of the resulting system on the held-out cases. 200 draws per cell at each budget over 30 cells. Two ceilings bound the comparison: routing each case to the better model reaches 0.452 at 25 labels, and deploying exactly the cells with a positive gain reaches 0.276, because a cell-level rule cannot choose cases.
+
+Table 10 gives the mean realised gain. The case-level rules obtain more gain than any cell-level rule, and the reason is the ceiling, not the method: at 25 labels the learned deferral rule reaches 0.274 against a case-level ceiling of 0.452, while the certificate reaches 0.186 against a cell-level ceiling of 0.276. At the same action space, the point-estimate rule alone, which deploys when the plug-in estimate of the gain exceeds the threshold, is not worse than the certificate: 0.208, 0.257 and 0.382 against 0.186, 0.245 and 0.380. What separates them is the error they make while deploying. Over the same draws the plug-in rule deploys a cell whose true gain is negative in 0.0039, 0.0008 and 0.0004 of draws, and the certified rule in 0.0000, 0.0000 and 0.0000.
+
+So the certificate is not a gain-maximising procedure. It is a procedure whose deploys are certified, and the price of that is measurable: at 25, 50 and 100 labels it deploys 0.221, 0.288 and 0.436 of cells, sends 0.140, 0.092 and 0.051 to audit, rejects 0.639, 0.620 and 0.512, and its realised gain stays below the cell-level ceiling at every budget, by the margin shown in Table 10. A deployer who wants gain should route by confidence; a deployer who must state, before the labels arrive, what the rule will do when it is wrong should certify. The two are answering different questions, and the comparison says so.
+
+Table 10. Mean realised gain at matched label budgets, with held-out scoring. Certified and plug-in act on the whole cell; gap and L2D route individual cases. Ceilings are computed on the same held-out cases. False deploy counts the draws in which the rule deployed a cell whose true gain is negative.
+
+| Rule | 25 labels | 50 labels | 100 labels |
+| --- | --- | --- | --- |
+| Case-level ceiling (oracle) | 0.452 | 0.480 | 0.543 |
+| Learned deferral (L2D) | 0.274 | 0.320 | 0.423 |
+| Confidence gap threshold | 0.251 | 0.306 | 0.411 |
+| Cell-level ceiling (oracle) | 0.276 | 0.316 | 0.416 |
+| Point estimate (plug-in) | 0.208 | 0.257 | 0.382 |
+| Certified (this paper) | 0.186 | 0.245 | 0.380 |
+| False deploys, plug-in | 0.0039 | 0.0008 | 0.0004 |
+| False deploys, certified | 0.0000 | 0.0000 | 0.0000 |
+
+A larger hypothesis class does not help at these budgets. Table 11 repeats the comparison with gradient-boosted trees and a small feed-forward network in place of the two logistic regressions, and with a direct ridge regression on the signed outcome. At 25 labels the boosted trees reach 0.237 and the network 0.239, against 0.435 for the logistic rule: fitted on a hundred labelled cases, the flexible learners mostly memorise them. The gap closes as labels arrive, 0.424 and 0.438 against 0.501 at 100 labels, and neither overtakes the simpler rule. The direct ridge regression tracks the logistic rule closely, 0.434, 0.459 and 0.500. The certified rule sits at 0.364, 0.396 and 0.462 over the same draws.
+
+Ranking cases by a fitted score does not separate the rules either. Sweeping the routed fraction from zero to nine tenths and averaging the resulting system error over cells gives an area under the risk-coverage curve of 0.523 for the network, 0.524 for the ridge rule and 0.526 for the confidence gap: within a thousandth of each other, so on this data the choice of score hardly matters once cases are ranked. What the certificate adds is not a better ranking but a statement about what happens when the ranking is wrong.
+
+The cell counts differ from Table 10 by budget, 32, 33 and 29, because a cell cannot supply more labels than its switch set holds; at 100 labels four cells drop out.
+
+Table 11. The same comparison with flexible learners, held-out scoring, 15 draws per cell.
+
+| Rule | 25 labels | 50 labels | 100 labels |
+| --- | --- | --- | --- |
+| Two logistic regressions | 0.435 | 0.459 | 0.501 |
+| Gradient-boosted trees | 0.237 | 0.358 | 0.424 |
+| Feed-forward network | 0.239 | 0.364 | 0.438 |
+| Ridge regression on the signed outcome | 0.434 | 0.459 | 0.500 |
+| Confidence gap threshold | 0.411 | 0.440 | 0.481 |
+| Certified (this paper) | 0.364 | 0.396 | 0.462 |
+| Cells used | 32 | 33 | 29 |
+| Certified deploy share | 0.396 | 0.434 | 0.515 |
+
+At larger budgets the certificate closes the gap. With 200 labels the certified rule reaches 0.594 against the cell ceiling of 0.598, and at 400 labels 0.737 against 0.742, so it recovers all but a few thousandths of what the ceiling allows. The confidence gap reaches 0.605 and 0.758, and the learned rule 0.609 and 0.757: both sit above the cell ceiling, because they move individual cases rather than whole cells. These budgets are measured on 22 cells rather than 36, since a cell cannot supply 400 labels when its switch set is smaller.
+
+![Figure 5](figures/fig5_risk_coverage.png)
+
+**Figure 5.** Ranking cases and spending labels. (a) System error against the fraction of held-out cases routed to the second model, for three scores fitted on 25 labels per cell. The curves are almost indistinguishable, with areas under the risk-coverage curve of 0.523, 0.524 and 0.526: on this data the choice of score hardly matters once cases are ranked. (b) Realized gain against labels spent per cell, for the certified rule, the confidence gap, the learned rule and the cell-level ceiling. The certified rule starts below the ceiling and closes on it as labels arrive; the point estimates of the other two rules sit above the ceiling because they move individual cases rather than whole cells. The points at 200 and 400 labels are drawn with open markers and are not joined to the earlier ones: they use the 22 cells whose switch sets hold at least that many cases, against the 30 cells that can supply all three of the earlier budgets (32 cells have at least 25 switch-set cases).
+
+### 6.8 Four cohorts from other modalities
+
+The pathology data are one family of pairs. To see whether the estimator travels, we applied the same definitions to four further public cohorts from MedMNIST, each with a different modality and label count: BloodMNIST (blood smears, $K = 8$), DermaMNIST (dermoscopy, $K = 7$), OCTMNIST (retinal OCT, $K = 4$) and OrganAMNIST (abdominal CT, $K = 11$). On each cohort we fitted four models on the official training split and scored them on the official test split, so no case is predicted by a model that saw it: a logistic regression and a random forest on 85 hand-crafted descriptors, and a logistic regression and a one-hidden-layer network on 466 texture descriptors. The four models give twelve ordered pairs per cohort; a pair enters the cell set when its switch set holds at least 40 test cases.
+
+| Cohort | Test cases | Classes | Cells | Accuracy range | 
+| --- | --- | --- | --- | --- |
+| BloodMNIST | 3421 | 8 | 10 | 0.763 to 0.909 |
+| DermaMNIST | 2005 | 7 | 12 | 0.678 to 0.703 |
+| OCTMNIST | 1000 | 4 | 12 | 0.417 to 0.636 |
+| OrganAMNIST | 17778 | 11 | 11 | 0.551 to 0.880 |
+
+Pooled over the four cohorts this gives 45 cells, and together with the 36 pathology cells 81 in total. The action mix is not the same. At $\tau = 0$ the rule deploys on 4 of the 45 new cells, rejects on 0 and sends 41 to audit, against 13 deploy, 7 reject and 16 audit on the pathology cells. The new intervals are much wider — median width 0.199 against 0.0187 — because the models differ far less in accuracy than the pathology encoders do, so the switch set is the only thing that moves and the counts carry little information about direction. This is the pattern Section 5.2 predicts: a pair whose error rates are close is not certifiable at these budgets, and the rule says so instead of guessing.
+
+Two limits of this extension. The models here are classical classifiers on frozen descriptors, not foundation encoders, so the comparison is about the estimator rather than about model quality. And the cohorts are single-task, so every cell has the same label set and no patient-level split is available. We also tried to add a fifth pathology encoder, Phikon-v2, on the same three cohorts; a plain random forest on its frozen features reached accuracy 0.996, 0.985 and 0.987, close to perfect separation, which we read as overlap between its pretraining corpus and these cohorts. We therefore did not use it: a model that has effectively seen the evaluation images is not a fair partner in a routing pair.
+
+What these four cohorts change is not the certificate but the question it is asked. Coverage is a property of the construction, so cells drawn from other modalities test whether the construction says anything useful outside the cohort it was built on. In the pathology cells the counts separate the two models often enough that thirteen clear a zero threshold. Here they mostly do not, and the rule sends 41 of 45 cells to audit. That is the behaviour the framework was built for: when the counts cannot carry a direction, the honest output is a request for labels rather than a decision. The cells also show the price of that honesty from the inside, with switch sets ranging from 47 to 7,843 cases and a median interval width of 0.199 against 0.0187 on the pathology cells; a pair of models that make almost the same mistakes produces wide intervals, and no amount of arithmetic on four counts makes them narrower.
+
+![Figure 6](figures/fig6_cross_modality.png)
+
+**Figure 6.** Where the rule can act, and where it cannot. (a) Identification intervals for the 45 cells built from BloodMNIST, DermaMNIST, OCTMNIST and OrganAMNIST, sorted by realized gain and coloured by the action taken at $\tau = 0$; the dark dots mark the realized gain. Most intervals cross zero, and the median width is 0.199. (b) Action mix at $\tau = 0$: the pathology cells split 13 deploy, 16 audit and 7 reject, whereas the four further cohorts send 41 of their 45 cells to audit, a share of 0.909; the 4 deployments are all in OrganAMNIST.
 
 ## 7. Discussion
 
@@ -538,7 +864,7 @@ Certification is not a claim that fusion is bad. It is a claim that a fusion gai
 
 ### 7.3 Limits and boundaries
 
-The analysis has several limits. The rule is fixed. We do not learn the rule from the data. The estimator is binary: it records whether each model is right or wrong, so a nine-class problem is compressed into a two-by-two table. The shared-error mass $q_{AB}$ is the mass where both models are wrong; it does not describe which wrong class either model chooses, and a structured label or a confusion pattern between specific classes is not modelled. The switch set is observed, but its definition is a choice; a different rule defines a different switch set. The confidence scores are not calibrated across models. Table 7 shows that the $\tau = 0.02$ policy is stable under percentile normalization, but a different switch set can change actions. A calibration study would make the raw comparison more defensible. The image collections are public benchmarks, and the 36 cells are not independent: the same two image collections and the same four feature sets are reused, and CRC-VAL-HE-7K appears twice, once at native resolution and once as PathMNIST renderings. The counts describe the pairs, not a population of hospitals.
+The analysis has several limits. The rule is fixed. We do not learn the rule from the data. The estimator is binary: it records whether each model is right or wrong, so a nine-class problem is compressed into a two-by-two table. The shared-error mass $q_{AB}$ is the mass where both models are wrong; it does not describe which wrong class either model chooses, and a structured label or a confusion pattern between specific classes is not modelled. The switch set is observed, but its definition is a choice; a different rule defines a different switch set. The confidence scores are not calibrated across models. Table 9 shows that the $\tau = 0.02$ policy is stable under percentile normalization, but a different switch set can change actions. A calibration study would make the raw comparison more defensible. The image collections are public benchmarks, and the 36 cells are not independent: the same two image collections and the same four feature sets are reused, and CRC-VAL-HE-7K appears twice, once at native resolution and once as PathMNIST renderings. The counts describe the pairs, not a population of hospitals.
 
 The L3 intervals are discrete-aware, not normal, and their width follows a boundary rather than a preference. The normal form at the same nominal level covers 0.939, 0.947, 0.939, and 0.930 on the draws where it produces an interval, and 0.779, 0.857, 0.909, and 0.946 overall: it is too narrow even on those draws, and at small k it collapses to a point whenever the sample happens to be constant. The Clopper-Pearson form never collapses and holds coverage at every budget. In return it is wider than the best admissible procedure could be. The linear-program certificate of Section 4.2 gives a mean lower bound of 0.0181, 0.0127, and 0.0084 at 25, 50, and 100 labels, and the rule is 1.6, 1.5, and 1.5 times wider than that bound. The bound rises as the population grid is refined, so the factor is an upper end rather than a limit; the reading we defend is that the rule is within a factor of two of any procedure that holds coverage on the same populations. A conformal or exact bound on the identification interval itself, rather than on the switch-set mean, would be a natural extension. The pair-selection experiment draws 400 times per setting from a pool of 33 candidate pairs; the case-selection experiment draws 200 times per cell over 33 cells. The coverage numbers have wide uncertainty. We report the pattern, not a precise estimate.
 
@@ -598,7 +924,7 @@ $$ \Delta_lo = D \times [cp_lo(a_+, k_eff, \alpha/4) - cp_hi(a_-, k_eff, \alpha/
 
 and the upper endpoint is the same expression with the two arms exchanged. The difference of two such bounds involves four one-sided statements — two arms, two endpoints — so each is computed at level $\alpha/4$: the four error budgets add to $\alpha$ in the Bonferroni sense [30], the interval covers $\Delta$ with probability at least $1 - \alpha$, and each single direction of the decision rule is covered with at least $1 - \alpha/2$. We use $\alpha = 0.05$, hence a tail budget of 0.0125. At the boundary counts the printed formula is undefined, and we use the conventions $cp_{lo}(0, k, \cdot) = 0$ and $cp_{hi}(k, k, \cdot) = 1$. Both are the standard limiting values, and both are what the code returns. Because the endpoints depend on counts rather than on the sample variance, the interval does not collapse on a constant sample the way a variance-based rule does. When the budget reaches the size of the change set every case is labelled, the population mean of $z$ is known, and the certificate is the exact point $\Delta$. Elsewhere no finite-population correction is applied: the with-replacement bound is already conservative, and dropping the correction keeps it so.
 
-The normal form we report against in Section 4.2 and Section 5.4 is the one the discrete rule replaces: its standard error is $sd(z) / sqrt(k_eff) \times sqrt(1 - k_eff / m)$, and it is used with $z = 1.96$ at the 95% level. On these cells it collapses to a point whenever the drawn $z$ values are identical and the sample is incomplete; that is the failure the discrete rule removes. We repeat the draw {draws_l3} times per cell in the ladder experiment and {B_draws} times per cell in the comparison of sampling designs in Section 5.4. Coverage is the fraction of draws in which the interval contains the realized gain $D \times mean(z)$ over all cases in $C$, for the fixed finite cohort. It is a finite-population design coverage, not a guarantee for new patients. We also report the false-deploy rate (deploy when the true gain is below $\tau$) and the false-reject rate (reject when the true gain is at or above $\tau$).
+The normal form we report against in Section 4.2 and Section 5.4 is the one the discrete rule replaces: its standard error is $sd(z) / sqrt(k_eff) \times sqrt(1 - k_eff / m)$, and it is used with $z = 1.96$ at the 95% level. On these cells it collapses to a point whenever the drawn $z$ values are identical and the sample is incomplete; that is the failure the discrete rule removes. We repeat the draw 400 times per cell in the ladder experiment and 200 times per cell in the comparison of sampling designs in Section 5.4. Coverage is the fraction of draws in which the interval contains the realized gain $D \times mean(z)$ over all cases in $C$, for the fixed finite cohort. It is a finite-population design coverage, not a guarantee for new patients. We also report the false-deploy rate (deploy when the true gain is below $\tau$) and the false-reject rate (reject when the true gain is at or above $\tau$).
 
 The bootstrap arm resamples the $k$ labels with replacement, takes the 2.5 and 97.5 percentiles of the resampled means [07], multiplies the half-width by the finite-population correction, and centres the result on the sample mean. It is therefore a percentile half-width with a finite-population correction, not a percentile interval. The top-gap arm orders the switch set by the confidence gap $|conf_B - conf_A|$ and draws the $k$ cases with the largest gap. The stratified arm allocates labels proportionally across two halves of the same ordering. The uniform arm draws at random.
 
@@ -620,7 +946,7 @@ The study is a secondary analysis of public, de-identified benchmark data releas
 
 ## Appendix A. Proof of Theorem 1
 
-Let the eight cells be as in Table 2. The observed values are $D$, $q_A$, $q_B$, and $q_{AB}$. A compatible law is a nonnegative table with
+Let the eight cells be as in Table 1. The observed values are $D$, $q_A$, $q_B$, and $q_{AB}$. A compatible law is a nonnegative table with
 
 $$ D = s_01 + s_10 + s_11, q_A = s_10 + s_11 + t_10 + t_11, q_B = s_01 + s_11 + t_01 + t_11, q_{AB} = s_11 + t_11. (16) $$
 

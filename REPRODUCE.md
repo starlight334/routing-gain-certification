@@ -54,6 +54,23 @@ The console must be UTF-8 (the scripts call `sys.stdout.reconfigure`).
 | `py -3 code/conclusions_vs_data.py` | `results_conclusions_vs_data.json` | 39 checks that the sentences match the numbers |
 | `py -3 code/coverage_check.py` | `results_number_coverage.json` | every numeric token in the text is traced to a result file |
 
+## Step 4b - the sections added in this revision
+
+| command | output | what it is |
+|---|---|---|
+| `py -3 code/fidelity_refine2.py` | `results_fidelity2.json` | Section 4.5: spending the unspent budget, 33 cells |
+| `py -3 code/proj_region.py` | `results_projection.json` | Section 4.6: counts estimated from a validation set |
+| `py -3 code/decisions.py` | `results_decisions.json` | Section 4.7: selecting the pair, reporting every pair, stopping early |
+| `py -3 code/budget_certify.py` | `results_budget.json` | Section 4.7: five budget splits, family-wise error |
+| `py -3 code/baselines.py` | `results_baselines.json` | Section 6.7: certificate vs confidence routing and deferral |
+| `py -3 code/l2d_variants.py` | `results_l2d_variants.json` | Section 6.7: richer deferral models and risk-coverage |
+| `py -3 code/scale_cohorts.py` | `results_scale_cohorts.json` | Section 6.8: 45 cells from four other modalities |
+| `py -3 code/theory_vs_code_v3.py` | `results_theory_vs_code_v3.json` | 14 checks over Sections 4.5-4.7 |
+
+The last three of these take minutes to an hour; `scale_cohorts.py` fits four
+random forests per collection pair and `l2d_variants.py` refits six learners per
+draw. Both print progress.
+
 ## Step 5 - expected values
 
 The paper quotes, for 25/50/100/200 labels, coverage 0.997/0.997/0.998/0.999

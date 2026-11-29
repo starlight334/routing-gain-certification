@@ -1,0 +1,126 @@
+{
+ "n_checks": 14,
+ "n_consistent": 14,
+ "n_inconsistent": 0,
+ "n_gap": 0,
+ "n_declared_gap": 0,
+ "verdicts": [
+  "consistent",
+  "consistent",
+  "consistent",
+  "consistent",
+  "consistent",
+  "consistent",
+  "consistent",
+  "consistent",
+  "consistent",
+  "consistent",
+  "consistent",
+  "consistent",
+  "consistent",
+  "consistent"
+ ],
+ "checks": [
+  {
+   "id": 1,
+   "check": "A1 no unrendered placeholders in text",
+   "claim": "section text prints numbers, not keys",
+   "verdict": "consistent",
+   "detail": "none"
+  },
+  {
+   "id": 2,
+   "check": "A2 ellipsoid level and dimension",
+   "claim": "Pr(theta in C) = 1 - alpha, df = 3",
+   "verdict": "consistent",
+   "detail": "scale = sqrt(chi2.ppf(1-alpha, 3))"
+  },
+  {
+   "id": 3,
+   "check": "A3 boundary-only search",
+   "claim": "the projection searches the boundary of C",
+   "verdict": "consistent",
+   "detail": "n_dir=4000 unit directions"
+  },
+  {
+   "id": 4,
+   "check": "A4 Table 7 equals results_projection.json",
+   "claim": "printed widths are the computed ones",
+   "verdict": "consistent",
+   "detail": ""
+  },
+  {
+   "id": 5,
+   "check": "A5 region calibration",
+   "claim": "theta inside C in about 1-alpha of replications",
+   "verdict": "consistent",
+   "detail": "range 0.9465-0.9545"
+  },
+  {
+   "id": 6,
+   "check": "A6 projected coverage covers when theta is covered",
+   "claim": "Pr(Delta in J) >= Pr(theta in C)",
+   "verdict": "consistent",
+   "detail": "projected 1.0000-1.0000 vs region 0.9465-0.9545"
+  },
+  {
+   "id": 7,
+   "check": "A7 theta in C implies Delta in J",
+   "claim": "one-way implication, checked per replication",
+   "verdict": "consistent",
+   "detail": "violations=0 of 370 replications with theta inside C"
+  },
+  {
+   "id": 8,
+   "check": "B1 selection uses level alpha/J",
+   "claim": "each pair certified at alpha/J",
+   "verdict": "consistent",
+   "detail": "found=True"
+  },
+  {
+   "id": 9,
+   "check": "B2 spending series sums to alpha",
+   "claim": "sum_k alpha_k = alpha",
+   "verdict": "consistent",
+   "detail": "partial sum K=200000 -> 0.049999848"
+  },
+  {
+   "id": 10,
+   "check": "B3 code matches printed alpha_k",
+   "claim": "alpha_k = 6 alpha / (pi^2 k^2) in code",
+   "verdict": "consistent",
+   "detail": "pattern_found=True"
+  },
+  {
+   "id": 11,
+   "check": "B4 Section 4.6 numbers equal results_decisions.json",
+   "claim": "printed values are the computed ones",
+   "verdict": "consistent",
+   "detail": "5 values"
+  },
+  {
+   "id": 12,
+   "check": "B5 union bound under dependence",
+   "claim": "no independence assumption is needed",
+   "verdict": "consistent",
+   "detail": "perfect dependence 0.00417, independence 0.04887, budget 0.05000"
+  },
+  {
+   "id": 13,
+   "check": "C1 budget of the selection instance",
+   "claim": "sum alpha_jk <= alpha",
+   "verdict": "consistent",
+   "detail": "J * alpha/J = 0.050000"
+  },
+  {
+   "id": 14,
+   "check": "C2 general budget allocation implemented",
+   "claim": "Theorem 5 allows any split of alpha",
+   "verdict": "consistent",
+   "detail": "5 allocations, every row spends alpha: True, max family-wise error 0.0005 <= 0.05"
+  }
+ ],
+ "alpha": 0.05,
+ "n_dir": 4000,
+ "table7_rows": []
+}

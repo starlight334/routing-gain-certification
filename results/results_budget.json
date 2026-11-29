@@ -1,0 +1,112 @@
+{
+ "config": {
+  "alpha": 0.05,
+  "reps": 4000,
+  "seed": 20261128,
+  "D": 0.3,
+  "tau": 0.02,
+  "J": 12,
+  "k_per_pair": 400
+ },
+ "truth": {
+  "min_delta": 0.0,
+  "max_delta": 0.08,
+  "n_above_tau": 3
+ },
+ "rows": [
+  {
+   "allocation": "uniform",
+   "description": "pre-specified, every pair gets alpha/J",
+   "fwer_false_deploy": 0.00025,
+   "simultaneous_coverage": 0.98775,
+   "share_with_any_deploy": 0.99675,
+   "mean_deploys": 1.34275,
+   "mean_decided": 1.57625,
+   "mean_width": 0.06899035309877583,
+   "max_alpha_seen": 0.004166666666666667,
+   "min_alpha_seen": 0.004166666666666667
+  },
+  {
+   "allocation": "concentrated",
+   "description": "data-dependent, 60% of alpha to the largest point estimate",
+   "fwer_false_deploy": 0.0,
+   "simultaneous_coverage": 0.9815,
+   "share_with_any_deploy": 1.0,
+   "mean_deploys": 1.22775,
+   "mean_decided": 1.341,
+   "mean_width": 0.07378255937679422,
+   "max_alpha_seen": 0.03,
+   "min_alpha_seen": 0.0018181818181818186
+  },
+  {
+   "allocation": "linear",
+   "description": "data-dependent, weights proportional to the point estimate",
+   "fwer_false_deploy": 0.0005,
+   "simultaneous_coverage": 0.97875,
+   "share_with_any_deploy": 0.9995,
+   "mean_deploys": 1.50925,
+   "mean_decided": 1.50925,
+   "mean_width": 0.171108184881541,
+   "max_alpha_seen": 0.0321875,
+   "min_alpha_seen": 0.0
+  },
+  {
+   "allocation": "random",
+   "description": "data-independent Dirichlet(1) weights",
+   "fwer_false_deploy": 0.0005,
+   "simultaneous_coverage": 0.9865,
+   "share_with_any_deploy": 0.98925,
+   "mean_deploys": 1.2855,
+   "mean_decided": 1.511,
+   "mean_width": 0.0729061187587225,
+   "max_alpha_seen": 0.03118439540258601,
+   "min_alpha_seen": 1.018743485982536e-07
+  },
+  {
+   "allocation": "single",
+   "description": "all of alpha on one fixed pair",
+   "fwer_false_deploy": 0.0,
+   "simultaneous_coverage": 0.96525,
+   "share_with_any_deploy": 0.0,
+   "mean_deploys": 0.0,
+   "mean_decided": 0.42475,
+   "mean_width": 0.5536744251184009,
+   "max_alpha_seen": 0.05,
+   "min_alpha_seen": 0.0
+  }
+ ],
+ "printed": {
+  "fwer": {
+   "uniform": "0.0003",
+   "concentrated": "0.0000",
+   "linear": "0.0005",
+   "random": "0.0005",
+   "single": "0.0000"
+  },
+  "coverage": {
+   "uniform": "0.9878",
+   "concentrated": "0.9815",
+   "linear": "0.9788",
+   "random": "0.9865",
+   "single": "0.9653"
+  },
+  "any_deploy": {
+   "uniform": "0.997",
+   "concentrated": "1.000",
+   "linear": "1.000",
+   "random": "0.989",
+   "single": "0.000"
+  },
+  "mean_deploys": {
+   "uniform": "1.343",
+   "concentrated": "1.228",
+   "linear": "1.509",
+   "random": "1.286",
+   "single": "0.000"
+  }
+ },
+ "checks": {
+  "every_allocation_spends_alpha": true,
+  "fwer_at_or_below_alpha": true
+ }
+}
