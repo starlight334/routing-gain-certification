@@ -7,7 +7,7 @@ that statement: a sharp identification interval, finite-label audits that keep
 their nominal coverage, and a linear-program lower bound on any procedure's width.
 
 [![Preprint](https://img.shields.io/badge/Preprint-10.5281%2Fzenodo.24620680-b3266b)](https://doi.org/10.5281/zenodo.24620680)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24599059-1f6feb)](https://doi.org/10.5281/zenodo.24599059)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24599058-1f6feb)](https://doi.org/10.5281/zenodo.24599058)
 [![Licence: MIT](https://img.shields.io/badge/code-MIT-2ea44f)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-2ea44f)](LICENSE-DATA.md)
 
@@ -15,7 +15,7 @@ Preprint: *Certifying Routing Gain under Partial Identification: Sharp
 Intervals, Finite-Label Audits, and a Linear-Program Lower Bound* —
 archived at <https://doi.org/10.5281/zenodo.24620680>. The code and derived
 results in this repository are archived at
-<https://doi.org/10.5281/zenodo.24599059>.
+<https://doi.org/10.5281/zenodo.24599058>.
 
 ## Thirty-second check
 
