@@ -53,8 +53,8 @@
    "bytes": 24139
   },
   "code/coverage_check.py": {
-   "sha256": "621ef9e9f09aebf9d83fa64d47637567e6043501a41ad68f1c9d84360cc4c85d",
-   "bytes": 7097
+   "sha256": "c2b67ba55d6ef5cd4b3312945e03f99f3385ce56c38db2ef5ef4e22303827179",
+   "bytes": 7133
   },
   "code/cp_core.py": {
    "sha256": "cda70df8974f296b4f5c44d75e82832f00655ddef69241265d363f3886cc281b",
@@ -197,12 +197,12 @@
    "bytes": 184448
   },
   "paper/manuscript.md": {
-   "sha256": "829c55fa47a2244ff62fc42e07ab139c3324c80856df7104daee20c45f815a9f",
-   "bytes": 135320
+   "sha256": "9261a06d80680ee1dcd4bd19bf1b2f69604d8915f1da07a71f5366d2e3f8b2f8",
+   "bytes": 137012
   },
   "paper/融合之前_多模型收益的识别与认证_正文_修订版.docx": {
-   "sha256": "62695391282d5dc66b62705edf9ec996d4fd585fdad03e00f8c034c9efff191a",
-   "bytes": 1371641
+   "sha256": "23ad8aa0cd3ab2042f0c25694c8d69cf88811be2eb12aee4e075b0e95cc7c991",
+   "bytes": 1372046
   },
   "paper/融合之前_补充材料_修订版.docx": {
    "sha256": "d23eb67205b0d8c0552f137a9f2d8955672e43b8e5211ea22492e5665c8fc5a0",
@@ -237,8 +237,8 @@
    "bytes": 1354
   },
   "results/results_docx_check.json": {
-   "sha256": "e9aa3839fe0b48dad416a65f7d7c06ccc0cfc62366573d3421f0814de0d4f44a",
-   "bytes": 8664
+   "sha256": "420c75c3fbc5aaf197395b3850be9cad4434ec3a38e6a443056031e2ab8a15ba",
+   "bytes": 8932
   },
   "results/results_fidelity2.json": {
    "sha256": "17ea6496853cc3b59ed4e0fe3b976733b659d744ac953ca518fffbe4f2ac0b5b",
@@ -285,7 +285,7 @@
    "bytes": 311
   },
   "results/results_number_coverage.json": {
-   "sha256": "9491f390965b5c501aa4195ad584435cc7de28d5d26b874b83e71292c45ff40f",
+   "sha256": "49efdfa9a16eb276faffa6aafe1499de36c891fc18be68bf26af9fe9772bf506",
    "bytes": 2336
   },
   "results/results_panel_b.json": {
@@ -342,5 +342,5 @@
   }
  },
  "n_files": 85,
- "total_bytes": 3769487
+ "total_bytes": 3771888
 }

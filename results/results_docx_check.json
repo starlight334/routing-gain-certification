@@ -1,5 +1,5 @@
 {
- "n_paragraphs": 411,
+ "n_paragraphs": 409,
  "n_tables": 14,
  "table_shapes": [
   [
@@ -62,7 +62,9 @@
  "must_have": {
   "Spending the budget that is left": true,
   "Table 12.": true,
-  "exact does not mean efficient": true,
+  "exactness does not guarantee efficiency": true,
+  "We do not establish that this construction is best": true,
+  "We do not solve co-training convergence": true,
   "the budget can be spent without losing the guarantee": true,
   "the honest output is a request for labels": true,
   "ranging from 47 to 7,843 cases": true,
@@ -91,7 +93,7 @@
   "asymptotically conservative": true,
   "Table 3. Known-truth simulation": true,
   "1.1436": true,
-  "partial-identification question": true,
+  "do not pin the gain down": true,
   "sends 16 to audit": true,
   "Competing interests": true,
   "Use of AI tools": true,
@@ -166,8 +168,9 @@
   "0.000347222": true,
   "0.503": true,
   "Hájek": true,
-  "Table 5. Five ways to spend the same error budget": true,
-  "Table 7, panel A.": true,
+  "Table 6. Five ways to spend the same error budget": true,
+  "Table 8 (panel A).": true,
+  "Table 8 (panel B).": true,
   "Table 1. The eight cells": true,
   "the guarantee does not depend on the split": true,
   "may depend on the labels already read": true,
@@ -199,13 +202,13 @@
   "Correspondence: jizhuwodeshe@163.com",
   "ORCID: Xiaoan Liu 0009-0009-2516-7476; Yuemin Xu 0009-0000-3779-1772",
   "Abstract",
-  "A routing rule switches a case from one model to another when the two disagree. Whether the switch raises accuracy is a partial-identification question: the counts a team can estimate before deployment do not pin the gain down. Many complete error tables agree with the same four counts and give different gains. We derive the narrowest interval that must contain the gain of a fixed rule, show that no narrower interval can, and give a table that reaches each endpoint. A ceiling follows from the same argument. A switch cannot gain more than the first model's exclusive error mass, qA − qAB, because errors that the second model also makes cannot be repaired. In the 36 cells the median shared share qAB/qA is 0.455, so about half of that ceiling is already spent before a single label is collected. The other half of the result is negative, and we name it as well. The non-identifiability theorem says that no function of the four counts determines the gain: two admissible tables give different ones, so any label-free number is wrong on some table, and the interval is the only honest object. Labels or an identifying assumption are the only things that move it. The identification step uses no new labels.",
-  "The interval can also carry a decision: deploy when the whole interval lies above a threshold, reject when it lies below, and ask for labels when it crosses. We build it from 25 to 100 labels per cell. Clopper-Pearson bounds at a nominal 95 percent level never collapse to a point, and they do not use all of the error budget they are given. Spending what is left makes all 33 cells narrower, by a median factor of 0.806, and coverage does not move. A linear-program certificate bounds the width of any procedure that keeps coverage on the same populations, and the rule stays within a factor of two of that bound.",
-  "On 36 directed model-pair cells from two public tissue collections, one of which we evaluate under two renderings, the rule at a zero threshold certifies 13 gains, rejects 7, and sends 16 to audit. The collections are patch-level benchmarks. They show what the language does, not what a clinic should do. Because the calculation needs only the predictions, their confidence scores, and a small label budget, it applies to any pair of models that scores the same cases, whatever their architecture and however they were trained.",
+  "A routing rule switches a case from one model to another when the two predictions disagree and the second model is more confident. The counts a team can estimate before deployment do not pin the gain down: many admissible eight-cell tables on the switch set agree with the same four counts and give different gains. We derive the narrowest interval that must contain the gain of a fixed rule, show that no narrower interval can, and give a table that reaches each endpoint. A ceiling follows from the same argument: a switch cannot gain more than the first model's exclusive error mass, qA − qAB, because errors that the second model also makes cannot be repaired. In the 36 cells the median shared share qAB/qA is 0.455, so about half of that ceiling is spent before a single label is collected. The non-identifiability theorem states that when both exclusive error masses are positive, no function of the four counts determines the gain, so the interval is the sharp label-free summary the counts support. Labels or an additional identifying assumption are required to narrow it. The identification step uses no new labels.",
+  "The interval also carries a decision: deploy when it lies wholly above a threshold, reject when it lies below, and ask for labels when it crosses. We build it from 25 to 100 labels per cell. Clopper-Pearson bounds at a nominal 95 percent level never collapse to a point and leave part of the error budget unused. Spending what is left makes all 33 cells narrower, by a median factor of 0.806, and coverage does not move. A minimax linear program gives a finite-population lower bound on the expected width of any procedure that holds that coverage on the same cells, and the rule stays within a factor of two of that bound.",
+  "On 36 directed model-pair cells from two public tissue collections, one evaluated under two renderings, the rule at a zero threshold certifies 13 gains, rejects 7, and sends 16 to audit. Because the confidence rule determines the switch set, it is part of the estimand rather than a preprocessing step. Data-dependent case selection can break coverage; fresh labels on the selected decision restore it, and reusing the selection labels does not. Benchmarks in pathology and four other modalities illustrate the framework. Because the calculation needs only predictions, confidence scores, and a small label budget, it applies to any pair of models that scores the same cases.",
   "Keywords: model fusion; error complementarity; shared error mass; partial identification; certification; routing; medical AI",
   "1. Introduction",
-  "With the rapid development of medical artificial intelligence, more and more prediction models are now available for the same clinical task. A second model is worth deploying only if it corrects cases where the first one fails. When the two predictions disagree, a hospital can switch from the first model to the second on a switch set C. The rule is easy to state. However, whether it raises accuracy on new cases is rarely tested before deployment. The deployment question is not which model is more accurate; it is whether the gain of the switch rule is identified by the data available before deployment. The shared part of the two error masses is qAB."
+  "Several prediction models are often available for the same clinical task, and their errors overlap only partly. A second model is worth deploying only if it corrects cases where the first one fails. When the two predictions disagree, a hospital can switch from the first model to the second on a switch set C. The rule is easy to state. However, whether it raises accuracy on new cases is rarely tested before deployment. The deployment question is not which model is more accurate but whether the gain of the switch is identified before deployment: we certify the gain of switching between two models, rather than infer it from their standalone accuracy. The shared part of the two error masses is qAB."
  ],
- "words": 20866,
- "chars": 128167
+ "words": 20966,
+ "chars": 128773
 }

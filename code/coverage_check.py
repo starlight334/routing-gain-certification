@@ -49,6 +49,7 @@ NUMS = [
     HERE / "results_two_point_bound.json",
     HERE / "results_numbers_minimax.json",
     HERE / "results_minimax_strict_g50.json",
+    HERE / "results_lp_ratio.json",
     HERE / "results_asymptotics.json",
     HERE / "results_patch_asym.json",
     HERE / "results_patch_asym2.json",
