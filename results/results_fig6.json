@@ -34,5 +34,13 @@
   }
  },
  "median_width": 0.19856,
- "share_audit": 0.9091
+ "n_new_cells": 45,
+ "deploy_new_cells": 4,
+ "audit_new_cells": 41,
+ "reject_new_cells": 0,
+ "share_audit": 0.9111,
+ "share_audit_pooled": 0.9111,
+ "share_audit_mean_of_groups": 0.9091,
+ "printed_share_3dp": "0.911",
+ "printed_median_width_3dp": "0.199"
 }

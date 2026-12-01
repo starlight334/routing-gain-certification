@@ -197,12 +197,12 @@
    "bytes": 184448
   },
   "paper/manuscript.md": {
-   "sha256": "9261a06d80680ee1dcd4bd19bf1b2f69604d8915f1da07a71f5366d2e3f8b2f8",
-   "bytes": 137012
+   "sha256": "67f8b61a37f03d2e1b69750ce9043a01c6d2edcabc9c151dd39c25364e0a744b",
+   "bytes": 137328
   },
   "paper/融合之前_多模型收益的识别与认证_正文_修订版.docx": {
-   "sha256": "23ad8aa0cd3ab2042f0c25694c8d69cf88811be2eb12aee4e075b0e95cc7c991",
-   "bytes": 1372046
+   "sha256": "54cfac05300b063d2f4ee0d83247d6d45172face14994d1b2654d67aad9ed17d",
+   "bytes": 1372021
   },
   "paper/融合之前_补充材料_修订版.docx": {
    "sha256": "d23eb67205b0d8c0552f137a9f2d8955672e43b8e5211ea22492e5665c8fc5a0",
@@ -237,7 +237,7 @@
    "bytes": 1354
   },
   "results/results_docx_check.json": {
-   "sha256": "420c75c3fbc5aaf197395b3850be9cad4434ec3a38e6a443056031e2ab8a15ba",
+   "sha256": "1d9a78494c797d971bbd3712faa1c56710aae835b9ed892c20beef582fc2c1d0",
    "bytes": 8932
   },
   "results/results_fidelity2.json": {
@@ -253,8 +253,8 @@
    "bytes": 1254
   },
   "results/results_fig6.json": {
-   "sha256": "15367f99d96729890ba6bf23e4dc3b85c03d9fd98dbf7e8768606170f97b7d52",
-   "bytes": 586
+   "sha256": "afc9458fe0240e3b5dda020533f4610a9a15c4557dbe746bbc3271f478fc6c7f",
+   "bytes": 825
   },
   "results/results_hypergeom.json": {
    "sha256": "8d2dea22b440c8b55d4a381c6d0afc2cb72676e6d78e43a9c9fb820e7af7adc8",
@@ -285,7 +285,7 @@
    "bytes": 311
   },
   "results/results_number_coverage.json": {
-   "sha256": "49efdfa9a16eb276faffa6aafe1499de36c891fc18be68bf26af9fe9772bf506",
+   "sha256": "41a08e192ef60f24d6a5dcb2650dcee63acf62489c3b9eb8ecd8e7e498c5c43a",
    "bytes": 2336
   },
   "results/results_panel_b.json": {
@@ -342,5 +342,5 @@
   }
  },
  "n_files": 85,
- "total_bytes": 3771888
+ "total_bytes": 3772418
 }
