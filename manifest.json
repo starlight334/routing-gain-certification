@@ -53,8 +53,8 @@
    "bytes": 24139
   },
   "code/coverage_check.py": {
-   "sha256": "c2b67ba55d6ef5cd4b3312945e03f99f3385ce56c38db2ef5ef4e22303827179",
-   "bytes": 7133
+   "sha256": "87fd4448450b4aa862d6e10167e19727901c58a9075f9016d25f241ed9018503",
+   "bytes": 7317
   },
   "code/cp_core.py": {
    "sha256": "cda70df8974f296b4f5c44d75e82832f00655ddef69241265d363f3886cc281b",
@@ -197,12 +197,12 @@
    "bytes": 184448
   },
   "paper/manuscript.md": {
-   "sha256": "67f8b61a37f03d2e1b69750ce9043a01c6d2edcabc9c151dd39c25364e0a744b",
-   "bytes": 137328
+   "sha256": "e53dc3e2dabf576f7ab15025e1e29a309d5ca8970a120e80b949ec300d3e0e8b",
+   "bytes": 139687
   },
   "paper/融合之前_多模型收益的识别与认证_正文_修订版.docx": {
-   "sha256": "54cfac05300b063d2f4ee0d83247d6d45172face14994d1b2654d67aad9ed17d",
-   "bytes": 1372021
+   "sha256": "d9a4712130dc52aa27df84a7405115650d178025dd145bdc6527f239bc936683",
+   "bytes": 1373266
   },
   "paper/融合之前_补充材料_修订版.docx": {
    "sha256": "d23eb67205b0d8c0552f137a9f2d8955672e43b8e5211ea22492e5665c8fc5a0",
@@ -237,7 +237,7 @@
    "bytes": 1354
   },
   "results/results_docx_check.json": {
-   "sha256": "1d9a78494c797d971bbd3712faa1c56710aae835b9ed892c20beef582fc2c1d0",
+   "sha256": "7fa898cd61bad30c5fc9b55b954a8baf0182bc87913e9325d122f2c37d8e5470",
    "bytes": 8932
   },
   "results/results_fidelity2.json": {
@@ -277,16 +277,16 @@
    "bytes": 117787
   },
   "results/results_minimax_strict_g50.json": {
-   "sha256": "1ae59c3d00c2c55a91dac0fdbd5cafab7967c4c4e28d2b98fe201d4c551a7e43",
-   "bytes": 25892
+   "sha256": "3ab7a3176e6efd72a84e17a411240486d9fd6e07a790f7f955ff095baa3a1284",
+   "bytes": 25893
   },
   "results/results_numbers_minimax.json": {
    "sha256": "b441fc0fa4e2cea0716aba6503d8a8c5cf6c1bf66cc3a830adce79b98b4e808b",
    "bytes": 311
   },
   "results/results_number_coverage.json": {
-   "sha256": "41a08e192ef60f24d6a5dcb2650dcee63acf62489c3b9eb8ecd8e7e498c5c43a",
-   "bytes": 2336
+   "sha256": "ba927d0f64f2c7ce840e19175d149944c2168d7ebd9e18273bdb57eced4a47c7",
+   "bytes": 2712
   },
   "results/results_panel_b.json": {
    "sha256": "cdc253aa39e7ea58e3e409da2dbbde00762da6dbed5a6b817aece086025b505a",
@@ -342,5 +342,5 @@
   }
  },
  "n_files": 85,
- "total_bytes": 3772418
+ "total_bytes": 3776583
 }

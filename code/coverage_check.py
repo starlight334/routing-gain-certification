@@ -20,6 +20,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 MD = HERE / "融合之前_正文源_修订.md"
 NUMS = [
+    HERE / "results_lp_bound_printed.json",
     "audit_before_fusion_20261126/revision/results_fidelity2.json",
     "audit_before_fusion_20261126/revision/results_fidelity_numbers.json",
     HERE / "results_fig6.json",
@@ -95,6 +96,8 @@ def mask(text):
     # identifiers, not measurements: DOIs and URLs carry digit runs too
     text = re.sub(r"\b10\.\d{4,9}/[^\s)\]<>]+", " DOI ", text)
     text = re.sub(r"https?://[^\s)\]<>]+", " URL ", text)
+    # arXiv identifiers in the reference list are identifiers, not measurements
+    text = re.sub(r"arXiv:\d{4}\.\d{4,5}", " ARXIV ", text)
     return text
 
 
