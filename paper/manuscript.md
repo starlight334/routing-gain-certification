@@ -72,13 +72,13 @@ where $\Delta_C$ denotes the gain of the rule relative to using A on every case.
 
 Define the directional repair masses
 
-$$ r_{B\to A} = P(E_A \cap E_B^c) = a, \quad r_{A\to B} = P(E_A^c \cap E_B) = b. (2) $$
+$$ r_{B\to A} = P(E_A \cap E_B^c) = a, \ \  r_{A\to B} = P(E_A^c \cap E_B) = b. (2) $$
 
 The mass $r_{B\to A}$ is the part of A's error mass that B does not share. The mass $r_{A\to B}$ is the part of B's error mass that A does not share. The shared mass $q_{AB}$ is the common blind-spot mass. The name is operational. It is the joint error mass, not a proven image artifact or biological mechanism. The three numbers satisfy $q_A = a + q_{AB}$ and $q_B = b + q_{AB}$.
 
 Complementarity is not one number. It is directional and conditional on the rule. Let
 
-$$ r_{B\to A\mid C} = P(E_A \cap E_B^c \mid C), \quad r_{A\to B\mid C} = P(E_A^c \cap E_B \mid C) (3) $$
+$$ r_{B\to A\mid C} = P(E_A \cap E_B^c \mid C), \ \  r_{A\to B\mid C} = P(E_A^c \cap E_B \mid C) (3) $$
 
 be the directional repair masses inside the switch set. In this way, the realized gain is the difference of the two conditional masses, scaled by the size of the switch set.
 
@@ -282,7 +282,7 @@ This statement is about a sequence, because a single fixed population has a fixe
 
 **Theorem 3 (what (14) converges to).** Under the same limit (14) has $\sqrt{k}\, w_k \to 2 z_{1-\alpha/4} D (s_+ + s_-)$. Two features set this apart from Theorem 2. The four single-sided budgets cost the factor $z_{1-\alpha/4}/z_{1-\alpha/2}$, and the construction applies no finite-population correction at all, so its limiting width does not depend on $\rho$. Its coverage does not tend to one. With $S = s_+ + s_-$,
 
-$$ \lim P(\Delta \in I_k) = 2\Phi\left(\frac{z_{1-\alpha/4} S}{\sigma \sqrt{1-\rho}}\right) - 1, $$
+$$ \lim P(\Delta \in I_k) = 2\Phi(\frac{z_{1-\alpha/4} S}{\sigma \sqrt{1-\rho}}) - 1, $$
 
 which is strictly below one whenever $\rho < 1$ and $\sigma > 0$, and tends to one only as the sampling fraction tends to one. In other words, the interval is asymptotically conservative, not asymptotically tight, and the excess is a fixed amount rather than a vanishing one.
 
@@ -320,7 +320,7 @@ $q_A$, $q_B$ and $q_{AB}$. The fourth, $D$, does not, because the switch set is 
 
 Projection carries the estimation error into the interval without a delta method. Let $\mathcal C_{1-\alpha}$ be a confidence region for $\theta$, let $\Theta$ be the feasibility set of Theorem 1, and set
 
-$$ \mathcal J = \left[\inf_{\theta \in \mathcal C_{1-\alpha} \cap \Theta}\Delta_{lo}(\theta),\ \sup_{\theta \in \mathcal C_{1-\alpha} \cap \Theta}\Delta_{hi}(\theta)\right]. $$
+$$ \mathcal J = [\inf_{\theta \in \mathcal C_{1-\alpha} \cap \Theta}\Delta_{lo}(\theta),\ \sup_{\theta \in \mathcal C_{1-\alpha} \cap \Theta}\Delta_{hi}(\theta)]. $$
 
 **Theorem 4.** If $\Pr(\theta\in\mathcal C_{1-\alpha})\ge 1-\alpha$ then $\Pr(\Delta\in\mathcal J)\ge 1-\alpha$.
 
@@ -329,7 +329,7 @@ $$ \mathcal J = \left[\inf_{\theta \in \mathcal C_{1-\alpha} \cap \Theta}\Delta_
 **A remark on the kink.** Both endpoints contain a minimum and a maximum, so they are not differentiable where the small-switch and general regimes meet, and a delta method has nothing to differentiate there. The projection never differentiates either endpoint: it evaluates them on a set and takes an extremum.
 A piecewise-linear function attains its extremum on the boundary of a convex region, so only the boundary of $\mathcal C_{1-\alpha}$ has to be searched.
 
-**Corollary (decision error).** Route with $\mathcal J$: deploy if $\inf\mathcal J\ge\tau$, reject if $\sup\mathcal J<\tau$, and audit otherwise. Then $\Pr(\text{deploy}\mid\Delta<\tau)\le\alpha$.
+**Corollary (decision error).** Route with $\mathcal J$: deploy if $\inf\mathcal J\ge\tau$, reject if $\sup\mathcal J<\tau$, and audit otherwise. Then $\Pr(\mathrm{deploy}\mid\Delta<\tau)\le\alpha$.
 
 *Proof.* Deploy implies $\Delta_{lo}(\theta)\ge\inf\mathcal J\ge\tau$ for every admissible $\theta$, so $\Delta\ge\tau$ on the event $\theta\in\mathcal C_{1-\alpha}$, whose complement has probability at most $\alpha$.
 
@@ -397,21 +397,15 @@ Multiplicity is not what binds at these budgets. With $k=400$ labels and $D=0.3$
 ### 4.7 One error budget for fixed, selected, simultaneous, and sequential decisions
 
 The four decision settings share one object: a family of intervals indexed by a pair $j$ and a label batch $k$. Let $I_{j,k}$ be an interval for the gain of pair $j$ after batch $k$, and let $\mathcal H_{j,k}$ denote the information available when that interval is computed. Allocate nonnegative error budgets $\alpha_{j,k}$ with
-$$
-\sum_{j\in\mathcal J}\sum_{k\ge 1}\alpha_{j,k}\le\alpha.
-$$
+$$ \sum_{j\in\mathcal J}\sum_{k\ge 1}\alpha_{j,k}\le\alpha. $$
 Construct $I_{j,k}$ at level $1-\alpha_{j,k}$, using either an interval built with the label budget fixed in advance or the projected interval from Section 4.5.
 
 **Theorem 5 (master error-budget theorem).** Suppose each interval satisfies $\Pr\{\Delta_j\notin I_{j,k}\}\le\alpha_{j,k}$ for the indices that can be reported. Then, without any independence assumption,
-$$
-\Pr\{\Delta_j\in I_{j,k}\ \text{for every reported }(j,k)\}\ge 1-\alpha.
-$$
+$$ \Pr\{\Delta_j\in I_{j,k}\ \mathrm{for every reported }(j,k)\}\ge 1-\alpha. $$
 Consequently, any rule that chooses a pair $\hat j$ from the observed data and a batch $\hat k$ from the observed history, and deploys only when $\inf I_{\hat j,\hat k}\ge\tau$, has
-$$
-\Pr\{\text{deploy and }\Delta_{\hat j}<\tau\}\le\alpha.
-$$
+$$ \Pr\{\mathrm{deploy and }\Delta_{\hat j}<\tau\}\le\alpha. $$
 
-*Proof.* The failure event is contained in the union of the events $\{\Delta_j\notin I_{j,k}\}$ over reported indices. The union bound gives $\Pr(\text{failure})\le\sum_{j,k}\alpha_{j,k}\le\alpha$. On the complement, all reported intervals contain their gains. Data-dependent selection and stopping therefore select a valid interval. A false deploy is a failure event.
+*Proof.* The failure event is contained in the union of the events $\{\Delta_j\notin I_{j,k}\}$ over reported indices. The union bound gives $\Pr(\mathrm{failure})\le\sum_{j,k}\alpha_{j,k}\le\alpha$. On the complement, all reported intervals contain their gains. Data-dependent selection and stopping therefore select a valid interval. A false deploy is a failure event.
 
 In fact, the four cases are special allocations of the same budget. A fixed pair uses one index and one $\alpha_{j,k}$. Selecting after seeing all $J$ point estimates uses one batch and $\alpha_{j,1}=\alpha/J$. Reporting all $J$ pairs uses the same allocation simultaneously. For batches arriving over time, choose weights $w_k\ge0$ with $\sum_k w_k\le1$ and set $\alpha_{j,k}=\alpha w_k/J$; for one pair this reduces to the spending rule $\alpha_k=\alpha w_k$. The choice $w_k=6/(\pi^2k^2)$ gives the spending sequence used above. If the number of pairs is itself data-dependent, use a deterministic upper bound or allocate a summable budget to the pair index before observing the labels.
 
@@ -481,7 +475,7 @@ The audit rate at $\tau = 0.02$ falls from 0.127 at 25 labels to 0.091 at 50, 0.
 
 At $\tau = 0$ the policy is conservative. Its false-deploy rate is 0.000069 at 25 labels, and its false-reject rate is 0.000694 at 50 labels. At $\tau = 0.05$, the false-deploy rate is 0.000208 at 25 labels. In these 36 cells, a higher threshold makes a false deploy more likely, because the interval must clear a higher bar. This is an observed pattern in this grid, not a monotonicity theorem: the false-deploy rate depends on the joint distribution of the interval and the realized gain, and that distribution can change with the population. The deployer who chooses a high threshold should also choose a larger label budget, or accept a higher audit rate.
 
-At $\tau = 0$ the audit rate is 0.210 at 25 labels, falling to 0.146, 0.081, and 0.080 at the larger budgets, while coverage stays at 0.997 or above. The rule therefore does not trade coverage for resolution. It is the width, not the coverage, that the budget buys. We do not offer a general formula for the required budget $k^*(\tau, \alpha, \text{cell})$. The cost depends on the cell, the threshold, and the distribution of the switch-set outcomes. The experiment reports candidate designs and their empirical cost, not a universal budget law.
+At $\tau = 0$ the audit rate is 0.210 at 25 labels, falling to 0.146, 0.081, and 0.080 at the larger budgets, while coverage stays at 0.997 or above. The rule therefore does not trade coverage for resolution. It is the width, not the coverage, that the budget buys. We do not offer a general formula for the required budget $k^*(\tau, \alpha, \mathrm{cell})$. The cost depends on the cell, the threshold, and the distribution of the switch-set outcomes. The experiment reports candidate designs and their empirical cost, not a universal budget law.
 
 ### 5.4 Selection: which pair, and which cases
 
