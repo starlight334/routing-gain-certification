@@ -97,8 +97,8 @@
    "bytes": 6490
   },
   "code/minimax_bound.py": {
-   "sha256": "0d82f87f71b56e3253a905c27c8b47cdfc6255fa8b253432d3048679cf99b2e1",
-   "bytes": 8769
+   "sha256": "4b2e3b9493f64d3d6b01d16808eaca2a67b5dcb610f9724d83f9bae59c2590db",
+   "bytes": 8774
   },
   "code/pps_variance.py": {
    "sha256": "747e60e7f5848504332816a308920919f56502830c3beb6981ea2f7da4796c36",
@@ -277,8 +277,8 @@
    "bytes": 117787
   },
   "results/results_minimax_strict_g50.json": {
-   "sha256": "3ab7a3176e6efd72a84e17a411240486d9fd6e07a790f7f955ff095baa3a1284",
-   "bytes": 25893
+   "sha256": "0604c19e2ac23ab7c8d2df43c1486524c123a09ab68313f8289f29ca7e8c76c3",
+   "bytes": 26043
   },
   "results/results_numbers_minimax.json": {
    "sha256": "b441fc0fa4e2cea0716aba6503d8a8c5cf6c1bf66cc3a830adce79b98b4e808b",
@@ -342,5 +342,5 @@
   }
  },
  "n_files": 85,
- "total_bytes": 3776583
+ "total_bytes": 3776738
 }

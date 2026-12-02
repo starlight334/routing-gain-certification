@@ -1,7 +1,7 @@
 {
  "config": {
   "alpha": 0.05,
-  "grid": 25,
+  "grid": 50,
   "ks": [
    25,
    50,
@@ -10,7 +10,8 @@
   "pilot": false,
   "mode": "minimax",
   "support": "one-sided z in {0,+1}",
-  "note": "minimax over the grid populations of the expected width; valid lower bound on worst-case expected width"
+  "note": "minimax over the grid populations of the expected width; valid lower bound on worst-case expected width",
+  "grid_note": "grid actually used by this run (command line); the module constant GRID is only the default and is not what produced these numbers"
  },
  "cells": [
   {

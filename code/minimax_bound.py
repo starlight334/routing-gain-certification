@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """A stronger certificate than the two-point bound: the Bayes-optimal expected
 width under a uniform prior over the one-sided populations, computed by a linear
 program.
@@ -206,7 +206,7 @@ def main():
                      ("bound=%.5f (%.1fs)" % (r["value"], rec["seconds"]))
                      if r["ok"] else r["msg"]), flush=True)
 
-    out = {"config": {"alpha": ALPHA, "grid": GRID, "ks": ks, "pilot": pilot,
+    out = {"config": {"alpha": ALPHA, "grid": grid, "ks": ks, "pilot": pilot,
                       "mode": mode,
                       "support": "one-sided z in {0,+1}",
                       "note": ("Bayes-optimal expected width under a uniform prior; "
@@ -231,3 +231,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
