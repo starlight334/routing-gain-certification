@@ -46,7 +46,9 @@ if they disagree. No downloads, no training: the caches ship with the repo.
 | `code/` | theory and experiment code: sharp intervals, LP lower bound, finite-label CP audits, selection designs, significance |
 | `data/predictions/` | three prediction caches (out-of-fold predictions, confidences, labels) |
 | `results/` | the JSON files every manuscript number is read from |
-| `paper/manuscript.md` | manuscript source, figures included |
+| `paper/manuscript.pdf` | the manuscript as a PDF — read this one; it renders everywhere |
+| `paper/manuscript.md` | Markdown source of the same text. GitHub shows its LaTeX (`$q_A$`, `rac`, `$$…$$`) as plain text, which looks garbled; that is a renderer limitation, not a broken file |
+| `paper/manuscript.docx`, `paper/supplement.docx` | Word versions of the manuscript and its supplement |
 | `REPRODUCE.md` | script -> table/figure map and the commands |
 | `CROSSWALK.md` | table or figure -> script -> output file |
 | `manifest.json` | SHA-256 of every file |
