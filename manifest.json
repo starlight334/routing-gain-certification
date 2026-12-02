@@ -5,7 +5,7 @@
    "bytes": 58
   },
   "CITATION.cff": {
-   "sha256": "a34378198b248eb692742d4bd084eba0ad05edb9a9e4f156b4de8f63742b484a",
+   "sha256": "a6120a29afec3b8c5c7b23f294a63862119c546554c04d5df3860200ebcdd1e8",
    "bytes": 1029
   },
   "CROSSWALK.md": {
@@ -21,7 +21,7 @@
    "bytes": 967
   },
   "README.md": {
-   "sha256": "c233ce53e1b0e578e6b7345dbbd4a92d38af3166ba40d23182b7e655880ba872",
+   "sha256": "e649f9518f264a7d781092685abab6eb9bc41bb8c4d1ccefd83ff477458f52e7",
    "bytes": 4895
   },
   "REPRODUCE.md": {
@@ -196,15 +196,15 @@
    "sha256": "8fd7a9da1a4eb50fc7e74c3863afb81ebabf02cce9cb7fec49e3f4fc75a2be9e",
    "bytes": 184448
   },
+  "paper/manuscript.docx": {
+   "sha256": "579edb6cdddcb139c11862f37d5cdbd377693036524427e40a9663d110c1dc3c",
+   "bytes": 1373956
+  },
   "paper/manuscript.md": {
    "sha256": "680fc9178660340ceb09dbacf2ab889ac2176acbbe836e442f1a0ceafd148bd0",
    "bytes": 140985
   },
-  "paper/融合之前_多模型收益的识别与认证_正文_修订版.docx": {
-   "sha256": "579edb6cdddcb139c11862f37d5cdbd377693036524427e40a9663d110c1dc3c",
-   "bytes": 1373956
-  },
-  "paper/融合之前_补充材料_修订版.docx": {
+  "paper/supplement.docx": {
    "sha256": "d23eb67205b0d8c0552f137a9f2d8955672e43b8e5211ea22492e5665c8fc5a0",
    "bytes": 45089
   },
