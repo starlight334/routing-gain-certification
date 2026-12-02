@@ -197,12 +197,12 @@
    "bytes": 184448
   },
   "paper/manuscript.md": {
-   "sha256": "e53dc3e2dabf576f7ab15025e1e29a309d5ca8970a120e80b949ec300d3e0e8b",
-   "bytes": 139687
+   "sha256": "680fc9178660340ceb09dbacf2ab889ac2176acbbe836e442f1a0ceafd148bd0",
+   "bytes": 140985
   },
   "paper/融合之前_多模型收益的识别与认证_正文_修订版.docx": {
-   "sha256": "d9a4712130dc52aa27df84a7405115650d178025dd145bdc6527f239bc936683",
-   "bytes": 1373266
+   "sha256": "579edb6cdddcb139c11862f37d5cdbd377693036524427e40a9663d110c1dc3c",
+   "bytes": 1373956
   },
   "paper/融合之前_补充材料_修订版.docx": {
    "sha256": "d23eb67205b0d8c0552f137a9f2d8955672e43b8e5211ea22492e5665c8fc5a0",
@@ -237,7 +237,7 @@
    "bytes": 1354
   },
   "results/results_docx_check.json": {
-   "sha256": "7fa898cd61bad30c5fc9b55b954a8baf0182bc87913e9325d122f2c37d8e5470",
+   "sha256": "8c7d3a32101962f7f06407807f90e409e7aea6863c654defe4c4c573f11f6e25",
    "bytes": 8932
   },
   "results/results_fidelity2.json": {
@@ -285,8 +285,8 @@
    "bytes": 311
   },
   "results/results_number_coverage.json": {
-   "sha256": "ba927d0f64f2c7ce840e19175d149944c2168d7ebd9e18273bdb57eced4a47c7",
-   "bytes": 2712
+   "sha256": "15c603a9710403d88eac58af66eff548e3dcc3c96637653d8f9794b34dd01c17",
+   "bytes": 2850
   },
   "results/results_panel_b.json": {
    "sha256": "cdc253aa39e7ea58e3e409da2dbbde00762da6dbed5a6b817aece086025b505a",
@@ -342,5 +342,5 @@
   }
  },
  "n_files": 85,
- "total_bytes": 3776738
+ "total_bytes": 3778864
 }

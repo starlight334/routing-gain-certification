@@ -1,5 +1,5 @@
 {
- "n_paragraphs": 411,
+ "n_paragraphs": 414,
  "n_tables": 14,
  "table_shapes": [
   [
@@ -209,6 +209,6 @@
   "1. Introduction",
   "Several prediction models are often available for the same clinical task, and their errors overlap only partly. A second model is worth deploying only if it corrects cases where the first one fails. When the two predictions disagree, a hospital can switch from the first model to the second on a switch set C. The rule is easy to state. However, whether it raises accuracy on new cases is rarely tested before deployment. The deployment question is not which model is more accurate but whether the gain of the switch is identified before deployment: we certify the gain of switching between two models, rather than infer it from their standalone accuracy. The shared part of the two error masses is qAB."
  ],
- "words": 21352,
- "chars": 131359
+ "words": 21533,
+ "chars": 132467
 }
